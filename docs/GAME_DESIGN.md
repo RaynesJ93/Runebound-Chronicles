@@ -399,6 +399,18 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Metal names: Azurite, Verdite, Glyphite (v0.63.0)
+
+To keep clear of other games' names ("mithril" is a registered trademark for game software, and "runite" is closely tied to RuneScape), the top three metals were renamed in everything the player sees:
+
+| Was | Now | Ore / rock | Colour |
+|---|---|---|---|
+| Mithril | **Azurite** | Azurite ore / rock | blue |
+| Adamant (Adamantite ore) | **Verdite** | Verdite ore / rock | green |
+| Rune (Runite ore) | **Glyphite** | Glyphite ore / rock | cyan |
+
+Only names and text changed (item names, examines, recipes, signs, map labels, tasks, the guide). Item ids (`mithrilBar`, `adamantiteOre`, `runeScimitar`...), art keys and saves are unchanged, so nobody loses gear. Runes, rune essence and the rune key keep their names. Older sections of this document still use the old names; read them as the new ones.
+
 ### New gem icons (v0.62.1)
 
 The uncut and cut gems were repainted so they no longer look like ore: uncut gems are raw crystal points and clusters (no rock), cut gems are polished jewels with a sparkle (sapphire oval, emerald step cut, ruby heart, diamond round brilliant, dragonstone marquise). Set `gems` in tools/new_art.py (keyed strictly, as ruby and dragonstone sit close to the magenta background).

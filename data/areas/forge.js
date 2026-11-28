@@ -62,7 +62,7 @@ export function buildForge() {
   // ---- The landing -----------------------------------------------------------------------
   one('caveMouth', 23, 36, { blocks: false });
   one('campChest', 20, 30, { action: 'bank', title: 'Forge supply chest', interact: ["A dwarven strongbox. Somehow it's linked to the Bank of Brambleford too."] });
-  one('sign', 26, 33, { interact: ['THE SUNKEN FORGE', 'West: adamantite.  East: runite.  North: the great forge.', 'Beware the golems. And whatever lives in the far hall.'] });
+  one('sign', 26, 33, { interact: ['THE SUNKEN FORGE', 'West: verdite.  East: glyphite.  North: the great forge.', 'Beware the golems. And whatever lives in the far hall.'] });
   for (const [x, y] of [[18, 31], [28, 31]]) one('lamp', x, y);
 
   // ---- The great forge hall ------------------------------------------------------------
