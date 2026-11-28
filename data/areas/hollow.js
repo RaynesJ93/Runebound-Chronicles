@@ -62,8 +62,8 @@ export function buildHollow() {
   // ---- The landing -----------------------------------------------------------------------
   one('caveMouth', 22, 32, { blocks: false });
   one('caveMouth', 37, 1, { blocks: false });
-  one('sign', 38, 3, { interact: ['DOWN: THE SUNKEN FORGE', 'Adamantite and runite. The dwarves left in a hurry.'] });
-  one('sign', 25, 29, { interact: ['COPPERDEEP HOLLOW', 'Mithril glows faintly in the dark. So do their eyes.', 'Up: back to the Depths.'] });
+  one('sign', 38, 3, { interact: ['DOWN: THE SUNKEN FORGE', 'Verdite and glyphite. The dwarves left in a hurry.'] });
+  one('sign', 25, 29, { interact: ['COPPERDEEP HOLLOW', 'Azurite glows faintly in the dark. So do their eyes.', 'Up: back to the Depths.'] });
   for (const [x, y] of [[18, 27], [26, 26], [22, 16], [10, 21], [35, 22], [11, 9], [36, 9]]) one('lamp', x, y);
 
   // ---- Rocks -----------------------------------------------------------------------------

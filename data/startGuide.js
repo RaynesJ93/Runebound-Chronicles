@@ -28,7 +28,7 @@ export const GUIDE = [
     title: 'Where to train',
     rows: [
       { icon: 'woodcutting', name: 'Woodcutting', sub: 'Pine trees in Brambleford\'s orchard and all over Thornwood; oaks from level 15 (the orchard and Thornwood\'s oak grove).', map: 'brambleford' },
-      { icon: 'mining', name: 'Mining', sub: 'Copperdeep Mine: copper and tin, iron at 15. Deeper down: the Depths (silver 20, coal 30, gold 40), the Hollow (mithril 55) and the Sunken Forge (adamantite 70, runite 85).', map: 'mine' },
+      { icon: 'mining', name: 'Mining', sub: 'Copperdeep Mine: copper and tin, iron at 15. Deeper down: the Depths (silver 20, coal 30, gold 40), the Hollow (azurite 55) and the Sunken Forge (verdite 70, glyphite 85).', map: 'mine' },
       { icon: 'smithing', name: 'Smithing', sub: 'The furnace and anvil in Copperdeep Mine\'s entrance hall. You need a hammer for the anvil.', map: 'mine' },
       { icon: 'fishing', name: 'Fishing', sub: 'Brambleford\'s pond and river, and Thornwood\'s stream and lake. Net, bait and lure spots catch different fish.', map: 'brambleford' },
       { icon: 'cooking', name: 'Cooking', sub: 'The cooking pit by Brambleford\'s pond, or the campfires in Thornwood. Food burns less as you level.', map: 'brambleford' },

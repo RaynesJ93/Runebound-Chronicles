@@ -58,7 +58,7 @@ export function buildDepths() {
   // ---- The landing -----------------------------------------------------------------------
   one('caveMouth', 20, 30, { blocks: false });
   one('caveMouth', 24, 1, { blocks: false });
-  one('sign', 25, 3, { interact: ['DOWN: COPPERDEEP HOLLOW', 'Mithril, they say. And things that hunt in the dark.'] });
+  one('sign', 25, 3, { interact: ['DOWN: COPPERDEEP HOLLOW', 'Azurite, they say. And things that hunt in the dark.'] });
   one('sign', 23, 27, { interact: ['COPPERDEEP DEPTHS', 'Coal in every cavern. Cave beasts too.', 'Up: back to the iron gallery.'] });
   for (const [x, y] of [[16, 26], [24, 24]]) one('lamp', x, y);
   one('crate', 15, 24);

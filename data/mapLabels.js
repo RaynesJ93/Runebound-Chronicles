@@ -81,8 +81,8 @@ export const LABELS = {
   ],
   forge: [
     { x: 23, y: 7, text: 'The great forge' },
-    { x: 9, y: 14, text: 'Adamantite' },
-    { x: 37, y: 15, text: 'Runite' },
+    { x: 9, y: 14, text: 'Verdite' },
+    { x: 37, y: 15, text: 'Glyphite' },
     { x: 39, y: 1, text: "Molten beast's lair" },
     { x: 23, y: 26, text: 'Landing' },
   ],
