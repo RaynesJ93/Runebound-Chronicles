@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 29 Nov 2026 | v0.65.0: The game is now **Emberscale Chronicles** (RuneBound clashed with the *Runebound* board games). The main story is now The Binding, with the Binder's cape. Saves and the web address unchanged. |
 | 29 Nov 2026 | v0.64.0: More original names: runes and altars (Gale, Tide, Stone, Ember, Thought, Vigour, Star, Rift, Bloom, Oath, Grave), combat spells (Dart, Lance, Burst, Storm), Lesser/Greater Transmute, the Delver's and Forgemaster's outfits. Names only; saves unchanged. |
 | 28 Nov 2026 | v0.63.0: Metals renamed: Mithril → Azurite, Adamant → Verdite, Rune/Runite → Glyphite (names and text only; item ids and saves unchanged). |
 | 27 Nov 2026 | v0.62.1: New painted icons for the uncut and cut gems (sapphire, emerald, ruby, diamond, dragonstone), so they no longer look like ores. |

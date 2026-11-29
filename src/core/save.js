@@ -155,7 +155,7 @@ export function exportSave(state) {
 
 export function importSave(code) {
   const text = String(code || '').replace(/\s+/g, '');
-  if (!text.startsWith(CODE_PREFIX)) throw new Error("That doesn't look like a RuneBound save code.");
+  if (!text.startsWith(CODE_PREFIX)) throw new Error("That doesn't look like an Emberscale save code.");
   let env;
   try { env = parseEnvelope(fromBase64(text.slice(CODE_PREFIX.length))); } catch { env = null; }
   if (!env) throw new Error('That save code is damaged or incomplete.');

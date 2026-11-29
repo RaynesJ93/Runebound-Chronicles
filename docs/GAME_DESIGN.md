@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### The game is now Emberscale Chronicles (v0.65.0)
+
+"RuneBound" clashed with Fantasy Flight's *Runebound* board games (a registered trademark), and "Glyphbound" is already a Steam RPG, so the game is now **Emberscale Chronicles** (no game of that name found, 29 Nov 2026): page title, loading screen, home-screen name, version line, welcome message, save file name (`emberscale-save-<date>.txt`). The main story, which was also called "The Runebound", is now **The Binding** (Grubnak could not be killed, only bound), and its reward is the **Binder's cape**. Ids (`runeboundCape`, quest `final`), saves and the GitHub repo/Pages address are unchanged; old save codes still load.
+
 ### More original names: runes, spells, outfits (v0.64.0)
 
 After a check for names that are too close to Old School RuneScape, these were renamed in everything the player sees (ids, art keys and saves unchanged):
@@ -413,7 +417,7 @@ After a check for names that are too close to Old School RuneScape, these were r
 | Prospector helmet, jacket, legs, boots | **Delver's helmet, coat, trousers, boots** |
 | Smith's tunic, trousers, gloves, boots | **Forgemaster's apron, trousers, gloves, boots** |
 
-Air elementals keep their name. The game's own name is still to be decided (RuneBound clashes with Fantasy Flight's *Runebound*; Glyphbound is taken too). Older sections still use the old names.
+Air elementals keep their name. The game's own name changed in v0.65.0. Older sections still use the old names.
 
 ### Metal names: Azurite, Verdite, Glyphite (v0.63.0)
 

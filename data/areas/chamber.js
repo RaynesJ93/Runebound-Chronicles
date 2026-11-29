@@ -1,5 +1,5 @@
 // Grubnak's chamber — behind the rune door at the top of the Goblin Warrens
-// (The Runebound, chapter 6). Opens once you use Aldric's rune key (flag
+// (The Binding, chapter 6). Opens once you use Aldric's rune key (flag
 // chamberOpen).
 //
 // A round cavern. Grubnak stands in the middle, held by four glowing chains

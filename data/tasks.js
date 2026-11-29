@@ -102,7 +102,7 @@ export const ACHIEVEMENTS = [
   { id: 'h_death500', tier: 'hard', name: 'Craft 500 grave runes', hint: 'The shadow hollow in Lumenhaven (Runecrafting 65).', ...get('deathRune', 500) },
   { id: 'h_wyrmhide', tier: 'hard', name: 'Wear a wyrmhide body', hint: 'Sewn from ember wyrm hides (Crafting 72, Ranged 50).', check: (c) => c.wearing('wyrmhideBody') },
   { id: 'h_slayer25', tier: 'hard', name: 'Finish 25 Slayer tasks', hint: 'Any tasks from Kesta.', check: (c) => c.count('slayer:done') >= 25, progress: (c) => [Math.min(25, c.count('slayer:done')), 25] },
-  { id: 'h_story', tier: 'hard', name: 'Finish The Runebound', hint: 'The end of the story.', ...quest('final') },
+  { id: 'h_story', tier: 'hard', name: 'Finish The Binding', hint: 'The end of the story.', ...quest('final') },
   // (v0.58.2)
   { id: 'h_magic50', tier: 'hard', name: 'Chop 50 magic logs', hint: 'Magic trees glow all over Lumenhaven (Woodcutting 75).', ...get('magicLogs', 50) },
   { id: 'h_adamant100', tier: 'hard', name: 'Mine 100 verdite ore', hint: 'The west gallery of the Sunken Forge (Mining 70).', ...get('adamantiteOre', 100) },

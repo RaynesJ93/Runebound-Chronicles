@@ -63,7 +63,7 @@ export const NPCS = [
             { text: 'Goodbye.', next: 'bye' },
           ],
         },
-        // ---- The Runebound, chapter 2: Echoes of the War -------------------------------
+        // ---- The Binding, chapter 2: Echoes of the War -------------------------------
         war: {
           say: ['A token? Let me see.', '...', 'A crown over three slashes. I have not seen that mark since I was a girl.',
             "It's the mark of Grubnak, the goblin warlord. Forty years ago his horde came out of the north-west and burned half of Thornwood.",
@@ -103,12 +103,12 @@ export const NPCS = [
             "Take this, for your trouble. And thank you. I need to think about what we do next. Come and see me again soon."],
           next: 'more',
         },
-        // ---- The Runebound, the ending -------------------------------------------------
+        // ---- The Binding, the ending -------------------------------------------------
         finalEnd: {
           give: { flag: 'finalPaid', items: [{ item: 'coins', qty: 5000 }] },
           giveFail: 'warFull',
           set: { finalQuest: 'done' },
-          reward: { xp: { attack: 800, strength: 800, defence: 800, hitpoints: 800 }, quest: 'The Runebound' },
+          reward: { xp: { attack: 800, strength: 800, defence: 800, hitpoints: 800 }, quest: 'The Binding' },
           say: ['Bound? For ever? Turned to stone?', '...', '*Maren takes both your hands in hers. Her eyes are wet.*',
             'Forty years. Holt lied to keep us safe, and Tobin gave up his whole life to keep the lie true. And you ended it.',
             'Brambleford owes you more than it can pay. But take this: the village chest, every coin we could spare. There will be a feast, and you will sit at the head of the table.',
@@ -216,7 +216,7 @@ export const NPCS = [
           { text: 'Just looking, thanks.', next: 'bye' },
         ] },
 
-        // ---- The Runebound, chapter 1: The Overturned Cart ------------------------------
+        // ---- The Binding, chapter 1: The Overturned Cart ------------------------------
         cart: {
           say: ['Worried? Me? ...Oh, all right. Yes.', 'My second supply cart never made it. Goblins jumped the driver last night on the south road, right before the bridge. Inside the village!',
             "He's fine. But they took my strongbox. Everything I've saved this season is in it."],
@@ -580,7 +580,7 @@ export const NPCS = [
         },
         bye: { say: 'Hmph. Mind the goblins.' },
 
-        // ---- The Runebound, chapter 3: The Empty Hollow -----------------------------
+        // ---- The Binding, chapter 3: The Empty Hollow -----------------------------
         stone: {
           say: ['Now? Now it\'s worse than I feared.', 'I went up to the shrine this morning, like I do every week. The hollow is empty. The runestone is gone.',
             "Without it the binding won't hold for long. Days, maybe. Weeks if we're lucky.", 'Go and look for yourself. Find out who took it. I\'d go, but these knees...'],
@@ -607,7 +607,7 @@ export const NPCS = [
         },
         stoneDone: { say: ['Better, now the pieces are with Aldric. I can sleep for an hour or two at a time.', "Go and see him. He'll need help to remake it."] },
 
-        // ---- The Runebound, chapter 4: Stone and Rune -----------------------------
+        // ---- The Binding, chapter 4: Stone and Rune -----------------------------
         remakeEnd: {
           give: { flag: 'remakePaid', items: [{ item: 'coins', qty: 1000 }] },
           giveFail: 'remakeFull',
@@ -621,7 +621,7 @@ export const NPCS = [
         remakeFull: { say: 'Make a bit of room in your bag first.' },
         remakeAfter: { say: ['He is stirring down there. I hear him at night now.'] },
 
-        // ---- The Runebound, chapter 5: The Sealed Cave -----------------------------
+        // ---- The Binding, chapter 5: The Sealed Cave -----------------------------
         cave: {
           say: ['Now? Now somebody goes down there. I heard picks last night. Under my own floor. Clink, clink, clink, all night long.',
             "The goblins are digging. For him. The stone holds him asleep, but if they break the runes on his door, he won't need to wake up gently.",
@@ -657,7 +657,7 @@ export const NPCS = [
         },
         caveAfter: { say: ['They are digging again. Slower, without their Digmaster. But they are digging.'] },
 
-        // ---- The Runebound, chapter 6 ----------------------------------------------
+        // ---- The Binding, chapter 6 ----------------------------------------------
         final: {
           say: ['They are digging again. Slower, without their Digmaster. But they are digging, and he is waking.',
             "Holt and I couldn't kill him. But we were two tired soldiers with bent swords. You're something else.",
@@ -750,7 +750,7 @@ export const NPCS = [
   },
 
   {
-    // Tobin again, waiting just inside Grubnak's chamber (The Runebound, chapter 6).
+    // Tobin again, waiting just inside Grubnak's chamber (The Binding, chapter 6).
     examine: 'Old Tobin, in his faded Watch coat, with a bent old sword. His knuckles are white on the hilt.',
     id: 'tobinChamber', art: 'tobin', name: 'Tobin the Hermit', short: 'Tobin', area: 'chamber', x: 14, y: 24, radius: 0,
     look: { hair: '#d8d4cc', tunic: '#4a5a3a', pants: '#3a3a30', beard: '#e4e0d8', hat: 'hood', hatColor: '#3e3428' },
@@ -815,7 +815,7 @@ export const NPCS = [
           { text: 'See you, Dorrin.', next: 'bye' },
         ] },
 
-        // ---- The Runebound, chapter 4: the runestone setting -------------------------
+        // ---- The Binding, chapter 4: the runestone setting -------------------------
         setting: {
           say: ['A setting for a runestone? For old Aldric? Ha! Course I can.', 'Steel band to hold it, silver inlay so the runes can flow through. Bring me two steel bars and a silver bar and I\'ll have it done before you can blink.'],
           choices: [
@@ -970,7 +970,7 @@ export const NPCS = [
           next: 'menu',
         },
 
-        // ---- The Runebound, chapter 3: The Empty Hollow -----------------------------
+        // ---- The Binding, chapter 3: The Empty Hollow -----------------------------
         stone: {
           say: (c) => {
             const n = ['runestoneBase', 'runestoneCrown', 'runestoneHeart'].filter((id) => c.count(id) > 0).length;
@@ -997,7 +997,7 @@ export const NPCS = [
         stoneFull: { say: 'Your bag is full, friend. Make a little room first.', next: 'menu' },
         stoneDone: { say: ['The pieces sit in my workshop, humming.'], next: 'menu' },
 
-        // ---- The Runebound, chapter 4: Stone and Rune -----------------------------
+        // ---- The Binding, chapter 4: Stone and Rune -----------------------------
         remake: {
           say: ['I have worked it out. The pieces can be bound back together, but the binding must be fed.',
             'I need twenty rune essence to fill the cracks, thirty tide runes to make it flow, and thirty thought runes to give it will.',
@@ -1037,7 +1037,7 @@ export const NPCS = [
         remakeFull: { say: 'Make room in your bag first. You will need to carry the stone.', next: 'menu' },
         remakeAgain: { set: { gotBindingStone: false }, say: ['Lost it?! ...Very well. The pieces remember being whole. I can coax them together once more.'], next: 'remakeGive' },
         remakeGive: { give: { flag: 'gotBindingStone', items: [{ item: 'bindingStone', qty: 1 }] }, giveFail: 'remakeFull', say: ['There. Guard it with your life this time.'], next: 'menu' },
-        // ---- The Runebound, chapter 6: the rune key ---------------------------------
+        // ---- The Binding, chapter 6: the rune key ---------------------------------
         key: { set: { gotRuneKey: false }, say: [], next: 'keyGive' },
         keyGive: {
           give: { flag: 'gotRuneKey', items: [{ item: 'runeKey', qty: 1 }] },

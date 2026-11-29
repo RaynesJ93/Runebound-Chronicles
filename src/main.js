@@ -274,7 +274,7 @@ function boot() {
     const h = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60);
     return h ? `${h} h ${m} min` : `${m} min`;
   };
-  hud.el.version.textContent = `RuneBound Chronicles v${GAME_VERSION} · ${BUILD_NAME}`;
+  hud.el.version.textContent = `Emberscale Chronicles v${GAME_VERSION} · ${BUILD_NAME}`;
   hud.onSettingsOpen = () => {
     if (hud.el.screenInfo) hud.el.screenInfo.textContent = screenInfo();
     hud.el.saveStatus.textContent = describeSave();
@@ -588,7 +588,7 @@ function boot() {
     const blob = new Blob([exportSave(state)], { type: 'text/plain' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `runebound-save-${new Date().toISOString().slice(0, 10)}.txt`;
+    a.download = `emberscale-save-${new Date().toISOString().slice(0, 10)}.txt`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -2160,7 +2160,7 @@ function boot() {
 
   document.getElementById('loading')?.classList.add('done');
   setTimeout(() => hud.showArea(area.name), 400);
-  setTimeout(() => hud.message(loaded ? 'Welcome back.' : 'Welcome to RuneBound Chronicles.'), 900);
+  setTimeout(() => hud.message(loaded ? 'Welcome back.' : 'Welcome to Emberscale Chronicles.'), 900);
   if (!state.flags.seenMoveHint) {
     hud.showHint(coarse ? 'Tap the ground to walk · tap people to talk' : 'Click to walk, or use WASD / arrow keys · click people to talk');
   }

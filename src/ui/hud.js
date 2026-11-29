@@ -700,7 +700,7 @@ export class Hud {
           + (q.recommend ? `<li class="muted">Recommended: ${q.recommend}</li>` : '');
         const steps = st === 'started' ? `<h4>What to do</h4><ul class="q-list">${q.steps(c).map((s) => `<li>${tick(s.done)} ${s.text}</li>`).join('')}</ul>` : '';
         return `<div class="quest-card q-${st}">
-          ${q.chapter ? `<div class="q-chapter">The Runebound · Chapter ${q.chapter}</div>` : ''}
+          ${q.chapter ? `<div class="q-chapter">The Binding · Chapter ${q.chapter}</div>` : ''}
           <div class="quest-top"><b>${q.name}</b><span class="q-status">${LABEL[st]}</span></div>
           <p class="quest-about">${q.about}</p>
           ${st !== 'done' ? `<button class="quest-giver" data-gmap="${q.giver.area}">${st === 'started' ? 'Quest giver' : 'Start: talk to'} ${q.giver.name}, ${q.giver.where} <span class="guide-pin">📍</span></button>` : ''}

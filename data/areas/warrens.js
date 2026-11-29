@@ -1,5 +1,5 @@
 // The Goblin Warrens — under the sealed cave in north-west Thornwood
-// (The Runebound, chapter 5). Opens once you break the boulders (flag caveOpen).
+// (The Binding, chapter 5). Opens once you break the boulders (flag caveOpen).
 //
 // A landing at the south (back up to Thornwood), a winding tunnel north with a
 // den on each side full of warren goblins, and the great dig at the north end,
@@ -92,7 +92,7 @@ export function buildWarrens() {
     spawn: { x: 22, y: 32, facing: Math.PI },
     exits: [
       { tiles: [{ x: 22, y: 34 }], to: 'route1', at: { x: 7, y: 8 }, facing: 0 },
-      // Through the rune door, once Aldric's key has opened it (The Runebound, chapter 6)
+      // Through the rune door, once Aldric's key has opened it (The Binding, chapter 6)
       { tiles: [{ x: 22, y: 3 }], to: 'chamber', at: { x: 15, y: 27 }, facing: Math.PI, when: (f) => !!f.chamberOpen },
     ],
     spawns: [
