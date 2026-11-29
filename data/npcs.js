@@ -25,7 +25,7 @@ const TIPS = {
   crabs: 'Giant crabs, on the sand round the lake here. Mind the big claw.',
   bandits: 'Bandits have taken over the old farmstead in south-east Thornwood.',
   undead: 'The old graveyard south of here is crawling: skeletons, and ghosts. Either counts.',
-  airElementals: 'Air elementals spin round the air altar in Whispering Vale. They hit with magic, so armour helps less.',
+  airElementals: 'Air elementals spin round the gale altar in Whispering Vale. They hit with magic, so armour helps less.',
   fireImps: 'Fire imps in the Sunken Forge. Small, quick, and they burn. Magic attacks.',
   caveCrawlers: 'Cave crawlers, in the side caverns of Copperdeep Depths. They heal as you fight, so hit hard and don\'t stop. Or the Crawling Pit, first section of the Slayer Caverns behind my camp.',
   bloodbats: 'Bloodbats roost in Copperdeep Hollow. Every bite heals them. Kill them fast, and eat early. Or the Roost, in the Slayer Caverns.',
@@ -412,7 +412,7 @@ export const NPCS = [
         where: { say: (c) => c.starNews?.() || "Nothing's come down for a while. Keep an eye on the sky.", next: 'menu' },
         how: {
           say: ['A star can be size 1 to 5. The bigger it is, the higher the Mining level you need.', 'Every 25 stardust, it shrinks a size. So if a big one is too hard for you, wait for someone... well, wait for it to shrink.',
-            'Bring me the dust. I trade it for the prospector outfit, which helps you learn faster, and for bags of coal and gems.'],
+            'Bring me the dust. I trade it for the Delver\'s outfit, which helps you learn faster, and for bags of coal and gems.'],
           next: 'menu',
         },
         bye: { say: 'Clear skies!' },
@@ -520,14 +520,14 @@ export const NPCS = [
         ] },
         staff: {
           say: ["This old thing? I'm an apprentice of the Tower, or I was. I've a spare one, actually.",
-            "Here, take it, and some runes. Wield the staff, pick Wind Strike in your Combat tab, and every attack casts it.",
-            'Each cast uses an air rune and a mind rune. Water Strike needs Magic level 5 and a water rune too.'],
+            "Here, take it, and some runes. Wield the staff, pick Gale Dart in your Combat tab, and every attack casts it.",
+            'Each cast uses a gale rune and a thought rune. Tide Dart needs Magic level 5 and a tide rune too.'],
           give: { flag: 'gotStaff', items: [{ item: 'apprenticeStaff', qty: 1 }, { item: 'airRune', qty: 60 }, { item: 'mindRune', qty: 50 }, { item: 'waterRune', qty: 20 }] },
           giveFail: 'staffFull',
           next: 'menu',
         },
         staffFull: { say: 'You have no room for it! Free up some space in your bag first.', next: 'menu' },
-        magic: { say: ['Runes hold the power. The staff just points it.', 'Goblins carry air and mind runes; the brute by the tents often has water runes.'], next: 'menu' },
+        magic: { say: ['Runes hold the power. The staff just points it.', 'Goblins carry gale and thought runes; the brute by the tents often has tide runes.'], next: 'menu' },
         mine: { say: ['Copper and tin near the entrance, iron deeper in.', "Dorrin runs the place. Ask him and he'll teach you to mine and smith."], next: 'menu' },
         bye: { say: 'And to you.' },
       },
@@ -761,7 +761,7 @@ export const NPCS = [
           say: ['There he is. Grubnak. Forty years, and he hasn\'t changed. Bigger, if anything.',
             "Listen. When he lifts both fists, the ground under you goes red. Get off it. Fast.",
             "When he roars, his goblins come running. Deal with them, or they'll wear you down.",
-            'And the pillars: ten mind runes each, and the chain pulls him to his knees for a moment. Save them for when you need them.',
+            'And the pillars: ten thought runes each, and the chain pulls him to his knees for a moment. Save them for when you need them.',
             "I'll hold the tunnel. Nothing gets past me. Go."],
         },
         after: {
@@ -947,13 +947,13 @@ export const NPCS = [
         lodeTooLow: { say: (c) => [`The stones only answer to someone who knows a little of runes. Come back with Runecrafting 5 (you have ${c.level('runecrafting')}).`], next: 'menu' },
         lodeStart: {
           set: { lodeQuest: 'started' },
-          say: ['Wonderful. Bring me twenty air runes, to carry the call, and ten rune essence, to wake the stone here.', 'Air runes are made at the air altar, to the north-east of the camp.'],
+          say: ['Wonderful. Bring me twenty gale runes, to carry the call, and ten rune essence, to wake the stone here.', 'Gale runes are made at the gale altar, to the north-east of the camp.'],
           next: 'menu',
         },
         lodeProgress: {
           say: (c) => (c.flags.lodeVale
             ? ["Our stone is awake. Now go to Brambleford and lay your hand on the lodestone in the village square, north of the well. That will wake the rest."]
-            : [`Twenty air runes and ten rune essence. You have ${c.count('airRune')} air runes and ${c.count('runeEssence')} essence.`]),
+            : [`Twenty gale runes and ten rune essence. You have ${c.count('airRune')} gale runes and ${c.count('runeEssence')} essence.`]),
           choices: [
             { text: 'Here they are.', next: 'lodeHandIn', if: (c) => !c.flags.lodeVale && c.count('airRune') >= 20 && c.count('runeEssence') >= 10 },
             { text: 'Thanks.', next: 'menu' },
@@ -964,7 +964,7 @@ export const NPCS = [
           takeFail: 'lodeProgress',
           set: { lodeVale: true },
           reward: { xp: { runecrafting: 100 } },
-          say: ['Aldric walks to the old standing stone by the camp and presses the essence into the cracks round its rune. Then he throws the air runes up over it.',
+          say: ['Aldric walks to the old standing stone by the camp and presses the essence into the cracks round its rune. Then he throws the gale runes up over it.',
             'They burst into a little whirlwind of light, and the rune drinks it in. The stone begins to glow.',
             "There. Ours is awake. But a lodestone alone is just a pretty rock. Go to Brambleford, to the stone in the village square, north of the well, and lay your hand on it. It will wake the others."],
           next: 'menu',
@@ -1000,7 +1000,7 @@ export const NPCS = [
         // ---- The Runebound, chapter 4: Stone and Rune -----------------------------
         remake: {
           say: ['I have worked it out. The pieces can be bound back together, but the binding must be fed.',
-            'I need twenty rune essence to fill the cracks, thirty water runes to make it flow, and thirty mind runes to give it will.',
+            'I need twenty rune essence to fill the cracks, thirty tide runes to make it flow, and thirty thought runes to give it will.',
             "And a setting: a band of steel with a silver inlay, to hold the three pieces as one. I am no smith. But Dorrin the miner is the best there is."],
           choices: [
             { text: "I'll gather it all.", next: 'remakeStart', if: (c) => c.level('runecrafting') >= 10 && c.level('smithing') >= 30 },
@@ -1011,11 +1011,11 @@ export const NPCS = [
         remakeTooLow: { say: "Gladly, but this is skilled work. Come back with Runecrafting 10, to help me channel the runes, and Smithing 30, so you can make the steel Dorrin will need.", next: 'menu' },
         remakeStart: {
           set: { remakeQuest: 'started' },
-          say: ['Good. Twenty essence, thirty water runes, thirty mind runes, and the setting from Dorrin.', 'The binding will not wait forever. Be quick, but be careful.'],
+          say: ['Good. Twenty essence, thirty tide runes, thirty thought runes, and the setting from Dorrin.', 'The binding will not wait forever. Be quick, but be careful.'],
           next: 'menu',
         },
         remakeProgress: {
-          say: (c) => [`I need 20 rune essence (you have ${c.count('runeEssence')}), 30 water runes (${c.count('waterRune')}), 30 mind runes (${c.count('mindRune')}), and Dorrin's setting (${c.count('runestoneSetting') ? 'yes' : 'not yet'}).`],
+          say: (c) => [`I need 20 rune essence (you have ${c.count('runeEssence')}), 30 tide runes (${c.count('waterRune')}), 30 thought runes (${c.count('mindRune')}), and Dorrin's setting (${c.count('runestoneSetting') ? 'yes' : 'not yet'}).`],
           choices: [
             { text: 'Here, everything.', next: 'remakeHandIn', if: (c) => [['runeEssence', 20], ['waterRune', 30], ['mindRune', 30], ['runestoneSetting', 1]].every(([id, n]) => c.count(id) >= n) },
             { text: 'Not yet.', next: 'menu' },
@@ -1045,7 +1045,7 @@ export const NPCS = [
           say: ['So it has come to this. Forty years, and someone must finally face him.',
             'That door was made by my master. Break it, and the binding breaks with it. But it was made to be opened, once, by one of us.',
             'Take this rune key. It opens the door and leaves the chains whole. While they hold, he cannot reach his full strength.',
-            'The pillars in his chamber hold the chains. Feed them mind runes, ten at a time, and they will pull tight. Use them when he is hurting you most.',
+            'The pillars in his chamber hold the chains. Feed them thought runes, ten at a time, and they will pull tight. Use them when he is hurting you most.',
             'Go, and may the wind carry you.'],
           next: 'menu',
         },
@@ -1053,13 +1053,13 @@ export const NPCS = [
         how: {
           say: ['First, mine essence in the quarry to the north-west. Any pickaxe will do, and the crystals never run dry.',
             'Then carry it to an altar and touch the altar. Every piece of essence in your bag becomes a rune at once.',
-            'The better you get, the more runes each essence gives. Air runes double at Runecrafting 11.'],
+            'The better you get, the more runes each essence gives. Gale runes double at Runecrafting 11.'],
           next: 'menu',
         },
         altars: {
-          say: ['The Air altar stands on the windy hill to the north-east. Anyone can use it.',
-            'The Mind altar is in the stone ring to the south-east. You need Runecrafting 2.',
-            'And the Water altar is by the lake to the south-west, at Runecrafting 5.'],
+          say: ['The Gale altar stands on the windy hill to the north-east. Anyone can use it.',
+            'The Thought altar is in the stone ring to the south-east. You need Runecrafting 2.',
+            'And the Tide altar is by the lake to the south-west, at Runecrafting 5.'],
           next: 'menu',
         },
         chest: {

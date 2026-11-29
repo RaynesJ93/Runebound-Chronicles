@@ -399,6 +399,22 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### More original names: runes, spells, outfits (v0.64.0)
+
+After a check for names that are too close to Old School RuneScape, these were renamed in everything the player sees (ids, art keys and saves unchanged):
+
+| Was | Now |
+|---|---|
+| Air / Water / Earth / Fire rune (and altar) | **Gale / Tide / Stone / Ember** |
+| Mind / Body rune | **Thought / Vigour** |
+| Cosmic / Chaos / Nature / Law / Death rune | **Star / Rift / Bloom / Oath / Grave** |
+| Combat spells: Wind/Water/Earth/Fire × Strike/Bolt/Blast/Wave | **Gale/Tide/Stone/Ember × Dart/Lance/Burst/Storm** (e.g. Ember Lance) |
+| Low Alchemy / High Alchemy | **Lesser Transmute / Greater Transmute** |
+| Prospector helmet, jacket, legs, boots | **Delver's helmet, coat, trousers, boots** |
+| Smith's tunic, trousers, gloves, boots | **Forgemaster's apron, trousers, gloves, boots** |
+
+Air elementals keep their name. The game's own name is still to be decided (RuneBound clashes with Fantasy Flight's *Runebound*; Glyphbound is taken too). Older sections still use the old names.
+
 ### Metal names: Azurite, Verdite, Glyphite (v0.63.0)
 
 To keep clear of other games' names ("mithril" is a registered trademark for game software, and "runite" is closely tied to RuneScape), the top three metals were renamed in everything the player sees:

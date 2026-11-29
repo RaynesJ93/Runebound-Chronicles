@@ -41,7 +41,7 @@ export const ACHIEVEMENTS = [
   { id: 'e_leather10', tier: 'easy', name: 'Tan 10 cowhides', hint: "Hilda's tanning rack, by Brambleford's cow field.", ...get('leather', 10) },
   { id: 'e_cows10', tier: 'easy', name: 'Kill 10 cows', hint: "Brambleford's cow field.", ...kill('cow', 10) },
   { id: 'e_goblins20', tier: 'easy', name: 'Kill 20 goblins', hint: 'Goblins roam Thornwood.', ...kill('goblin', 20) },
-  { id: 'e_air100', tier: 'easy', name: 'Craft 100 air runes', hint: 'Rune essence at the air altar, north-east of the Whispering Vale.', ...get('airRune', 100) },
+  { id: 'e_air100', tier: 'easy', name: 'Craft 100 gale runes', hint: 'Rune essence at the gale altar, north-east of the Whispering Vale.', ...get('airRune', 100) },
   { id: 'e_vale', tier: 'easy', name: 'Visit the Whispering Vale', hint: 'Off the east edge of Thornwood.', ...visit('vale') },
   { id: 'e_lodestones', tier: 'easy', name: 'Finish The Sleeping Stones', hint: 'The lodestone quest.', ...quest('lodestones') },
   // (v0.58.2)
@@ -50,9 +50,9 @@ export const ACHIEVEMENTS = [
   { id: 'e_shortbow15', tier: 'easy', name: 'Fletch 15 shortbows', hint: 'A knife on normal logs (Fletching 5).', ...get('shortbow', 15) },
   { id: 'e_chickens15', tier: 'easy', name: 'Kill 15 chickens', hint: "The chicken pen in Brambleford.", ...kill('chicken', 15) },
   { id: 'e_spiders10', tier: 'easy', name: 'Kill 10 giant spiders', hint: 'They lurk in Thornwood.', ...kill('giantSpider', 10) },
-  { id: 'e_water100', tier: 'easy', name: 'Craft 100 water runes', hint: 'The water altar, south-west of the Whispering Vale (Runecrafting 5).', ...get('waterRune', 100) },
+  { id: 'e_water100', tier: 'easy', name: 'Craft 100 tide runes', hint: 'The tide altar, south-west of the Whispering Vale (Runecrafting 5).', ...get('waterRune', 100) },
   { id: 'e_mine', tier: 'easy', name: 'Visit Copperdeep Mine', hint: 'North of Thornwood.', ...visit('mine') },
-  { id: 'e_wind25', tier: 'easy', name: 'Cast Wind Strike 25 times', hint: 'Your first combat spell: an air and a mind rune each.', ...cast('windStrike', 25) },
+  { id: 'e_wind25', tier: 'easy', name: 'Cast Gale Dart 25 times', hint: 'Your first combat spell: a gale and a thought rune each.', ...cast('windStrike', 25) },
   // Fletching and Smithing (v0.58.3)
   { id: 'e_shafts150', tier: 'easy', name: 'Fletch 150 arrow shafts', hint: 'A knife on normal logs: 15 shafts a log.', ...get('arrowShaft', 150) },
   { id: 'e_bronzeArrows100', tier: 'easy', name: 'Fletch 100 bronze arrows', hint: 'Headless arrows and bronze arrowtips.', ...get('bronzeArrow', 100) },
@@ -71,7 +71,7 @@ export const ACHIEVEMENTS = [
   { id: 'm_bessie10', tier: 'medium', name: 'Defeat Old Bessie 10 times', hint: "Her pen in Brambleford's cow field (Slayer 20).", ...kill('oldBessie', 10) },
   { id: 'm_alpha5', tier: 'medium', name: 'Defeat the Alpha Wolf 5 times', hint: 'The leader of the Thornwood wolves.', ...kill('alphaWolf', 5) },
   { id: 'm_slayer5', tier: 'medium', name: 'Finish 5 Slayer tasks', hint: "Kesta at the Hunters' camp hands them out.", check: (c) => c.count('slayer:done') >= 5, progress: (c) => [Math.min(5, c.count('slayer:done')), 5] },
-  { id: 'm_cosmic200', tier: 'medium', name: 'Craft 200 cosmic runes', hint: 'The island altar in Lumenhaven (Runecrafting 27).', ...get('cosmicRune', 200) },
+  { id: 'm_cosmic200', tier: 'medium', name: 'Craft 200 star runes', hint: 'The island altar in Lumenhaven (Runecrafting 27).', ...get('cosmicRune', 200) },
   { id: 'm_greenmire', tier: 'medium', name: 'Visit Greenmire Rainforest', hint: "South of Brambleford, over the river bridge.", ...visit('rainforest') },
   { id: 'm_ruby10', tier: 'medium', name: 'Cut 10 rubies', hint: 'A chisel on an uncut ruby (Crafting 34).', ...get('ruby', 10) },
   // (v0.58.2)
@@ -81,7 +81,7 @@ export const ACHIEVEMENTS = [
   { id: 'm_chief', tier: 'medium', name: 'Defeat the Goblin Chief', hint: "The goblin camp in west Thornwood.", ...kill('goblinChief') },
   { id: 'm_bloodbats30', tier: 'medium', name: 'Kill 30 bloodbats', hint: 'The Slayer Caverns or Copperdeep Hollow (Slayer 25).', ...kill('bloodbat', 30) },
   { id: 'm_war', tier: 'medium', name: 'Finish Echoes of the War', hint: 'A quest.', ...quest('war') },
-  { id: 'm_alch50', tier: 'medium', name: 'Cast High Alchemy 50 times', hint: 'Turns an item into coins: 1 nature and 5 fire runes (Magic 55).', ...cast('highAlch', 50) },
+  { id: 'm_alch50', tier: 'medium', name: 'Cast Greater Transmute 50 times', hint: 'Turns an item into coins: 1 bloom and 5 ember runes (Magic 55).', ...cast('highAlch', 50) },
   // Fletching and Smithing (v0.58.3)
   { id: 'm_steelArrows250', tier: 'medium', name: 'Fletch 250 steel arrows', hint: 'Headless arrows and steel arrowtips (Fletching 30).', ...get('steelArrow', 250) },
   { id: 'm_mapleLong25', tier: 'medium', name: 'Fletch 25 maple longbows', hint: 'A knife on maple logs (Fletching 55).', ...get('mapleLongbow', 25) },
@@ -99,7 +99,7 @@ export const ACHIEVEMENTS = [
   { id: 'h_wyrm50', tier: 'hard', name: 'Slay 50 ember wyrms', hint: 'The Slayer Caverns or the Sunken Forge (Slayer 60).', ...kill('emberWyrm', 50) },
   { id: 'h_vinegrasp50', tier: 'hard', name: 'Slay 50 vinegrasp horrors', hint: 'The deepest cavern (Slayer 70).', ...kill('vinegraspHorror', 50) },
   { id: 'h_dragonstone5', tier: 'hard', name: 'Cut 5 dragonstones', hint: 'From ember wyrms and vinegrasp horrors (Crafting 55).', ...get('dragonstone', 5) },
-  { id: 'h_death500', tier: 'hard', name: 'Craft 500 death runes', hint: 'The shadow hollow in Lumenhaven (Runecrafting 65).', ...get('deathRune', 500) },
+  { id: 'h_death500', tier: 'hard', name: 'Craft 500 grave runes', hint: 'The shadow hollow in Lumenhaven (Runecrafting 65).', ...get('deathRune', 500) },
   { id: 'h_wyrmhide', tier: 'hard', name: 'Wear a wyrmhide body', hint: 'Sewn from ember wyrm hides (Crafting 72, Ranged 50).', check: (c) => c.wearing('wyrmhideBody') },
   { id: 'h_slayer25', tier: 'hard', name: 'Finish 25 Slayer tasks', hint: 'Any tasks from Kesta.', check: (c) => c.count('slayer:done') >= 25, progress: (c) => [Math.min(25, c.count('slayer:done')), 25] },
   { id: 'h_story', tier: 'hard', name: 'Finish The Runebound', hint: 'The end of the story.', ...quest('final') },

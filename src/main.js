@@ -348,7 +348,7 @@ function boot() {
       sub: `Magic ${sp.level} · ${runes(sp)}${sp.alch ? ` · ${Math.round(sp.alch * 100)}% of an item's value` : ''}` })));
   };
 
-  // Spellbook spells (v0.51.0). Teleports go at once; alchemy waits for you
+  // Spellbook spells (v0.51.0). Teleports go at once; transmuting waits for you
   // to tap an item in your bag (pendingAlch).
   let pendingAlch = null;
   const payRunes = (sp) => {
@@ -374,7 +374,7 @@ function boot() {
     hud.openInventory();
     hud.message(`${sp.name}: tap the item to turn into coins.`);
   };
-  const alchemy = (i) => {
+  const transmuting = (i) => {
     const sp = pendingAlch.sp;
     pendingAlch = null;
     const s = inventory.slots[i];
@@ -504,7 +504,7 @@ function boot() {
     return null;
   };
   hud.onSlotTap = (i, x, y) => {
-    if (pendingAlch && Date.now() - pendingAlch.at < 30000) { alchemy(i); return; } // the next tap after casting alchemy
+    if (pendingAlch && Date.now() - pendingAlch.at < 30000) { transmuting(i); return; } // the next tap after casting transmuting
     pendingAlch = null;
     const use = state.settings.itemTap === 'menu' ? null : quickUse(i, x, y);
     if (use) use(); else hud.onSlotMenu(i, x, y);
@@ -1539,13 +1539,13 @@ function boot() {
     if (p.snapped) { hud.showDialog(['The pillar is dark. Its chain has snapped.']); return; }
     if (!boss) { hud.showDialog(p.interact || ['A rune pillar.']); return; }
     if (p.used) { hud.message('This pillar has nothing left to give.'); return; }
-    if (runeCount('mindRune') < PILLAR_RUNES) { hud.message(`You need ${PILLAR_RUNES} mind runes to feed the pillar.`); return; }
+    if (runeCount('mindRune') < PILLAR_RUNES) { hud.message(`You need ${PILLAR_RUNES} thought runes to feed the pillar.`); return; }
     takeRunes({ mindRune: PILLAR_RUNES });
     refreshInventory();
     p.used = true;
     p.flashAt = time;
     combat.pinBoss(boss, 5, 4);
-    hud.message(`You press ${PILLAR_RUNES} mind runes into the pillar. Its chain blazes and pulls tight: ${boss.name} is pinned!`);
+    hud.message(`You press ${PILLAR_RUNES} thought runes into the pillar. Its chain blazes and pulls tight: ${boss.name} is pinned!`);
   };
   // Books and letters: tap to read, one page per dialogue box.
   const readItem = (id) => hud.showDialog(ITEMS[id].read, null, ITEMS[id].name);

@@ -322,7 +322,7 @@ export const ENEMIES = {
     attack: 18, strength: 20, defence: 18, attackBonus: 6, strengthBonus: 6, defenceBonus: 15, maxHit: 4,
     speed: 4, attackType: 'magic', aggressive: false, wander: 3, leash: 6, respawn: 45, // not aggressive: low-level runecrafters use the air altar
     look: { skin: '#dce4ec', hair: '#dce4ec', tunic: '#dce4ec', pants: '#dce4ec', robe: true, eyes: '#a8e8ff' },
-    examine: 'A living whirlwind, drawn to the air altar. Leaves and grit spin round its glowing heart.',
+    examine: 'A living whirlwind, drawn to the gale altar. Leaves and grit spin round its glowing heart.',
     loot: {
       always: [],
       main: [{ item: 'airRune', min: 15, max: 40, chance: 1 / 2 }, { item: 'runeEssence', min: 1, max: 4, chance: 1 / 4 }, { item: 'mindRune', min: 5, max: 15, chance: 1 / 6 }, { item: 'feather', min: 10, max: 30, chance: 1 / 6 }, { item: 'uncutSapphire', qty: 1, chance: 1 / 32 }],
@@ -505,7 +505,7 @@ export const ENEMIES = {
     attack: 46, strength: 48, defence: 55, attackBonus: 18, strengthBonus: 20, defenceBonus: 45, maxHit: 9,
     speed: 4, attackType: 'magic', aggressive: true, aggroRange: 3, wander: 3, leash: 7, respawn: 50,
     look: { skin: '#2a2438', hair: '#141020', tunic: '#2a2438', pants: '#141020', eyes: '#c8a8ff' },
-    examine: 'A shadow with nothing to cast it. The death altar\'s cold has soaked into it.',
+    examine: 'A shadow with nothing to cast it. The grave altar\'s cold has soaked into it.',
     loot: {
       main: [
         { item: 'runeEssence', min: 3, max: 5, chance: 1 / 3 },

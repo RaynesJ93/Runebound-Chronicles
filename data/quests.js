@@ -24,7 +24,7 @@ export const QUESTS = [
     requires: { runecrafting: 5 },
     flag: 'lodeQuest',
     steps: (c) => [
-      { text: `Bring Aldric 20 air runes (you have ${c.count('airRune')}) and 10 rune essence (you have ${c.count('runeEssence')})`, done: !!c.flags.lodeVale },
+      { text: `Bring Aldric 20 gale runes (you have ${c.count('airRune')}) and 10 rune essence (you have ${c.count('runeEssence')})`, done: !!c.flags.lodeVale },
       { text: "Touch the lodestone in Brambleford's square to wake the network", done: !!c.flags.lodeOn },
     ],
     rewards: ['Teleport between lodestones in every area', 'Runecrafting and Magic XP'],
@@ -95,8 +95,8 @@ export const QUESTS = [
       const made = !!c.flags.stoneRemade;
       return [
         { text: `Bring Aldric 20 rune essence (you have ${c.count('runeEssence')})`, done: made || c.count('runeEssence') >= 20 },
-        { text: `Bring Aldric 30 water runes (you have ${c.count('waterRune')})`, done: made || c.count('waterRune') >= 30 },
-        { text: `Bring Aldric 30 mind runes (you have ${c.count('mindRune')})`, done: made || c.count('mindRune') >= 30 },
+        { text: `Bring Aldric 30 tide runes (you have ${c.count('waterRune')})`, done: made || c.count('waterRune') >= 30 },
+        { text: `Bring Aldric 30 thought runes (you have ${c.count('mindRune')})`, done: made || c.count('mindRune') >= 30 },
         { text: 'Get a runestone setting from Dorrin in Copperdeep Mine (he needs 2 steel bars and a silver bar)', done: made || c.count('runestoneSetting') >= 1 },
         { text: 'Give it all to Aldric so he can remake the stone', done: made },
         { text: 'Set the Binding Stone in the stone shrine', done: !!c.flags.stonePlaced },
@@ -130,12 +130,12 @@ export const QUESTS = [
     giver: { name: 'Tobin the Hermit', where: "The hermit's hut, Thornwood", area: 'route1' },
     about: 'Forty years ago Grubnak could not be killed, only bound. Now he is waking. Go through the door and face him.',
     requiresQuests: ['cave'],
-    recommend: 'Combat level 35+, plenty of food, and 30 mind runes for the rune pillars',
+    recommend: 'Combat level 35+, plenty of food, and 30 thought runes for the rune pillars',
     flag: 'finalQuest',
     steps: (c) => [
       { text: 'Ask Aldric in Whispering Vale for a way through the rune door', done: !!c.flags.chamberOpen || c.have('runeKey') },
       { text: "Open the rune door in the Goblin Warrens' great dig", done: !!c.flags.chamberOpen },
-      { text: 'Face Grubnak in his chamber. Watch for red ground, and feed the rune pillars mind runes to pin him', done: !!c.flags.grubnakDown },
+      { text: 'Face Grubnak in his chamber. Watch for red ground, and feed the rune pillars thought runes to pin him', done: !!c.flags.grubnakDown },
       ...(c.flags.grubnakDown ? [
         { text: 'Lay your hand on the stone that was Grubnak', done: !!c.flags.runeSealed },
         { text: 'Talk to Tobin in the chamber', done: !!c.flags.tobinThanked },
@@ -157,7 +157,7 @@ export const QUESTS = [
       { text: 'Get an ember core from the Molten beast, in the far hall of the Sunken Forge', done: c.count('emberCore') >= 1 },
       { text: 'Take them all to Dorrin in Copperdeep Mine', done: false },
     ],
-    rewards: ["The great furnace in the Sunken Forge works again", "Dorrin's smith's outfit (+6% Smithing XP for the full set)", '12,000 Smithing XP and 6,000 Mining XP'],
+    rewards: ["The great furnace in the Sunken Forge works again", "Dorrin's Forgemaster's outfit (+6% Smithing XP for the full set)", '12,000 Smithing XP and 6,000 Mining XP'],
   },
 ];
 

@@ -139,7 +139,7 @@ export function buildLumenhaven() {
   // The shadow hollow (death): dead and gloom trees, bones, a skeleton
   for (const [x, y] of [[29, 5], [43, 5], [28, 9], [44, 9], [32, 3], [40, 3]]) put('tree', x, y, { variant: k2(x) ? 'dead' : 'gloom' });
   for (const [x, y] of [[33, 8], [40, 8], [35, 10], [38, 4]]) put('bones', x, y, { blocks: false });
-  put('skeleton', 31, 7, { blocks: false, interact: ['Someone who came for the death runes.'] });
+  put('skeleton', 31, 7, { blocks: false, interact: ['Someone who came for the grave runes.'] });
   for (const [x, y] of [[34, 11], [39, 11]]) decor('faeLantern', x, y, 'fae lantern', 'Even here, a lantern. Its light looks smaller than it should.', { light: LANTERN });
   one('sign', 37, 13, { interact: ['THE SHADOW HOLLOW', 'Turn back.'] });
 
