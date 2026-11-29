@@ -32,7 +32,7 @@ import { SHOPS } from '../data/shops.js';
 import { splitOnDeath, graveFee, reclaim, GRAVE_SECONDS, FREE_SECONDS } from './items/death.js';
 import { TREES, AXES, SWING_TICKS } from '../data/woodcutting.js';
 import { RECIPES, GROUP_OF, BONES } from '../data/fletching.js';
-import { ROCKS, PICKAXES, MINE_TICKS, gemChance, rollGem, ETERNAL_SMELT, SMELTS_TO } from '../data/mining.js';
+import { ROCKS, PICKAXES, MINE_TICKS, gemChance, rollGem, ETERNAL_CHANCE, SMELTS_TO } from '../data/mining.js';
 import { STAR_SITES, DUST_PER_SIZE, FIRST_STAR, NEXT_STAR, STAR_LIFETIME, rollSize } from '../data/stars.js';
 import { MAP_NAME } from '../data/mapLabels.js';
 import { QUESTS, questStatus, questById, QUEST_HOOKS, QUEST_DROPS } from '../data/quests.js';
@@ -1724,7 +1724,9 @@ function boot() {
   const hasItem = (id) => inventory.count(id) > 0 || state.equipment.weapon?.id === id;
   // In your bag, your bank or lying on the ground nearby (for quest items).
   const haveAnywhere = (id) => inventory.count(id) > 0 || bank.count(id) > 0 || ground.list.some((g) => g.item === id);
-  const bestTool = (g, d) => (g.perSpot ? (hasItem(d.tool) ? { id: d.tool, bonus: 0 } : null)
+  // The eternal harpoon (v0.67.0): fishes at any spot, with no bait, from Fishing 50
+  const eternalHarpoon = () => hasItem('eternalHarpoon') && book.level('fishing') >= 50;
+  const bestTool = (g, d) => (g.perSpot ? (eternalHarpoon() ? { id: 'eternalHarpoon', bonus: 0 } : hasItem(d.tool) ? { id: d.tool, bonus: 0 } : null)
     : g.tools.find((t) => hasItem(t.id) && book.level(g.skill) >= t.level));
   const trunk = (prop) => prop.tiles[0];
   const fallen = new Set(); // stumps and empty rocks right now (any area)
@@ -1736,7 +1738,7 @@ function boot() {
     if (!d) return;
     if (prop.depleted) { hud.message(g.gone); return; }
     if (book.level(g.skill) < levelOf(g, d)) { hud.message(g.levelMsg(d)); return; }
-    if (g.perSpot) {
+    if (g.perSpot && !eternalHarpoon()) {
       if (!hasItem(d.tool)) { hud.message(`You need a ${d.toolName} to fish here. Old Finn or Pell can help.`); return; }
       if (d.bait && !inventory.count(d.bait)) { hud.message(`You need ${d.bait === 'feather' ? 'feathers' : 'fishing bait'} to fish here.`); return; }
     } else if (!bestTool(g)) {
@@ -1761,14 +1763,18 @@ function boot() {
     if (rng() >= chance) return;
     let item = d.gems ? rollGem(rng) : g.item(d);
     // The eternal pickaxe: sometimes the ore comes out already smelted
-    const smelted = tool.id === 'eternalPickaxe' && SMELTS_TO[item] && rng() < ETERNAL_SMELT;
+    const smelted = tool.id === 'eternalPickaxe' && SMELTS_TO[item] && rng() < ETERNAL_CHANCE;
     if (smelted) item = SMELTS_TO[item];
+    // The eternal axe (v0.67.0): sometimes the log comes out already carved into its shortbow
+    const bow = tool.id === 'eternalAxe' && rng() < ETERNAL_CHANCE ? RECIPES.find((r) => r.group === item && /hortbow$/.test(r.id)) : null;
+    if (bow) item = Object.keys(bow.gives)[0];
     if (!gain(item, 1)) { hud.message(fullBag(g)); stopActivity(); return; }
     hud.itemDrop(item, 1);
     // Bountiful Harvest (task perk): sometimes a second one
     if (perk('bountiful') && !prop.star && rng() < 0.1 && gain(item, 1)) hud.itemDrop(item, 1);
     book.add(g.skill, d.xp);
     if (smelted) book.add('smithing', SMELTING.find((r) => r.id === item)?.xp || 0);
+    if (bow) book.add('fletching', bow.xp);
     if (prop.star) { refreshInventory(); starMined(a); return; }
     // Mining sometimes turns up a gem too.
     if (g.skill === 'mining' && d.ore !== 'runeEssence' && !d.gems && rng() < gemChance(book.level('mining'))) {
@@ -1800,15 +1806,21 @@ function boot() {
 
   const fishStep = (a) => {
     const d = a.d;
-    if (d.bait && !inventory.count(d.bait)) { hud.message(`You have run out of ${d.bait === 'feather' ? 'feathers' : 'bait'}.`); stopActivity(); return; }
+    const eternal = eternalHarpoon();
+    const bait = eternal ? null : d.bait;
+    if (bait && !inventory.count(bait)) { hud.message(`You have run out of ${bait === 'feather' ? 'feathers' : 'bait'}.`); stopActivity(); return; }
     const c = rollCatch(d);
     if (!c) return;
     if (!roomFor(c.item)) { hud.message(fullBag(a.g)); stopActivity(); return; }
-    if (d.bait) inventory.remove(d.bait, 1);
-    gain(c.item, 1);
-    hud.itemDrop(c.item, 1);
-    if (perk('bountiful') && rng() < 0.1 && gain(c.item, 1)) hud.itemDrop(c.item, 1);
+    if (bait) inventory.remove(bait, 1);
+    // The eternal harpoon: sometimes the fish comes out already cooked
+    const cooked = eternal && rng() < ETERNAL_CHANCE ? COOKING.find((r) => r.raw === c.item && Object.keys(r.uses).length === 1) : null;
+    const item = cooked ? cooked.id : c.item;
+    gain(item, 1);
+    hud.itemDrop(item, 1);
+    if (perk('bountiful') && rng() < 0.1 && gain(item, 1)) hud.itemDrop(item, 1);
     book.add('fishing', c.xp);
+    if (cooked) book.add('cooking', cooked.xp);
     refreshInventory();
     // stop once none of the fish you can catch here would fit
     const lvl = book.level('fishing');

@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 29 Nov 2026 | v0.67.0: Eternal axe and eternal harpoon in Tobin's task shop (750 points each). The axe (Woodcutting 50) gives a 30% chance of a log coming out as its shortbow with Fletching XP; the harpoon (Fishing 50) fishes at any spot with no bait, and gives a 30% chance of the fish coming out cooked with Cooking XP. |
 | 29 Nov 2026 | v0.66.0: Eternal pickaxe in Tobin's task shop (750 points, Mining 50): mines faster than glyphite, and each ore has a 30% chance to come out as a bar with its Smithing XP (coal gives steel bars). |
 | 29 Nov 2026 | v0.65.0: The game is now **Emberscale Chronicles** (RuneBound clashed with the *Runebound* board games). The main story is now The Binding, with the Binder's cape. Saves and the web address unchanged. |
 | 29 Nov 2026 | v0.64.0: More original names: runes and altars (Gale, Tide, Stone, Ember, Thought, Vigour, Star, Rift, Bloom, Oath, Grave), combat spells (Dart, Lance, Burst, Storm), Lesser/Greater Transmute, the Delver's and Forgemaster's outfits. Names only; saves unchanged. |

@@ -1085,6 +1085,8 @@ DERIVED['rangersBackpack'] = dict(icon=('bag', _PACK), small=('bag', _PACK), gea
 # v0.66.0 eternal pickaxe: the glyphite pickaxe in ember orange (stand-in until painted)
 _EMBER = ramp_to(['#2a0802', '#8a2a08', '#e8701a', '#ffe08a'])
 DERIVED['eternalPickaxe'] = dict(icon=('runePickaxe', _EMBER), small=('runePickaxe', _EMBER))
+DERIVED['eternalAxe'] = dict(icon=('runeAxe', _EMBER), small=('runeAxe', _EMBER))
+DERIVED['eternalHarpoon'] = dict(icon=('harpoon', _EMBER), small=('harpoon', _EMBER))
 # v0.62.0 spell pouch: the coin pouch in deep violet (stand-in until painted)
 _SPOUCH = ramp_to(['#140a24', '#3a2066', '#7a4ac0', '#d8b8ff'])
 DERIVED['spellPouch'] = dict(icon=('coinPouch', _SPOUCH), small=('coinPouch', _SPOUCH))
