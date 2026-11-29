@@ -1,4 +1,4 @@
-# RuneBound Chronicles
+# Emberscale Chronicles
 
 A browser-based 2D pixel-art fantasy RPG for desktop and iPhone.
 

@@ -867,7 +867,7 @@ export const ITEMS = {
   },
   emberCore: { name: 'Ember core', value: 0, examine: 'A lump of rock from the Molten beast. It glows from within and never cools. Dorrin needs it.' },
 
-  // ---- The Runebound (main story) ---------------------------------------------------
+  // ---- The Binding (main story) ---------------------------------------------------
   // read: pages shown when you tap the item (one dialogue box each).
   pellsStrongbox: { name: "Pell's strongbox", value: 0, examine: "A battered iron box with Pell's name scratched on the lid. Still locked, luckily." },
   runestoneBase: { name: 'Runestone base', value: 0, examine: 'The broad bottom of the shrine\'s runestone. Carved runes still glow along its broken edge.' },
@@ -880,7 +880,7 @@ export const ITEMS = {
     equip: { slot: 'weapon', req: { attack: 35 }, type: 'slash', speed: 4, att: { stab: 10, slash: 28, crush: 2 }, def: { slash: 2 }, str: 26, look: { weapon: 'steel', blade: 9 } },
   },
   runeboundCape: {
-    name: 'Runebound cape', value: 0, rare: true, examine: 'A deep blue cloak with a glowing rune. Worn by the one who bound Grubnak for ever.',
+    name: "Binder's cape", value: 0, rare: true, examine: 'A deep blue cloak with a glowing rune. Worn by the one who bound Grubnak for ever.',
     equip: { slot: 'cape', req: { defence: 30 }, att: { stab: 3, slash: 3, crush: 3, ranged: 3, magic: 3 }, def: { stab: 5, slash: 5, crush: 5, ranged: 5, magic: 4 }, str: 3, look: {} },
   },
   // ---- Slayer (data/slayer.js) ---------------------------------------------------------

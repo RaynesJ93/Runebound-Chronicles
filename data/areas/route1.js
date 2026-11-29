@@ -325,7 +325,7 @@ export function buildRoute1() {
       { tiles: [{ x: 55, y: H - 1 }, { x: 56, y: H - 1 }], to: 'brambleford', at: { x: 21, y: 1 }, facing: 0 },
       { tiles: [{ x: 30, y: 1 }, { x: 31, y: 1 }], to: 'mine', at: { x: 15, y: 26 }, facing: Math.PI },
       { tiles: [{ x: W - 1, y: 48 }, { x: W - 1, y: 49 }], to: 'vale', at: { x: 2, y: 29 }, facing: Math.PI / 2 },
-      // The sealed cave: only once you've broken the boulders (The Runebound, chapter 5)
+      // The sealed cave: only once you've broken the boulders (The Binding, chapter 5)
       { tiles: [{ x: 7, y: 7 }], to: 'warrens', at: { x: 22, y: 35 }, facing: Math.PI, when: (f) => !!f.caveOpen },
       { tiles: [{ x: 38, y: 75 }], to: 'slayerCave', at: { x: 32, y: 42 }, facing: Math.PI },
       // v0.51.0: step into the fairy ring and you're pulled into Lumenhaven
@@ -362,7 +362,7 @@ export function buildRoute1() {
       { enemy: 'wolf', x: 74, y: 20 }, { enemy: 'wolf', x: 80, y: 13 }, { enemy: 'wolf', x: 86, y: 24 },
       { enemy: 'wolf', x: 92, y: 17 }, { enemy: 'wolf', x: 77, y: 28 }, { enemy: 'wolf', x: 100, y: 22 },
       { enemy: 'alphaWolf', x: 96, y: 10 },
-      // The Runebound, chapter 3: only once you've woken him (data/quests.js)
+      // The Binding, chapter 3: only once you've woken him (data/quests.js)
       { enemy: 'goblinChief', x: 15, y: 38, when: (f) => !!f.chiefAwake },
     ],
   };

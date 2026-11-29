@@ -34,7 +34,7 @@ export const QUESTS = [
     chapter: 1,
     name: 'The Overturned Cart',
     giver: { name: 'Pell the Shopkeeper', where: 'General Store, Brambleford', area: 'brambleford' },
-    about: "Pell's supply cart was raided on the south road, and his strongbox is gone. The first chapter of The Runebound.",
+    about: "Pell's supply cart was raided on the south road, and his strongbox is gone. The first chapter of The Binding.",
     recommend: 'Combat level 5+ (goblin brutes)',
     flag: 'cartQuest',
     steps: (c) => [
@@ -126,7 +126,7 @@ export const QUESTS = [
   {
     id: 'final',
     chapter: 6,
-    name: 'The Runebound',
+    name: 'The Binding',
     giver: { name: 'Tobin the Hermit', where: "The hermit's hut, Thornwood", area: 'route1' },
     about: 'Forty years ago Grubnak could not be killed, only bound. Now he is waking. Go through the door and face him.',
     requiresQuests: ['cave'],
@@ -142,7 +142,7 @@ export const QUESTS = [
         { text: 'Bring the news to Elder Maren in Brambleford', done: false },
       ] : []),
     ],
-    rewards: ["Holt's sword (Attack 35)", 'The Runebound cape (Defence 30)', '5,000 coins', 'Attack, Strength, Defence and Hitpoints XP'],
+    rewards: ["Holt's sword (Attack 35)", "The Binder's cape (Defence 30)", '5,000 coins', 'Attack, Strength, Defence and Hitpoints XP'],
   },
   {
     id: 'coldForge',

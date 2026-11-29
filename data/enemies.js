@@ -187,7 +187,7 @@ export const ENEMIES = {
       rare: { chance: 1 / 16, table: [{ item: 'warCharm', qty: 1 }] },
     },
   },
-  // ---- The Goblin Warrens (The Runebound, chapter 5) ----
+  // ---- The Goblin Warrens (The Binding, chapter 5) ----
   warrenGoblin: {
     id: 'warrenGoblin', name: 'Warren goblin', level: 20, hp: 30,
     attack: 16, strength: 15, defence: 14,
@@ -229,7 +229,7 @@ export const ENEMIES = {
       rare: { chance: 1 / 12, table: [{ item: 'warCharm', qty: 1 }] },
     },
   },
-  // ---- The Runebound, chapter 6: the warlord himself ----
+  // ---- The Binding, chapter 6: the warlord himself ----
   grubnak: {
     id: 'grubnak', name: 'Grubnak', level: 40, hp: 90, boss: true,
     attack: 30, strength: 28, defence: 16,

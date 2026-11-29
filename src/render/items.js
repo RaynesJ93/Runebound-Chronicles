@@ -249,7 +249,7 @@ const DRAW = {
     }
     b.rect(4, 10, 8, 1, hex('#5a3a1e'));
   },
-  // The Runebound, chapter 3: the three pieces of the broken runestone.
+  // The Binding, chapter 3: the three pieces of the broken runestone.
   runeKey(b) {
     const [d, m, l, g] = [hex('#3e424c'), hex('#6a707c'), hex('#9aa0ac'), hex('#7ff0e0')];
     b.ellipse(5, 5, 3.6, 3.6, d); b.ellipse(5, 4.6, 3, 3, m); b.ellipse(5, 5, 1.4, 1.4, [0, 0, 0]);
@@ -273,7 +273,7 @@ const DRAW = {
   runestoneBase(b) { shard(b, [[2, 14], [14, 14], [13, 9], [10, 7], [7, 9], [3, 8]], [[5, 12], [6, 11], [7, 12], [9, 11], [10, 12], [11, 11]]); },
   runestoneCrown(b) { shard(b, [[8, 1], [12, 7], [13, 12], [6, 13], [3, 9]], [[8, 5], [8, 6], [7, 7], [9, 7], [8, 9], [8, 10]]); },
   runestoneHeart(b) { shard(b, [[4, 3], [11, 2], [14, 8], [11, 14], [4, 13], [2, 8]], [[6, 6], [7, 7], [8, 8], [9, 7], [10, 6], [8, 10], [8, 11]]); },
-  // The Runebound: Pell's strongbox, the goblin token and Holt's journal.
+  // The Binding: Pell's strongbox, the goblin token and Holt's journal.
   pellsStrongbox(b) {
     const [d, m, l] = [hex('#3a3a40'), hex('#62626c'), hex('#8e8e98')];
     b.rect(2, 6, 12, 8, m);
