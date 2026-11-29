@@ -46,7 +46,7 @@ export function buildChamber() {
   // Four rune pillars, each holding one of Grubnak's chains. During the fight,
   // 10 mind runes pull a chain tight (usePillar in main.js). Chain 0 is the one
   // that snaps in phase 2.
-  const pillarText = ['A rune pillar, humming. A chain of blue light runs from it to Grubnak.', 'In a fight, you could feed it runes to pull his chain tight. Ten mind runes, Tobin said.'];
+  const pillarText = ['A rune pillar, humming. A chain of blue light runs from it to Grubnak.', 'In a fight, you could feed it runes to pull his chain tight. Ten thought runes, Tobin said.'];
   [[9, 7], [22, 7], [8, 17], [23, 17]].forEach(([x, y], k) => one('runeStone', x, y, { pillar: true, chain: k, interact: pillarText }));
 
   for (const [x, y] of [[12, 22], [19, 22], [6, 12], [25, 12]]) one('lamp', x, y);

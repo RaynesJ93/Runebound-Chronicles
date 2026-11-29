@@ -84,7 +84,7 @@ export function buildRainforest() {
   }
 
   // ---- Arrival ----
-  one('sign', 35, 3, { interact: ['GREENMIRE RAINFOREST', 'North: Brambleford.', 'West: the Earth altar. East: the Fire altar. South, over the stream: the Body altar.'] });
+  one('sign', 35, 3, { interact: ['GREENMIRE RAINFOREST', 'North: Brambleford.', 'West: the Stone altar. East: the Ember altar. South, over the stream: the Vigour altar.'] });
 
   // ---- The altars ----
   prop('altar', [{ x: 11, y: 21 }, { x: 12, y: 21 }], { variant: 'earth' });
@@ -111,7 +111,7 @@ export function buildRainforest() {
   decor('hoodedStatue', 30, 45, 'mossy statue', 'A hooded figure carved in stone, its face worn smooth by the rain.');
   decor('hoodedStatue', 35, 45, 'mossy statue', 'A hooded figure carved in stone. Vines have crept into its sleeves.');
   for (const [x, y] of [[28, 46], [36, 49], [34, 50]]) put('rubble', x, y, { blocks: false });
-  decor('vineBones', 37, 49, 'overgrown bones', 'Old bones, wrapped in vines. Someone came for the body runes and stayed.', { walk: true, flat: true });
+  decor('vineBones', 37, 49, 'overgrown bones', 'Old bones, wrapped in vines. Someone came for the vigour runes and stayed.', { walk: true, flat: true });
 
   // ---- The rainforest: dense trees, bushes, ferny undergrowth ----
   const TREES = ['willow', 'oldOak', 'yew', 'oak', 'willow', 'oldOak'];

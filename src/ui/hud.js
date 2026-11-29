@@ -185,7 +185,7 @@ export class Hud {
               <div class="row"><span>Auto retaliate</span><button class="chip" id="set-retaliate2"></button></div>
               <p class="muted small" id="combat-stats"></p>
               <h3 class="guide-sec">Spellbook</h3>
-              <p class="muted small">Teleports and alchemy: tap to cast, with any weapon.</p>
+              <p class="muted small">Teleports and transmuting: tap to cast, with any weapon.</p>
               <div class="style-list" id="util-list"></div>
             </div>
           </div>

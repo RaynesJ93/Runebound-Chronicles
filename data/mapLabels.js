@@ -89,9 +89,9 @@ export const LABELS = {
   vale: [
     { x: 9, y: 2, text: 'Essence quarry' },
     { x: 28, y: 21, text: "Runekeepers' camp" },
-    { x: 64, y: 6, text: 'Air altar' },
-    { x: 64, y: 47, text: 'Mind altar' },
-    { x: 15, y: 44, text: 'Water altar' },
+    { x: 64, y: 6, text: 'Gale altar' },
+    { x: 64, y: 47, text: 'Thought altar' },
+    { x: 15, y: 44, text: 'Tide altar' },
   ],
   warrens: [
     { x: 22, y: 4, text: "Grubnak's door" },
@@ -101,15 +101,15 @@ export const LABELS = {
     { x: 22, y: 30, text: 'Landing' },
   ],
   rainforest: [
-    { x: 12, y: 16, text: 'Earth altar' },
-    { x: 52, y: 16, text: 'Fire altar' },
-    { x: 32, y: 53, text: 'Body altar' },
+    { x: 12, y: 16, text: 'Stone altar' },
+    { x: 52, y: 16, text: 'Ember altar' },
+    { x: 32, y: 53, text: 'Vigour altar' },
     { x: 32, y: 7, text: 'From Brambleford' },
   ],
   lumenhaven: [
     { x: 36, y: 51, text: 'Fairy ring' },
     { x: 36, y: 31, text: 'Market' },
-    { x: 57, y: 5, text: 'Cosmic altar' },
+    { x: 57, y: 5, text: 'Star altar' },
     { x: 12, y: 27, text: 'Chaos temple' },
     { x: 14, y: 3, text: 'Nature glade' },
     { x: 61, y: 29, text: 'Crystal shrine' },

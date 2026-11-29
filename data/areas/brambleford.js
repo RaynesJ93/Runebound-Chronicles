@@ -237,7 +237,7 @@ export function buildBrambleford() {
   one('toppledBarrel', 39, 43, { interact: ['A barrel, knocked over and split open.'] });
   one('smashedBarrel', 36, 43, { blocks: false, interact: ['What is left of a barrel: staves and a bent iron hoop.'] });
   one('sign', 39, 34, { interact: ['SOUTH ROAD', 'River and fishing ahead. Cows to the east.'] });
-  one('sign', 43, 50, { interact: ['GREENMIRE RAINFOREST', 'South, through the trees. The Earth, Fire and Body altars are there.'] });
+  one('sign', 43, 50, { interact: ['GREENMIRE RAINFOREST', 'South, through the trees. The Stone, Ember and Vigour altars are there.'] });
 
   // ---- Decoration ---------------------------------------------------------
   for (const [x, y] of [[4, 9], [8, 6], [16, 6], [27, 6], [33, 5], [38, 7], [4, 21], [39, 22], [25, 22], [12, 22]]) {

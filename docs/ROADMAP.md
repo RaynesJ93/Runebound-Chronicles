@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 29 Nov 2026 | v0.64.0: More original names: runes and altars (Gale, Tide, Stone, Ember, Thought, Vigour, Star, Rift, Bloom, Oath, Grave), combat spells (Dart, Lance, Burst, Storm), Lesser/Greater Transmute, the Delver's and Forgemaster's outfits. Names only; saves unchanged. |
 | 28 Nov 2026 | v0.63.0: Metals renamed: Mithril → Azurite, Adamant → Verdite, Rune/Runite → Glyphite (names and text only; item ids and saves unchanged). |
 | 27 Nov 2026 | v0.62.1: New painted icons for the uncut and cut gems (sapphire, emerald, ruby, diamond, dragonstone), so they no longer look like ores. |
 | 27 Nov 2026 | v0.62.0: Spell pouch in Kesta's slayer shop (100 points): holds any number of every rune in one bag slot, spells use the runes in it, each cast has a 60% chance to use no runes, and crafted runes go straight in. |

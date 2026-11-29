@@ -79,7 +79,7 @@ export function buildVale() {
   one('logPile', 32, 23, { interact: ['Firewood.'] });
   // Lanterns at the crossroads, so the way is never quite lost in the dark.
   for (const [x, y] of [[21, 28], [24, 32], [50, 28], [21, 45], [21, 14]]) one('lamp', x, y);
-  one('sign', 24, 31, { interact: ['WHISPERING VALE', 'Quarry: north-west.  Air altar: north-east.  Mind altar: south-east.  Water altar: south-west.'] });
+  one('sign', 24, 31, { interact: ['WHISPERING VALE', 'Quarry: north-west.  Gale altar: north-east.  Thought altar: south-east.  Tide altar: south-west.'] });
 
   // ---- Air altar (north-east): a windswept hilltop ----------------------------------------
   disc(63, 9, 4.2, GROUND.PLAZA);

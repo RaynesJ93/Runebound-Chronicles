@@ -32,9 +32,9 @@ export const STAR_SITES = [
   { area: 'route1', x: 30, y: 76, near: "the hunters' camp" },
   { area: 'vale', x: 18, y: 12, near: 'the essence quarry' },
   { area: 'vale', x: 33, y: 28, near: "the runekeepers' camp" },
-  { area: 'vale', x: 59, y: 11, near: 'the air altar' },
-  { area: 'vale', x: 58, y: 46, near: 'the mind altar' },
-  { area: 'vale', x: 20, y: 50, near: 'the water altar' },
+  { area: 'vale', x: 59, y: 11, near: 'the gale altar' },
+  { area: 'vale', x: 58, y: 46, near: 'the thought altar' },
+  { area: 'vale', x: 20, y: 50, near: 'the tide altar' },
 ];
 
 export function rollSize(rnd) {
