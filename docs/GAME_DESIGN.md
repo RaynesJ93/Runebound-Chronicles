@@ -399,6 +399,20 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Eternal pickaxe (v0.66.0)
+
+A new reward in Tobin's task shop for **750 task points**: the **Eternal pickaxe**. Needs **Mining 50** to use (Attack 40 to wield), and mines a little faster than glyphite (bonus 0.55 against 0.5). Each ore it mines has a **30% chance to come out already smelted into a bar**, giving the bar's Smithing XP as well as the Mining XP:
+
+| Ore | Bar |
+|---|---|
+| Copper or tin | Bronze bar |
+| Iron | Iron bar |
+| **Coal** | **Steel bar** |
+| Silver / gold | Silver / gold bar |
+| Azurite / verdite / glyphite | Azurite / verdite / glyphite bar |
+
+No Smithing level is needed. Essence, gem rocks and shooting stars aren't affected. `ETERNAL_SMELT` and `SMELTS_TO` in `data/mining.js`; the check is in `gatherStep()`. Stand-in art: the glyphite pickaxe in ember orange.
+
 ### The game is now Emberscale Chronicles (v0.65.0)
 
 "RuneBound" clashed with Fantasy Flight's *Runebound* board games (a registered trademark), and "Glyphbound" is already a Steam RPG, so the game is now **Emberscale Chronicles** (no game of that name found, 29 Nov 2026): page title, loading screen, home-screen name, version line, welcome message, save file name (`emberscale-save-<date>.txt`). The main story, which was also called "The Runebound", is now **The Binding** (Grubnak could not be killed, only bound), and its reward is the **Binder's cape**. Ids (`runeboundCape`, quest `final`), saves and the GitHub repo/Pages address are unchanged; old save codes still load.

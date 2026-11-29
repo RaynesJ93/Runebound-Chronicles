@@ -32,7 +32,7 @@ import { SHOPS } from '../data/shops.js';
 import { splitOnDeath, graveFee, reclaim, GRAVE_SECONDS, FREE_SECONDS } from './items/death.js';
 import { TREES, AXES, SWING_TICKS } from '../data/woodcutting.js';
 import { RECIPES, GROUP_OF, BONES } from '../data/fletching.js';
-import { ROCKS, PICKAXES, MINE_TICKS, gemChance, rollGem } from '../data/mining.js';
+import { ROCKS, PICKAXES, MINE_TICKS, gemChance, rollGem, ETERNAL_SMELT, SMELTS_TO } from '../data/mining.js';
 import { STAR_SITES, DUST_PER_SIZE, FIRST_STAR, NEXT_STAR, STAR_LIFETIME, rollSize } from '../data/stars.js';
 import { MAP_NAME } from '../data/mapLabels.js';
 import { QUESTS, questStatus, questById, QUEST_HOOKS, QUEST_DROPS } from '../data/quests.js';
@@ -1759,12 +1759,16 @@ function boot() {
     if (g.perSpot) { fishStep(a); return; }
     const chance = Math.min(0.9, d.chance + (book.level(g.skill) - d.level) * 0.012 + tool.bonus);
     if (rng() >= chance) return;
-    const item = d.gems ? rollGem(rng) : g.item(d);
+    let item = d.gems ? rollGem(rng) : g.item(d);
+    // The eternal pickaxe: sometimes the ore comes out already smelted
+    const smelted = tool.id === 'eternalPickaxe' && SMELTS_TO[item] && rng() < ETERNAL_SMELT;
+    if (smelted) item = SMELTS_TO[item];
     if (!gain(item, 1)) { hud.message(fullBag(g)); stopActivity(); return; }
     hud.itemDrop(item, 1);
     // Bountiful Harvest (task perk): sometimes a second one
     if (perk('bountiful') && !prop.star && rng() < 0.1 && gain(item, 1)) hud.itemDrop(item, 1);
     book.add(g.skill, d.xp);
+    if (smelted) book.add('smithing', SMELTING.find((r) => r.id === item)?.xp || 0);
     if (prop.star) { refreshInventory(); starMined(a); return; }
     // Mining sometimes turns up a gem too.
     if (g.skill === 'mining' && d.ore !== 'runeEssence' && !d.gems && rng() < gemChance(book.level('mining'))) {
@@ -1788,7 +1792,7 @@ function boot() {
       const msg = g.fell(d);
       if (msg) hud.message(msg);
       stopActivity();
-    } else if (!roomFor(item)) {
+    } else if (!roomFor(g.item(d))) {
       hud.message(fullBag(g));
       stopActivity();
     }

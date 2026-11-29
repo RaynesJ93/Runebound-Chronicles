@@ -775,6 +775,10 @@ export const ITEMS = {
     name: 'Glyphite axe', value: 3900, tool: { woodcutting: 40 }, examine: 'A glyphite axe. Chops very fast. Needs Woodcutting 40.',
     equip: { slot: 'weapon', req: { attack: 40 }, type: 'slash', speed: 5, att: { stab: -2, slash: 20, crush: 8 }, str: 15, look: { weapon: 'rune', blade: 5 } },
   },
+  eternalPickaxe: {
+    name: 'Eternal pickaxe', value: 0, tool: { mining: 50 }, examine: 'A pickaxe with a head of everburning ember. Mines faster than glyphite, and each ore has a 30% chance to come out already smelted into a bar (with the Smithing XP). Coal comes out as steel. Needs Mining 50.',
+    equip: { slot: 'weapon', req: { attack: 40 }, type: 'stab', speed: 5, att: { stab: 22, slash: -2, crush: 10 }, str: 17, look: { weapon: 'rune', blade: 5 } },
+  },
   runePickaxe: {
     name: 'Glyphite pickaxe', value: 3900, tool: { mining: 40 }, examine: 'A glyphite pickaxe. Mines very fast. Needs Mining 40.',
     equip: { slot: 'weapon', req: { attack: 40 }, type: 'stab', speed: 5, att: { stab: 20, slash: -2, crush: 8 }, str: 15, look: { weapon: 'rune', blade: 5 } },
