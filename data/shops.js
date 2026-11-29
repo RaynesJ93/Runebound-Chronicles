@@ -49,6 +49,7 @@ export const SHOPS = {
       { id: 'perkRuneSaver', price: 400, perk: true },
       { id: 'bagOfHolding', price: 200 },
       { id: 'taskmasterRing', price: 400 },
+      { id: 'eternalPickaxe', price: 750 },
       { id: 'easyTaskCape', price: 100, needsTier: 'easy' },
       { id: 'mediumTaskCape', price: 300, needsTier: 'medium' },
       { id: 'hardTaskCape', price: 800, needsTier: 'hard' },

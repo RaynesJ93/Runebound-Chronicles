@@ -40,6 +40,7 @@ for (const [size, level, xp] of [[1, 10, 12], [2, 20, 22], [3, 30, 26], [4, 40, 
 
 // Best first. A pickaxe works from your bag or in your hand.
 export const PICKAXES = [
+  { id: 'eternalPickaxe', level: 50, bonus: 0.55 }, // Tobin's task shop (v0.66.0)
   { id: 'runePickaxe', level: 40, bonus: 0.5 },
   { id: 'adamantPickaxe', level: 30, bonus: 0.4 },
   { id: 'mithrilPickaxe', level: 20, bonus: 0.3 },
@@ -49,6 +50,14 @@ export const PICKAXES = [
 ];
 
 export const MINE_TICKS = 4;
+
+// The eternal pickaxe (v0.66.0): each ore has a 30% chance to come out as a
+// bar instead, with that bar's Smithing XP. Coal comes out as a steel bar.
+export const ETERNAL_SMELT = 0.3;
+export const SMELTS_TO = {
+  copperOre: 'bronzeBar', tinOre: 'bronzeBar', ironOre: 'ironBar', coal: 'steelBar', silverOre: 'silverBar', goldOre: 'goldBar',
+  mithrilOre: 'mithrilBar', adamantiteOre: 'adamantBar', runiteOre: 'runeBar',
+};
 
 // Every ore you mine (not essence) has a small chance of turning up an uncut
 // gem as well: 1 in 80 at level 1, rising to about 1 in 40 at 99.
