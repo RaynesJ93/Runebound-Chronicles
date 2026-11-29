@@ -53,7 +53,7 @@ export const MINE_TICKS = 4;
 
 // The eternal pickaxe (v0.66.0): each ore has a 30% chance to come out as a
 // bar instead, with that bar's Smithing XP. Coal comes out as a steel bar.
-export const ETERNAL_SMELT = 0.3;
+export const ETERNAL_CHANCE = 0.3; // also the eternal axe and harpoon (v0.67.0)
 export const SMELTS_TO = {
   copperOre: 'bronzeBar', tinOre: 'bronzeBar', ironOre: 'ironBar', coal: 'steelBar', silverOre: 'silverBar', goldOre: 'goldBar',
   mithrilOre: 'mithrilBar', adamantiteOre: 'adamantBar', runiteOre: 'runeBar',

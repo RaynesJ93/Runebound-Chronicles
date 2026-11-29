@@ -89,6 +89,7 @@ export const ITEMS = {
   salmon: { name: 'Salmon', value: 45, examine: 'A beautifully cooked salmon.', food: { heal: 9 } },
   // v0.50.0: new fish and food (skill review batch 1)
   lobsterPot: { name: 'Lobster pot', value: 20, examine: 'A wicker cage for catching lobsters.' },
+  eternalHarpoon: { name: 'Eternal harpoon', value: 0, examine: 'A harpoon with a barb of everburning ember. Fishes at any fishing spot with no bait, and each catch has a 30% chance to come out already cooked (with the Cooking XP). Needs Fishing 50.' },
   harpoon: { name: 'Harpoon', value: 45, examine: 'A barbed spear for big fish: swordfish and sharks.' },
   rawLobster: { name: 'Raw lobster', value: 60, examine: 'I should cook this on a fire.' },
   lobster: { name: 'Lobster', value: 90, examine: 'A cooked lobster. Delicious.', food: { heal: 12 } },
@@ -770,6 +771,10 @@ export const ITEMS = {
   runeDagger: {
     name: 'Glyphite dagger', value: 2438, examine: 'A sturdy glyphite dagger.',
     equip: { slot: 'weapon', req: { attack: 40 }, type: 'stab', speed: 4, att: { stab: 20, slash: 8, crush: -4, magic: 2 }, def: { magic: 2 }, str: 15, look: { weapon: 'rune', blade: 4 } },
+  },
+  eternalAxe: {
+    name: 'Eternal axe', value: 0, tool: { woodcutting: 50 }, examine: 'An axe with a head of everburning ember. Chops faster than glyphite, and each log has a 30% chance to come out already carved into its shortbow (with the Fletching XP). Needs Woodcutting 50.',
+    equip: { slot: 'weapon', req: { attack: 40 }, type: 'slash', speed: 5, att: { stab: -2, slash: 22, crush: 10 }, str: 17, look: { weapon: 'rune', blade: 5 } },
   },
   runeAxe: {
     name: 'Glyphite axe', value: 3900, tool: { woodcutting: 40 }, examine: 'A glyphite axe. Chops very fast. Needs Woodcutting 40.',

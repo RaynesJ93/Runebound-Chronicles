@@ -399,6 +399,15 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Eternal axe and eternal harpoon (v0.67.0)
+
+Two more rewards in Tobin's task shop, **750 task points each**, to go with the eternal pickaxe (all three share `ETERNAL_CHANCE` = 30% in `data/mining.js`):
+
+- **Eternal axe** (Woodcutting 50, Attack 40 to wield; bonus 0.55, just above glyphite): each log has a 30% chance to come out **already carved into that log's shortbow**, with the shortbow's Fletching XP (as well as the Woodcutting XP). Pine logs give a shortbow, oak an oak shortbow, and so on up to elder. No Fletching level needed.
+- **Eternal harpoon** (Fishing 50): **fishes at any fishing spot** (net, bait, lure, cage, harpoon, deep net, cave) **with no bait**, in place of that spot's own tool. Each catch has a 30% chance to come out **already cooked**, with the Cooking XP. It never burns, and no Cooking level is needed.
+
+Only the eternal harpoon does this; the ordinary tools still need their own spot and bait. Stand-in art: the glyphite axe and the harpoon in ember orange.
+
 ### Eternal pickaxe (v0.66.0)
 
 A new reward in Tobin's task shop for **750 task points**: the **Eternal pickaxe**. Needs **Mining 50** to use (Attack 40 to wield), and mines a little faster than glyphite (bonus 0.55 against 0.5). Each ore it mines has a **30% chance to come out already smelted into a bar**, giving the bar's Smithing XP as well as the Mining XP:
@@ -411,7 +420,7 @@ A new reward in Tobin's task shop for **750 task points**: the **Eternal pickaxe
 | Silver / gold | Silver / gold bar |
 | Azurite / verdite / glyphite | Azurite / verdite / glyphite bar |
 
-No Smithing level is needed. Essence, gem rocks and shooting stars aren't affected. `ETERNAL_SMELT` and `SMELTS_TO` in `data/mining.js`; the check is in `gatherStep()`. Stand-in art: the glyphite pickaxe in ember orange.
+No Smithing level is needed. Essence, gem rocks and shooting stars aren't affected. `ETERNAL_CHANCE` and `SMELTS_TO` in `data/mining.js`; the check is in `gatherStep()`. Stand-in art: the glyphite pickaxe in ember orange.
 
 ### The game is now Emberscale Chronicles (v0.65.0)
 
