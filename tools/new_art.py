@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  rocks         (30 Nov 2026) Mining rocks, two of each: copper, tin, iron /
+                coal, silver, gold / azurite, gem, verdite / glyphite, mined-out.
+                Written as ore__<kind>/0.png, 1.png at about 21 x 15 px.
   rewards       (30 Nov 2026) Reward icons: eternal pickaxe/axe/harpoon, spell
                 pouch, ranger's backpack; bag of holding, coin pouch,
                 taskmaster's ring, coal bag, gem bag (5 x 2, strict key).
@@ -558,11 +561,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards'):
+elif SET in ('gems', 'rewards', 'rocks'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems or rewards')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards or rocks')
 print('done')
 
 
@@ -575,3 +578,17 @@ elif SET == 'rewards':
     save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 2, 5),
                [['eternalPickaxe', 'eternalAxe', 'eternalHarpoon', 'spellPouch', 'rangersBackpack'],
                 ['bagOfHolding', 'coinPouch', 'taskmasterRing', 'coalBag', 'gemBag']], fit32=27, fit16=15)
+
+elif SET == 'rocks':
+    rows = strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 4, 6, grow=6)
+    kinds = ['copper', 'tin', 'iron', 'coal', 'silver', 'gold', 'mithril', 'gem', 'adamantite', 'runite', None]
+    flat = [im for row in rows for im in row]
+    assert len(flat) == 22, len(flat)
+    for n, kind in enumerate(kinds):
+        d = os.path.join(OUT, f'ore__{kind}' if kind else 'rock')
+        os.makedirs(d, exist_ok=True)
+        for k in range(2):
+            im = flat[n * 2 + k]
+            sm = scaled(im, (21 - k) / im.width)          # 21 and 20 px wide, as before
+            sm.save(os.path.join(d, f'{k}.png'))
+
