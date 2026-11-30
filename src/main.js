@@ -41,7 +41,7 @@ import { TASKS, taskById, pickTask, pointsFor, SKIP_COST, BLOCK_COST, MAX_BLOCKS
 import { SMELTING, SMITHING, saveBarChance } from '../data/smithing.js';
 import { SPOTS, FISH_TICKS, spotLevel } from '../data/fishing.js';
 import { COOKING } from '../data/cooking.js';
-import { TANNING, SEWING, CRAFT_GROUP, LEATHERS, CUTTING, JEWELLERY, STUDDING } from '../data/crafting.js';
+import { TANNING, SEWING, CRAFT_GROUP, LEATHERS, CUTTING, JEWELLERY, STUDDING, SPINNING, CLOTHS } from '../data/crafting.js';
 import { ALTARS, runesPerEssence } from '../data/runecrafting.js';
 import { mapPlace } from './ui/map.js';
 
@@ -481,6 +481,7 @@ function boot() {
     }
     if (ITEMS[id]?.noted) return () => hud.message(`These are bank notes. Put them in a bank, or a supply chest (Copperdeep Mine or Whispering Vale), to turn them back into ${itemName(ITEMS[id].noted).toLowerCase()}.`);
     if (id === 'cowhide') return () => hud.message("Tan cowhides into leather at Hilda's tanning rack, by the cow field.");
+    if (SPINNING.some((r) => r.uses[id])) return () => hud.message(`Spin ${itemName(id).toLowerCase()} into cloth at a spinning wheel: by Hilda's tanning rack, or in Lumenhaven's market (Crafting ${SPINNING.find((r) => r.uses[id]).level}).`);
     if (id === 'stalkerHide' || id === 'wyrmHide') return () => hud.message(`Tan ${itemName(id).toLowerCase()}s at Hilda's tanning rack, by the cow field (Crafting ${TANNING.find((r) => r.uses[id]).level}).`);
     if (/^raw/.test(id)) return () => hud.message('Cook this on a fire: the cooking pit by the pond, or the goblins\' campfire.');
     if (CUT_FROM[id] || id === 'chisel') return () => cutMenu(x, y);
@@ -915,7 +916,7 @@ function boot() {
         const b = area.buildings.find((x) => x.doorTiles === p.tiles);
         opts.push({ label: `Enter ${b?.label || 'building'}`, fn: () => { combat.stop(); useProp(p); } });
       } else if (p.action) {
-        const ACTION_LABEL = { bank: 'Use bank booth', shop: 'Trade', smelt: 'Smelt ore', smith: 'Smith metal', cook: 'Cook food', tan: 'Tan hides' };
+        const ACTION_LABEL = { bank: 'Use bank booth', shop: 'Trade', smelt: 'Smelt ore', smith: 'Smith metal', cook: 'Cook food', tan: 'Tan hides', spin: 'Spin' };
         opts.push({ label: p.type === 'campChest' ? 'Open supply chest' : ACTION_LABEL[p.action] || 'Use', fn: () => { combat.stop(); useProp(p); } });
       } else if (p.interact) {
         opts.push({ label: `Look at ${p.name || PROP_NAME[p.type] || p.type || 'this'}`, fn: () => { combat.stop(); useProp(p); } });
@@ -966,7 +967,7 @@ function boot() {
   };
   const runAction = (name) => {
     combat.stop();
-    if (name === 'smelt' || name === 'smith' || name === 'cook' || name === 'tan') { stationMenu(name); return; }
+    if (name === 'smelt' || name === 'smith' || name === 'cook' || name === 'tan' || name === 'spin') { stationMenu(name); return; }
     if (name === 'bank') hud.openTrade('bank', lastStation?.type === 'campChest' ? lastStation.title || 'Supply chest' : 'Bank of Brambleford');
     else if (name === 'shop') { shop = shops.generalStore; hud.openTrade('shop', shop.name); }
     else if (name === 'starShop') { shop = shops.starShop; hud.openTrade('shop', shop.name, 'Tap a reward to buy it with stardust; hold it to see what it is. Lyra doesn\'t buy anything.'); }
@@ -1911,6 +1912,17 @@ function boot() {
       ]);
       return;
     }
+    if (kind === 'spin') {
+      // v0.69.0: strands into cloth for magic robes
+      const have = SPINNING.filter((r) => inventory.count(Object.keys(r.uses)[0]));
+      if (!have.length) { hud.message('You have nothing to spin. Silkmoths in Thornwood drop silk cocoons; air elementals, glimmerwisps, fae sentinels and hollow shades drop finer strands.'); return; }
+      const cl = book.level('crafting');
+      hud.showMenu(pos.x, pos.y, 'Spinning wheel', [
+        ...have.map((r) => ({ label: `${r.name} (${inventory.count(Object.keys(r.uses)[0])} ${itemName(Object.keys(r.uses)[0]).toLowerCase()})${cl < r.level ? ` — needs level ${r.level}` : ''}`, icon: itemIcon(r.id).url, fn: () => startMake(r) })),
+        { label: 'Cancel', fn: () => {} },
+      ]);
+      return;
+    }
     if (kind === 'cook') {
       const have = COOKING.filter((r) => inventory.count(r.raw));
       if (!have.length) { hud.message('You have nothing to cook. Raw fish and chicken can be cooked here.'); return; }
@@ -1994,12 +2006,12 @@ function boot() {
   // Sewing leather: tap leather (or the needle) and pick what to make.
   const sewMenu = (group, x, y) => {
     if (!group) { hud.message('You need some leather to sew. Tan hides at the tanning rack.'); return; }
-    if (!inventory.count('needle')) { hud.message('You need a needle to sew leather. Hilda or Pell can help.'); return; }
+    if (!inventory.count('needle')) { hud.message(`You need a needle to sew ${CLOTHS.includes(group) ? 'cloth' : 'leather'}. Hilda or Pell can help.`); return; }
     const lvl = book.level('crafting');
     const list = SEWING.filter((r) => r.group === group);
     hud.showMenu(x, y, `Sew ${itemName(group).toLowerCase()}`, [
       ...list.map((r) => ({
-        label: `${r.name}${r.uses[group] > 1 ? ` (${r.uses[group]} leather)` : ''}${lvl < r.level ? ` — needs level ${r.level}` : ''}`,
+        label: `${r.name}${r.uses[group] > 1 ? ` (${r.uses[group]} ${CLOTHS.includes(group) ? 'cloth' : 'leather'})` : ''}${lvl < r.level ? ` — needs level ${r.level}` : ''}`,
         icon: itemIcon(r.id).url,
         fn: () => (inventory.count('thread') ? startMake(r) : hud.message('You need some thread. Pell sells it.')),
       })),
@@ -2089,7 +2101,7 @@ function boot() {
     const r = a.recipe;
     const t = a.station?.tiles[0] || null;
     const anim = r.station === 'fire' ? 'cook' : r.station === 'furnace' ? 'smelt' : r.station === 'anvil' ? 'smith'
-      : r.station === 'tan' ? 'tan' : r.skill === 'crafting' ? 'sew' : 'fletch';
+      : r.station === 'tan' || r.station === 'spin' ? 'tan' : r.skill === 'crafting' ? 'sew' : 'fletch';
     return { anim, skill: r.skill || 'fletching', target: t, since: a.since, metal: r.bar ? r.bar.replace('Bar', '') : 'bronze' };
   };
 

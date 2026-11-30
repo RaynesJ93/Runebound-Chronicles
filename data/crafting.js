@@ -37,9 +37,35 @@ export const SEWING = [
   sew('wyrmhideBody', 'Wyrmhide body', 72, 186, 'wyrmhideLeather', 3),
 ];
 
+// Magic robes (v0.69.0): spin a monster's strands into cloth at a spinning
+// wheel, then sew the cloth (needle and thread, one thread each).
+const spin = (id, name, level, xp, raw) => ({
+  id, name, level, xp, uses: { [raw]: 1 }, gives: { [id]: 1 }, ticks: 2, skill: 'crafting', station: 'spin',
+});
+export const SPINNING = [
+  spin('silkCloth', 'Silk cloth', 5, 3, 'silkCocoon'),
+  spin('windweaveCloth', 'Windweave cloth', 18, 6, 'windStrands'),
+  spin('glimmerweaveCloth', 'Glimmerweave cloth', 33, 9, 'glimmerStrands'),
+  spin('faeweaveCloth', 'Faeweave cloth', 50, 12, 'faeSilk'),
+  spin('shadeweaveCloth', 'Shadeweave cloth', 70, 15, 'shadeSilk'),
+];
+const ROBES = [
+  // tier, cloth, levels for gloves/boots/hood/bottom/top, XP per cloth
+  ['silk', 'Silk', [5, 6, 8, 11, 15], 12], ['windweave', 'Windweave', [18, 20, 23, 26, 30], 25],
+  ['glimmerweave', 'Glimmerweave', [33, 35, 38, 41, 45], 40], ['faeweave', 'Faeweave', [50, 53, 56, 60, 65], 60],
+  ['shadeweave', 'Shadeweave', [70, 73, 76, 80, 85], 85],
+];
+export const CLOTHS = ROBES.map(([t]) => `${t}Cloth`);
+for (const [t, Name, [lg, lb, lh, lbot, ltop], xp] of ROBES) {
+  for (const [suf, pn, lv, n] of [['Gloves', 'gloves', lg, 1], ['Boots', 'boots', lb, 1], ['Hood', 'hood', lh, 1], ['Bottom', 'robe bottom', lbot, 2], ['Top', 'robe top', ltop, 3]]) {
+    SEWING.push(sew(`${t}${suf}`, `${Name} ${pn}`, lv, xp * n, `${t}Cloth`, n));
+  }
+}
+
 // Tapping one of these items opens the sewing menu for that leather.
-export const CRAFT_GROUP = { leather: 'leather', hardLeather: 'hardLeather', stalkerLeather: 'stalkerLeather', wyrmhideLeather: 'wyrmhideLeather', needle: null, thread: null };
-export const LEATHERS = ['leather', 'hardLeather', 'stalkerLeather', 'wyrmhideLeather'];
+export const CRAFT_GROUP = { leather: 'leather', hardLeather: 'hardLeather', stalkerLeather: 'stalkerLeather', wyrmhideLeather: 'wyrmhideLeather', needle: null, thread: null,
+  silkCloth: 'silkCloth', windweaveCloth: 'windweaveCloth', glimmerweaveCloth: 'glimmerweaveCloth', faeweaveCloth: 'faeweaveCloth', shadeweaveCloth: 'shadeweaveCloth' };
+export const LEATHERS = ['leather', 'hardLeather', 'stalkerLeather', 'wyrmhideLeather', 'silkCloth', 'windweaveCloth', 'glimmerweaveCloth', 'faeweaveCloth', 'shadeweaveCloth'];
 
 // Gem cutting: tap an uncut gem (or the chisel). One gem per cut.
 const cut = (gem, name, level, xp) => ({

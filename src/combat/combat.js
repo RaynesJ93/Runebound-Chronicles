@@ -81,6 +81,11 @@ export class Combat {
   }
 
   // Projectiles fly over water, but not through trees, rocks or walls.
+  // Wearing every piece (hood, top, bottom, gloves, boots) of an armour set (v0.69.0).
+  fullSet(set) {
+    return ['head', 'body', 'legs', 'hands', 'feet'].every((slot) => ITEMS[this.gear?.slots?.[slot]?.id]?.equip?.set === set);
+  }
+
   lineOfSight(a, b) {
     const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
     for (let i = 1; i < n; i++) {
@@ -365,7 +370,8 @@ export class Combat {
     this.on.cast?.(spell.id); // counted for achievements (v0.58.2)
     const b = this.gear.bonuses();
     const dmg = resolveAttack(this.rng,
-      { attack: s.magic, attackBonus: b.att.magic, maxHit: spell.maxHit, boost: this.on.taskBoost?.(e) },
+      // the full shadeweave set: 10% more magic damage (v0.69.0)
+      { attack: s.magic, attackBonus: b.att.magic, maxHit: this.fullSet('shadeweave') ? Math.round(spell.maxHit * 1.1) : spell.maxHit, boost: this.on.taskBoost?.(e) },
       { defence: e.def.defence, defenceBonus: e.def.defenceBonus });
     const ticks = this.flightTicks(e, true);
     this.launch(e, spell.colour, ticks);

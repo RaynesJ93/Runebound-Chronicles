@@ -226,6 +226,7 @@ export function buildBrambleford() {
   one('sign', 43, 40, { interact: ['COW FIELD', 'Cows give beef for cooking, and hides for crafting.'] });
   // Hilda's tanning rack, just west of the south road
   one('tanningRack', 36, 38, { action: 'tan', interact: ['A wooden frame for stretching and tanning hides.'] });
+  one('spinningWheel', 38, 38, { action: 'spin', interact: ['A spinning wheel. Spin silk cocoons and other strands into cloth for magic robes.'] }); // v0.69.0
 
   // ---- South meadow, between the pond and the river ---------------------------
   for (const [x, y] of [[6, 38], [14, 36], [20, 40], [28, 38], [33, 41], [10, 41]]) placeIfFree('bush', x, y);

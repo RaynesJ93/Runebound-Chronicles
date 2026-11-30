@@ -75,6 +75,20 @@ export const ENEMIES = {
       rare: { chance: 1 / 24, table: [{ item: 'cowhide', qty: 15 }, { item: 'mithrilScimitar', qty: 1 }, { item: 'mithrilSqShield', qty: 1 }] },
     },
   },
+  // v0.69.0: silkmoths flutter over Thornwood's south meadow. Weak and
+  // harmless, they always drop silk cocoons for the first magic robes.
+  silkmoth: {
+    id: 'silkmoth', name: 'Silkmoth', level: 5, hp: 8,
+    attack: 3, strength: 2, defence: 3,
+    attackBonus: 0, strengthBonus: 0, defenceBonus: 0, maxHit: 1,
+    speed: 5, attackType: 'slash', aggressive: false, wander: 4, leash: 6, respawn: 12,
+    look: { skin: '#e8e0cc', hair: '#b8a888', tunic: '#e8e0cc', pants: '#e8e0cc', eyes: '#3a2a1a' },
+    examine: 'A big, soft moth the size of a dog. Its cocoons make fine silk.',
+    loot: {
+      always: [{ item: 'silkCocoon', min: 1, max: 2 }],
+      each: [{ item: 'feather', min: 2, max: 6, chance: 1 / 3 }],
+    },
+  },
   chicken: {
     id: 'chicken', name: 'Chicken', level: 1, hp: 3, sprite: 'chicken',
     attack: 1, strength: 1, defence: 1,
@@ -324,6 +338,7 @@ export const ENEMIES = {
     look: { skin: '#dce4ec', hair: '#dce4ec', tunic: '#dce4ec', pants: '#dce4ec', robe: true, eyes: '#a8e8ff' },
     examine: 'A living whirlwind, drawn to the gale altar. Leaves and grit spin round its glowing heart.',
     loot: {
+      each: [{ item: 'windStrands', qty: 1, chance: 1 / 2 }], // robe cloth (v0.69.0)
       always: [],
       main: [{ item: 'airRune', min: 15, max: 40, chance: 1 / 2 }, { item: 'runeEssence', min: 1, max: 4, chance: 1 / 4 }, { item: 'mindRune', min: 5, max: 15, chance: 1 / 6 }, { item: 'feather', min: 10, max: 30, chance: 1 / 6 }, { item: 'uncutSapphire', qty: 1, chance: 1 / 32 }],
       rare: { chance: 1 / 96, table: [{ item: 'warCharm', qty: 1 }, { item: 'uncutDiamond', qty: 1 }] },
@@ -468,6 +483,7 @@ export const ENEMIES = {
     look: { skin: '#b8f0ff', hair: '#e8fbff', tunic: '#7ac8e8', pants: '#7ac8e8', eyes: '#ffffff' },
     examine: 'A drifting light with a face in it, if you look too long. It does not like visitors.',
     loot: {
+      each: [{ item: 'glimmerStrands', qty: 1, chance: 1 / 2 }], // robe cloth (v0.69.0)
       main: [
         { item: 'runeEssence', min: 2, max: 5, chance: 1 / 3 },
         { item: 'cosmicRune', min: 3, max: 8, chance: 1 / 5 },
@@ -487,6 +503,7 @@ export const ENEMIES = {
     look: { skin: '#d8f0d0', hair: '#e8d878', tunic: '#3a7a5a', pants: '#2a4a3a', eyes: '#a8ffd0' },
     examine: 'A fae knight in leaf-green armour, guarding the altars of the hidden city.',
     loot: {
+      each: [{ item: 'faeSilk', qty: 1, chance: 1 / 2 }], // robe cloth (v0.69.0)
       always: [{ item: 'cursedBones', qty: 1 }],
       main: [
         { item: 'runeEssence', min: 3, max: 5, chance: 1 / 3 },
@@ -507,6 +524,7 @@ export const ENEMIES = {
     look: { skin: '#2a2438', hair: '#141020', tunic: '#2a2438', pants: '#141020', eyes: '#c8a8ff' },
     examine: 'A shadow with nothing to cast it. The grave altar\'s cold has soaked into it.',
     loot: {
+      each: [{ item: 'shadeSilk', qty: 1, chance: 1 / 2 }], // robe cloth (v0.69.0)
       main: [
         { item: 'runeEssence', min: 3, max: 5, chance: 1 / 3 },
         { item: 'deathRune', min: 3, max: 8, chance: 1 / 5 },
