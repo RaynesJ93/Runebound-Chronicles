@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  ammo          (30 Nov 2026) Ammo and bars: 6 x 8, rows arrowtips, arrows,
+                dart tips, darts, javelin heads, javelins, throwing knives,
+                bars; columns as armour1.
   weapons2      (30 Nov 2026) Weapons and tools: 6 x 6, rows mace, warhammer,
                 battleaxe, spear, axe, pickaxe; columns as armour1; one scale.
   weapons1      (30 Nov 2026) Blades: 6 x 5, rows dagger, sword, scimitar,
@@ -578,11 +581,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1 or weapons2')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2 or ammo')
 print('done')
 
 
@@ -627,4 +630,10 @@ elif SET in ('weapons1', 'weapons2'):
     KINDS = {'weapons1': ('Dagger', 'Sword', 'Scimitar', 'Longsword', '2hSword'), 'weapons2': ('Mace', 'Warhammer', 'Battleaxe', 'Spear', 'Axe', 'Pickaxe')}[SET]
     save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=6),
                [[f'{m}{kind}' for m in METALS] for kind in KINDS], fit32=29, fit16=15, uniform=True)
+
+elif SET == 'ammo':
+    METALS = ['bronze', 'iron', 'steel', 'mithril', 'adamant', 'rune']
+    KINDS = ('Arrowtips', 'Arrow', 'DartTip', 'Dart', 'JavelinHeads', 'Javelin', 'ThrowingKnife', 'Bar')
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=10),
+               [[f'{m}{kind}' for m in METALS] for kind in KINDS], fit32=26, fit16=14)
 
