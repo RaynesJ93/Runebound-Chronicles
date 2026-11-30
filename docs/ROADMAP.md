@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.67.7: Painted icons for daggers, swords, scimitars, longswords and 2h swords in all six metals. |
 | 30 Nov 2026 | v0.67.6: Painted icons for chainbodies, med helms, square shields, boots and gauntlets in all six metals. |
 | 30 Nov 2026 | v0.67.5: Painted icons for platebodies, platelegs, full helms and kiteshields in all six metals. |
 | 30 Nov 2026 | v0.67.4: Painted icons for all 24 silver and gold rings and amulets (plain, sapphire, emerald, ruby, diamond, dragonstone). |
