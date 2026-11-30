@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted weapon icons, sheet 2 (v0.67.8)
+
+Maces, warhammers, battleaxes, spears, axes and pickaxes are painted in all six metals (set `weapons2` in tools/new_art.py, one scale for the sheet). Icons only: the axes and pickaxes in your hand while chopping or mining are unchanged.
+
 ### Painted weapon icons, sheet 1 (v0.67.7)
 
 Daggers, swords, scimitars, longswords and 2h swords are painted in all six metals (set `weapons1` in tools/new_art.py). The sheet is scaled as a whole (`save_icons(..., uniform=True)`), so a dagger stays smaller than a 2h sword in the bag. Held art unchanged.

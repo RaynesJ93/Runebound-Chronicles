@@ -37,6 +37,8 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  weapons2      (30 Nov 2026) Weapons and tools: 6 x 6, rows mace, warhammer,
+                battleaxe, spear, axe, pickaxe; columns as armour1; one scale.
   weapons1      (30 Nov 2026) Blades: 6 x 5, rows dagger, sword, scimitar,
                 longsword, 2h sword; columns as armour1; one scale for the
                 sheet so the sizes compare.
@@ -576,11 +578,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2 or weapons1')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1 or weapons2')
 print('done')
 
 
@@ -620,9 +622,9 @@ elif SET in ('armour1', 'armour2'):
                [[f'{m}{kind}' for m in METALS] for kind in KINDS],
                fit32=27, fit16=15)
 
-elif SET == 'weapons1':
+elif SET in ('weapons1', 'weapons2'):
     METALS = ['bronze', 'iron', 'steel', 'mithril', 'adamant', 'rune']
-    KINDS = ('Dagger', 'Sword', 'Scimitar', 'Longsword', '2hSword')
+    KINDS = {'weapons1': ('Dagger', 'Sword', 'Scimitar', 'Longsword', '2hSword'), 'weapons2': ('Mace', 'Warhammer', 'Battleaxe', 'Spear', 'Axe', 'Pickaxe')}[SET]
     save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=6),
                [[f'{m}{kind}' for m in METALS] for kind in KINDS], fit32=29, fit16=15, uniform=True)
 
