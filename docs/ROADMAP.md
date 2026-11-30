@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.68.0: 36 more achievement tasks (12 per tier, 114 in all): bones and bone ammo, jewellery, cooking, the newer monsters and bosses, spells, quests, the eternal tools and total level 1,000. |
 | 30 Nov 2026 | v0.67.14: The last stand-ins painted: the forge golem and molten beast (own walking frames), lodestones, Grubnak's statue, held steel-to-glyphite axes and pickaxes, and the worn ranger's backpack. |
 | 30 Nov 2026 | v0.67.13: Painted icons for the slayer gem and helmet, task capes, quest rewards (Binder's cape, Holt's sword, Bloodfang amulet, Wraithstone ring, Ember scimitar, Hunter's scroll, Ember core) and the six perks. |
 | 30 Nov 2026 | v0.67.12: Painted icons for the Delver's and Forgemaster's outfits, steel studs, studded leather and hard leather pieces. |

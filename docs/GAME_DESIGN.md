@@ -399,6 +399,16 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### 36 more achievement tasks (v0.68.0)
+
+Twelve new tasks in each tier (114 in all), using the newer content. Same rewards per tier as before; a tier's bonus now needs the new ones too (bonuses already earned are kept).
+
+- **Easy:** collect 50 bones; carve 80 bone arrowtips; fletch 100 bone arrows; chop 50 oak logs; mine 50 iron ore; cook 25 trout; craft 5 gold rings; kill 15 bandits; kill 10 giant crabs; cast Ember Dart 25 times; visit Lumenhaven; finish The Empty Hollow.
+- **Medium:** collect 100 big bones; fletch 250 big bone arrows; chop 150 maple logs; cook 100 lobsters; craft 10 gold emerald rings; kill 25 restless ghosts; kill 30 fire imps; kill 20 night stalkers; defeat the Goblin Digmaster 5 times; cast Stone Burst 50 times; visit the Slayer Caverns; finish Stone and Rune.
+- **Hard:** collect 100 wyrm bones; fletch 500 wyrm bone arrows; cook 200 sharks; craft 10 gold diamond amulets; slay 50 stone wraiths, 50 hollow shades and 30 fae sentinels; defeat Grubnak 10 times; cast Ember Storm 100 times; finish 50 Slayer tasks; own the eternal pickaxe, axe and harpoon; reach total level 1,000.
+
+Counts start from when the counters were added (v0.58.0), so earlier progress counts where it was tracked.
+
 ### The last stand-ins painted (v0.67.14)
 
 From three ChatGPT sheets (set `finale` in tools/new_art.py):
