@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  weapons1      (30 Nov 2026) Blades: 6 x 5, rows dagger, sword, scimitar,
+                longsword, 2h sword; columns as armour1; one scale for the
+                sheet so the sizes compare.
   armour2       (30 Nov 2026) Metal armour: 6 x 5, rows chainbody, med helm,
                 sq shield, boots, gauntlets; columns as armour1.
   armour1       (30 Nov 2026) Metal armour: 6 x 4, rows platebody, platelegs,
@@ -166,9 +169,13 @@ def strict_cut(sheet, rows, cols, grow=24):
     return [[t[2] for t in sorted(blobs[k * cols:(k + 1) * cols], key=lambda t: t[1])] for k in range(rows)]
 
 
-def save_icons(rows, ids, fit32=26, fit16=14):
+def save_icons(rows, ids, fit32=26, fit16=14, uniform=False):
+    """uniform: one scale for the whole sheet (set by its biggest piece), so a
+    dagger stays smaller than a 2h sword."""
+    big = max(max(im.width, im.height) for row in rows for im in row)
+
     def boxed(im, size, fit):
-        sm = scaled(im, min(fit / im.width, fit / im.height))
+        sm = scaled(im, fit / big if uniform else min(fit / im.width, fit / im.height))
         c = Image.new('RGBA', (size, size))
         c.alpha_composite(sm, ((size - sm.width) // 2, (size - sm.height) // 2))
         return c
@@ -569,11 +576,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1 or armour2')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2 or weapons1')
 print('done')
 
 
@@ -612,4 +619,10 @@ elif SET in ('armour1', 'armour2'):
     save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=10),
                [[f'{m}{kind}' for m in METALS] for kind in KINDS],
                fit32=27, fit16=15)
+
+elif SET == 'weapons1':
+    METALS = ['bronze', 'iron', 'steel', 'mithril', 'adamant', 'rune']
+    KINDS = ('Dagger', 'Sword', 'Scimitar', 'Longsword', '2hSword')
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=6),
+               [[f'{m}{kind}' for m in METALS] for kind in KINDS], fit32=29, fit16=15, uniform=True)
 
