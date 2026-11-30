@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.67.5: Painted icons for platebodies, platelegs, full helms and kiteshields in all six metals. |
 | 30 Nov 2026 | v0.67.4: Painted icons for all 24 silver and gold rings and amulets (plain, sapphire, emerald, ruby, diamond, dragonstone). |
 | 30 Nov 2026 | v0.67.3: Painted mining rocks, two shapes of each: copper, tin, iron, coal, silver, gold, azurite, gem, verdite, glyphite and the mined-out rock. |
 | 30 Nov 2026 | v0.67.2: Painted icons for the eternal pickaxe, axe and harpoon, spell pouch, ranger's backpack, bag of holding, coin pouch, Taskmaster's ring, coal bag and gem bag. |
