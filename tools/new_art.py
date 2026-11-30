@@ -37,6 +37,10 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  robeworn      (30 Nov 2026) The robes as worn: SRC holds one folder per tier
+                (silk, windweave, ...) with Hood/, Robe_Top/, Robe_Skirt/,
+                Boots/ and <Piece>_<Front|Back|Left|Right>.png. Each fits the
+                leather piece it replaces; the hood's face opening is cut out.
   mageweave     (30 Nov 2026) Magic robes, cloth and strands (per-file icons in
                 <Tier>/<Tier>_<Piece>.png), the silkmoth's frames and the two
                 spinning wheels. SRC holds robes/, moth/ and wheels/.
@@ -597,11 +601,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave', 'robeworn'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale or mageweave')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale, mageweave or robeworn')
 print('done')
 
 
@@ -742,4 +746,38 @@ elif SET == 'mageweave':
     for key, f in (('spinningWheel', 'Wooden_Spinning_Wheel'), ('spinningWheelFae', 'Fae_Spinning_Wheel')):
         im = one(os.path.join(SRC, 'wheels', f + '.png'))
         save_frames(key, [scaled(im, 28 / im.height)])
+
+elif SET == 'robeworn':
+    from scipy import ndimage
+    one = lambda f: strict_cut(f, 1, 1, grow=12)[0][0]
+    meta = json.load(open(os.path.join(ROOT, 'assets', 'art.json')))
+    ap = os.path.join(OUT, 'anchors.json')
+    anchors = json.load(open(ap)) if os.path.exists(ap) else {}
+    VIEW = {'down': 'Front', 'up': 'Back', 'left': 'Left', 'right': 'Right'}
+    PIECES = (('Hood', 'Hood', 'leatherCowl', 2), ('Robe_Top', 'Top', 'leatherBody', 0), ('Robe_Skirt', 'Bottom', 'leatherChaps', 0), ('Boots', 'Boots', 'leatherBoots', 0))
+
+    def open_face(im):
+        """Make the hood's dark face opening see-through, so the face shows."""
+        a = np.array(im)
+        lum = a[..., :3].astype(int).sum(2) / 3
+        dark = (a[..., 3] > 0) & (lum < 70)
+        hole = ndimage.binary_dilation(ndimage.binary_erosion(dark, iterations=3), iterations=3) & dark
+        lab, n = ndimage.label(hole)
+        if n:
+            big = 1 + int(np.argmax(ndimage.sum(hole, lab, range(1, n + 1))))
+            a[lab == big, 3] = 0
+        return Image.fromarray(a)
+
+    for tier in sorted(os.listdir(SRC)):
+        for folder, suf, ref, extra_h in PIECES:
+            for d, v in VIEW.items():
+                im = one(os.path.join(SRC, tier, folder, f'{folder}_{v}.png'))
+                if folder == 'Hood' and d != 'up':
+                    im = open_face(im)
+                x, y, w, h, ax, ay = meta[f'gear:{ref}:{d}'][0]
+                sm = scaled(im, min((w + 1) / im.width, (h + 1 + extra_h) / im.height))
+                key = f'gear:{tier}{suf}:{d}'
+                sm.save(os.path.join(OUT, key.replace(':', '__') + '.png'))
+                anchors[key] = [round(sm.width / 2 + (ax - w / 2)), sm.height + (ay - h)]
+    json.dump(anchors, open(ap, 'w'), indent=1, sort_keys=True)
 

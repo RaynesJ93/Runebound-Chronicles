@@ -122,6 +122,13 @@ export function coverBody(body, worn) {
       for (let dy = -m; dy <= m; dy++) for (let dx = -m; dx <= m; dx++) on.add(`${bx + dx},${r + dy}`);
     }
     if (top === Infinity) continue;
+    // a hood's face opening (a hole in the middle of the head gear) keeps
+    // the face under it showing (v0.69.2): fill each row between its edges
+    if (slot === 'head') {
+      const span = new Map();
+      for (const k of on) { const [bx, r] = k.split(',').map(Number); const e = span.get(r); span.set(r, e ? [Math.min(e[0], bx), Math.max(e[1], bx)] : [bx, bx]); }
+      for (const [r, [a, b]] of span) for (let bx = a; bx <= b; bx++) on.add(`${bx},${r}`);
+    }
     // a helmet also covers the hair above it
     const from = slot === 'head' ? -body.ay : top;
     for (let r = from; r <= bot; r++) {
