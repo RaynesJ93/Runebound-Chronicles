@@ -95,6 +95,22 @@
   4,
   14
  ],
+ "gear:rangersBackpack:down": [
+  6,
+  16
+ ],
+ "gear:rangersBackpack:left": [
+  1,
+  18
+ ],
+ "gear:rangersBackpack:right": [
+  6,
+  18
+ ],
+ "gear:rangersBackpack:up": [
+  6,
+  17
+ ],
  "gear:silverDragonstoneAmulet:down": [
   3,
   17
@@ -230,5 +246,37 @@
  "gear:wyrmscaleBoots:up": [
   4,
   5
+ ],
+ "tool:adamantAxe": [
+  0,
+  2
+ ],
+ "tool:adamantPickaxe": [
+  0,
+  6
+ ],
+ "tool:mithrilAxe": [
+  0,
+  2
+ ],
+ "tool:mithrilPickaxe": [
+  0,
+  6
+ ],
+ "tool:runeAxe": [
+  0,
+  2
+ ],
+ "tool:runePickaxe": [
+  0,
+  6
+ ],
+ "tool:steelAxe": [
+  0,
+  2
+ ],
+ "tool:steelPickaxe": [
+  0,
+  6
  ]
 }

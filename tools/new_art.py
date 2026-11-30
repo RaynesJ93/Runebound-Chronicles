@@ -37,6 +37,11 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  finale        (30 Nov 2026) The last stand-ins: SRC is a folder holding the
+                three unzipped sheets (objs/, golem/, beast/). Lodestones,
+                Grubnak's statue, held steel-to-glyphite axes and pickaxes,
+                the worn ranger's backpack, and the forge golem and molten
+                beast walking frames (per-frame files from the zips).
   slayerperks   (30 Nov 2026) Slayer gem/helmet, Binder's cape, Hunter's
                 scroll, Ember core, task capes, Holt's sword, quest jewellery,
                 Ember scimitar, the six perks. Uses the zip's numbered
@@ -589,11 +594,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits or slayerperks')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks or finale')
 print('done')
 
 
@@ -666,4 +671,52 @@ elif SET == 'slayerperks':
     files = sorted(glob.glob(os.path.join(SRC, 'Icons', '*.png')))
     assert len(files) == len(IDS), files
     save_icons([[strict_cut(f, 1, 1, grow=40)[0][0] for f in files]], [IDS], fit32=27, fit16=15)
+
+elif SET == 'finale':
+    one = lambda f: strict_cut(f, 1, 1, grow=40)[0][0]
+    obj = lambda n: one(os.path.join(SRC, 'objs', 'Sprites', n + '.png'))
+    meta = json.load(open(os.path.join(ROOT, 'assets', 'art.json')))
+    ap = os.path.join(OUT, 'anchors.json')
+    anchors = json.load(open(ap)) if os.path.exists(ap) else {}
+
+    # Lodestones (one scale for the four, so lit and dormant match) and the statue
+    dormant = obj('Lodestone_Dormant')
+    k = 26 / dormant.height
+    save_frames('lodestone', [scaled(dormant, k)])
+    save_frames('lodestoneLit', [scaled(obj(f'Lodestone_Lit_{n}'), k) for n in (2, 1, 3)])
+    statue = obj('Grubnaks_Statue')
+    save_frames('grubnakStatue', [scaled(statue, 46 / statue.height)])
+
+    # Held tools: about 15 px long, held at the left end of the handle
+    for metal, name in (('steel', 'Steel'), ('mithril', 'Azurite'), ('adamant', 'Verdite'), ('rune', 'Glyphite')):
+        for tool in ('Axe', 'Pickaxe'):
+            im = obj(f'{name}_{tool}')
+            sm = scaled(im, 15 / im.width)
+            a = np.array(sm.getchannel('A')) > 0
+            rows = np.where(a[:, :3].any(1))[0]          # the handle's end
+            key = f'tool:{metal}{tool}'
+            sm.save(os.path.join(OUT, key.replace(':', '__') + '.png'))
+            anchors[key] = [0, int(round((rows.min() + rows.max()) / 2)) if len(rows) else sm.height // 2]
+
+    # The ranger's backpack, worn: back (facing up), front straps (down), side
+    for d, n in (('up', 'Backpack_Back'), ('down', 'Backpack_Front_Straps'), ('left', 'Backpack_Left')):
+        im = obj(n)
+        x, y, w, h, ax, ay = meta[f'gear:rangersBackpack:{d}'][0]
+        sm = scaled(im, min(13 / im.width, 16 / im.height))
+        for dd, img in ((d, sm),) + ((('right', sm.transpose(Image.FLIP_LEFT_RIGHT)),) if d == 'left' else ()):
+            x2, y2, w2, h2, ax2, ay2 = meta[f'gear:rangersBackpack:{dd}'][0]
+            key = f'gear:rangersBackpack:{dd}'
+            img.save(os.path.join(OUT, key.replace(':', '__') + '.png'))
+            ax_ = {'left': 1, 'right': img.width - 2}.get(dd, round(img.width / 2 + (ax2 - w2 / 2)))  # side views sit on the back
+            anchors[key] = [ax_, ay2 - (h2 - img.height)]
+    json.dump(anchors, open(ap, 'w'), indent=1, sort_keys=True)
+
+    # Forge golem and molten beast: per-frame files, stand + two steps per facing
+    for who, sub, height in (('forgeGolem', 'golem', 30), ('moltenBeast', 'beast', 34)):
+        frames = {d: [one(f) for f in sorted(glob.glob(os.path.join(SRC, sub, 'Frames', d.capitalize(), '*.png')))] for d in DIRS}
+        k = height / frames['down'][0].height
+        # the beast is long: side-on it would come out tiny at the front-on
+        # scale, so its side frames are scaled to about 40 px long instead
+        ks = 40 / frames['left'][0].width if who == 'moltenBeast' else k
+        save_frames(f'chars:enemy:{who}', [scaled(im, ks if d in ('left', 'right') else k) for d in DIRS for im in frames[d]])
 

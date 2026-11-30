@@ -399,6 +399,16 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### The last stand-ins painted (v0.67.14)
+
+From three ChatGPT sheets (set `finale` in tools/new_art.py):
+- **Forge golem** and **Molten beast**: their own walking frames in all four directions (were recolours of the essence golem and cave beast). Their borrowed attack frames were dropped, so they attack with their own walk frames, like Old Bessie. The beast's side frames are scaled to about 40 px long so it isn't tiny side-on.
+- **Lodestones** (dormant and lit) and **Grubnak's statue**.
+- **Held axes and pickaxes** for steel, azurite, verdite and glyphite (what you hold while chopping or mining).
+- **Ranger's backpack when worn**: the pack on your back from behind and from the side (was a brown cloak).
+
+derived.py now skips any EXTRA recolour with a painted file or folder in tools/sprites. The only recolour stand-in left is the cold furnace, which is made from the painted furnace.
+
 ### Painted slayer, cape, quest and perk icons (v0.67.13)
 
 The slayer gem and slayer helmet, the Binder's cape, Hunter's scroll and Ember core, the four task capes, Holt's sword, the Bloodfang amulet, Wraithstone ring and Ember scimitar, and the six task-shop perks (Light Feet, Bountiful Harvest, Swift Hands, Keen Eye, Banker's Bond, Rune Saver) are painted (set `slayerperks` in tools/new_art.py, from the sheet's one-per-item files). Icons only; worn art unchanged.

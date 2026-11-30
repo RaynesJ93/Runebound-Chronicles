@@ -1175,18 +1175,9 @@ EXTRA = [
     ('tool:adamantPickaxe', 'tool:steelPickaxe', metal_ramp(ADAMANT)),
     ('tool:runeAxe', 'tool:steelAxe', metal_ramp(RUNE)),
     ('tool:runePickaxe', 'tool:steelPickaxe', metal_ramp(RUNE)),
+    # (v0.67.14: the forge golem and molten beast are painted, with no attack frames of their own yet)
     ('chars:enemy:forgeGolem', 'chars:enemy:essenceGolem', molten(IRON_BODY, LAVA, golem_glow)),
     ('chars:enemy:moltenBeast', 'chars:enemy:caveBeast', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
-    ('anim:forgeGolem:attack:down', 'anim:essenceGolem:attack:down', molten(IRON_BODY, LAVA, golem_glow)),
-    ('anim:moltenBeast:attack:down', 'anim:caveBeast:attack:down', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
-    ('anim:forgeGolem:attack:up', 'anim:essenceGolem:attack:up', molten(IRON_BODY, LAVA, golem_glow)),
-    ('anim:moltenBeast:attack:up', 'anim:caveBeast:attack:up', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
-    ('anim:forgeGolem:attack:left', 'anim:essenceGolem:attack:left', molten(IRON_BODY, LAVA, golem_glow)),
-    ('anim:moltenBeast:attack:left', 'anim:caveBeast:attack:left', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
-    ('anim:forgeGolem:attack:right', 'anim:essenceGolem:attack:right', molten(IRON_BODY, LAVA, golem_glow)),
-    ('anim:moltenBeast:attack:right', 'anim:caveBeast:attack:right', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
-    ('anim:forgeGolem:fall', 'anim:essenceGolem:fall', molten(IRON_BODY, LAVA, golem_glow)),
-    ('anim:forgeGolem:hit', 'anim:essenceGolem:hit', molten(IRON_BODY, LAVA, golem_glow)),
     ('grubnakStatue', 'chars:enemy:grubnak', stone_statue),
     ('lodestone', 'standingStone', lodestone_dormant),
     ('lodestoneLit', 'standingStone', lodestone_lit),
@@ -1278,7 +1269,7 @@ def derive(get0):
                 for k, im, ax, ay in get(f'gear:{gs}:{d}'):
                     emit((f'gear:{new}:{d}', k, f(im, get), ax, ay))
     for new, src, fn in EXTRA + JUNGLE_TEX:
-        if os.path.isdir(os.path.join(SPRITE_DIR, new.replace(':', '__'))): continue  # painted (e.g. the ore rocks, v0.67.3)
+        if os.path.exists(os.path.join(SPRITE_DIR, new.replace(':', '__'))) or os.path.exists(os.path.join(SPRITE_DIR, new.replace(':', '__') + '.png')): continue  # painted (ore rocks v0.67.3, tools v0.67.14)
         for k, im, ax, ay in get(src):
             r = fn(im, get)
             pad = 0
