@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.67.11: Old Bessie and the Alpha Wolf respawn in about 5 seconds; their achievements now need 15 and 10 kills (were 10 and 5). |
 | 30 Nov 2026 | v0.67.10: Painted icons for all nine ores, stardust, silver and gold bars, chisel, ring and amulet moulds, the XP lamps, hammer and knife. |
 | 30 Nov 2026 | v0.67.9: Painted icons for arrowtips, arrows, dart tips, darts, javelin heads, javelins, throwing knives and bars in all six metals. Every metal item icon is now painted. |
 | 30 Nov 2026 | v0.67.8: Painted icons for maces, warhammers, battleaxes, spears, axes and pickaxes in all six metals. |
