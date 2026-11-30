@@ -37,6 +37,8 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  armour2       (30 Nov 2026) Metal armour: 6 x 5, rows chainbody, med helm,
+                sq shield, boots, gauntlets; columns as armour1.
   armour1       (30 Nov 2026) Metal armour: 6 x 4, rows platebody, platelegs,
                 full helm, kiteshield; columns bronze, iron, steel, azurite,
                 verdite, glyphite (ids bronze..rune).
@@ -567,11 +569,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery or armour1')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1 or armour2')
 print('done')
 
 
@@ -604,9 +606,10 @@ elif SET == 'jewellery':
                [[f'{metal}{g}{kind}' for g in GEMS] for metal, kind in (('silver', 'Ring'), ('silver', 'Amulet'), ('gold', 'Ring'), ('gold', 'Amulet'))],
                fit32=26, fit16=14)
 
-elif SET == 'armour1':
+elif SET in ('armour1', 'armour2'):
     METALS = ['bronze', 'iron', 'steel', 'mithril', 'adamant', 'rune']   # bronze ... glyphite
-    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 4, 6, grow=10),
-               [[f'{m}{kind}' for m in METALS] for kind in ('Platebody', 'Platelegs', 'FullHelm', 'Kiteshield')],
+    KINDS = {'armour1': ('Platebody', 'Platelegs', 'FullHelm', 'Kiteshield'), 'armour2': ('Chainbody', 'MedHelm', 'SqShield', 'Boots', 'Gauntlets')}[SET]
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=10),
+               [[f'{m}{kind}' for m in METALS] for kind in KINDS],
                fit32=27, fit16=15)
 
