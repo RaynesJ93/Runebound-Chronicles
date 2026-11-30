@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  jewellery     (30 Nov 2026) Rings and amulets: 6 x 4, rows silver rings,
+                silver amulets, gold rings, gold amulets; columns plain,
+                sapphire, emerald, ruby, diamond, dragonstone.
   rocks         (30 Nov 2026) Mining rocks, two of each: copper, tin, iron /
                 coal, silver, gold / azurite, gem, verdite / glyphite, mined-out.
                 Written as ore__<kind>/0.png, 1.png at about 21 x 15 px.
@@ -561,11 +564,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards or rocks')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks or jewellery')
 print('done')
 
 
@@ -591,4 +594,10 @@ elif SET == 'rocks':
             im = flat[n * 2 + k]
             sm = scaled(im, (21 - k) / im.width)          # 21 and 20 px wide, as before
             sm.save(os.path.join(d, f'{k}.png'))
+
+elif SET == 'jewellery':
+    GEMS = ['', 'Sapphire', 'Emerald', 'Ruby', 'Diamond', 'Dragonstone']
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 4, 6, grow=10),
+               [[f'{metal}{g}{kind}' for g in GEMS] for metal, kind in (('silver', 'Ring'), ('silver', 'Amulet'), ('gold', 'Ring'), ('gold', 'Amulet'))],
+               fit32=26, fit16=14)
 
