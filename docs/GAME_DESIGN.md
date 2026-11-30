@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted jewellery (v0.67.4)
+
+All 24 rings and amulets are painted (set `jewellery` in tools/new_art.py, one ChatGPT sheet): silver and gold, each plain or with a sapphire, emerald, ruby, diamond or dragonstone, cut to match the gem icons (oval sapphire, step-cut emerald, heart ruby, round diamond, marquise dragonstone). The dragonstone ones were repainted too so the set matches.
+
 ### Painted mining rocks (v0.67.3)
 
 Every mining rock is now painted (set `rocks` in tools/new_art.py, one ChatGPT sheet), two shapes of each so mines don't look copy-pasted: copper, tin, iron, coal, silver, gold, azurite, gem, verdite and glyphite (with faint glowing rune lines), plus the plain mined-out rock (also used for loose boulders). They replace the copper rock recolours. derived.py now skips any EXTRA recolour that has painted frames in tools/sprites.
