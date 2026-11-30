@@ -399,9 +399,13 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted ores and crafting icons (v0.67.10)
+
+All nine ores (copper, tin, iron, coal, silver, gold, azurite, verdite, glyphite), stardust, the silver and gold bars, the chisel, the ring and amulet moulds, the three XP lamps, the hammer and the knife are painted (set `orecraft` in tools/new_art.py).
+
 ### Painted ammo and bar icons (v0.67.9)
 
-Arrowtips, arrows, dart tips, darts, javelin heads, javelins, throwing knives and bars are painted in all six metals (set `ammo` in tools/new_art.py). With the armour and weapon sheets, every metal item icon is now painted. Ores are still the older icons.
+Arrowtips, arrows, dart tips, darts, javelin heads, javelins, throwing knives and bars are painted in all six metals (set `ammo` in tools/new_art.py). With the armour and weapon sheets, every metal item icon is now painted.
 
 ### Painted weapon icons, sheet 2 (v0.67.8)
 

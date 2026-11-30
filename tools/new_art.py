@@ -37,6 +37,8 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  orecraft      (30 Nov 2026) Ores, stardust, silver/gold bars, chisel,
+                moulds, XP lamps, hammer, knife (5 x 4).
   ammo          (30 Nov 2026) Ammo and bars: 6 x 8, rows arrowtips, arrows,
                 dart tips, darts, javelin heads, javelins, throwing knives,
                 bars; columns as armour1.
@@ -581,11 +583,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2 or ammo')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo or orecraft')
 print('done')
 
 
@@ -636,4 +638,11 @@ elif SET == 'ammo':
     KINDS = ('Arrowtips', 'Arrow', 'DartTip', 'Dart', 'JavelinHeads', 'Javelin', 'ThrowingKnife', 'Bar')
     save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], len(KINDS), 6, grow=10),
                [[f'{m}{kind}' for m in METALS] for kind in KINDS], fit32=26, fit16=14)
+
+elif SET == 'orecraft':
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 4, 5, grow=12),
+               [['copperOre', 'tinOre', 'ironOre', 'coal', 'silverOre'],
+                ['goldOre', 'mithrilOre', 'adamantiteOre', 'runiteOre', 'stardust'],
+                ['silverBar', 'goldBar', 'chisel', 'ringMould', 'amuletMould'],
+                ['smallLamp', 'mediumLamp', 'largeLamp', 'hammer', 'knife']], fit32=26, fit16=14)
 
