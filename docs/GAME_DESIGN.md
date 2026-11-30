@@ -399,6 +399,22 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Magic robes (v0.69.0)
+
+Mages finally have armour. Monsters drop strands, you **spin** them into cloth at a **spinning wheel** (Crafting; one by Hilda's tanning rack in Brambleford, one in Lumenhaven's market), then **sew** the cloth with a needle and thread (one thread a piece) into five pieces per tier. Strands and cloth stack 20 to a slot.
+
+| Tier | Strands from | Spin (Crafting) | Sew: gloves / boots / hood / bottom / top (Crafting) | Magic to wear | Magic attack: top / bottom / hood / gloves / boots (set) |
+|---|---|---|---|---|---|
+| Silk | **Silkmoths** (new, level 5, Thornwood's south meadow): 1-2 silk cocoons every kill | 5 | 5 / 6 / 8 / 11 / 15 | 1 | 5 / 4 / 2 / 1 / 1 (13) |
+| Windweave | Air elementals (28): wind strands, 1 in 2 | 18 | 18 / 20 / 23 / 26 / 30 | 15 | 8 / 6 / 3 / 2 / 1 (20) |
+| Glimmerweave | Glimmerwisps (44): glimmer strands, 1 in 2 | 33 | 33 / 35 / 38 / 41 / 45 | 30 | 11 / 8 / 4 / 3 / 2 (28) |
+| Faeweave | Fae sentinels (58): fae silk, 1 in 2 | 50 | 50 / 53 / 56 / 60 / 65 | 45 | 15 / 12 / 6 / 3 / 3 (39) |
+| Shadeweave | Hollow shades (70): shade silk, 1 in 2 | 70 | 70 / 73 / 76 / 80 / 85 | 60 | 20 / 16 / 8 / 4 / 4 (52) |
+
+The top takes 3 cloth, the bottom 2, the rest 1 (8 cloth a set). Each piece's magic defence equals its Magic attack, with low melee defence (a third) and some ranged defence (a half). Wearing all five **Shadeweave** pieces gives **10% more magic damage** (`Combat.fullSet()`, items carry `equip.set`).
+
+Recipes: `SPINNING` and the robe entries in `SEWING` (data/crafting.js). Silkmoths: data/enemies.js; spawns in data/areas/route1.js. Stand-in art: robes and cloth are the leather pieces recoloured per tier, strands are the thread, the silkmoth is a pale bloodbat, and the spinning wheel shows as a tanning rack, all until painted.
+
 ### 36 more achievement tasks (v0.68.0)
 
 Twelve new tasks in each tier (114 in all), using the newer content. Same rewards per tier as before; a tier's bonus now needs the new ones too (bonuses already earned are kept).

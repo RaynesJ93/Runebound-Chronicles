@@ -353,6 +353,9 @@ export function buildRoute1() {
       { enemy: 'skeleton', x: 30, y: 91 },
       { enemy: 'restlessGhost', x: 35, y: 83 },
       { enemy: 'restlessGhost', x: 29, y: 86 },
+      // v0.69.0: silkmoths in the south meadow
+      { enemy: 'silkmoth', x: 53, y: 60 }, { enemy: 'silkmoth', x: 57, y: 61 }, { enemy: 'silkmoth', x: 54, y: 64 },
+      { enemy: 'silkmoth', x: 58, y: 64 }, { enemy: 'silkmoth', x: 51, y: 63 },
       // Goblin territory
       { enemy: 'goblin', x: 13, y: 45 }, { enemy: 'goblin', x: 21, y: 43 }, { enemy: 'goblin', x: 27, y: 49 },
       { enemy: 'goblin', x: 12, y: 52 }, { enemy: 'goblin', x: 22, y: 54 }, { enemy: 'goblin', x: 29, y: 56 },

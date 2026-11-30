@@ -279,6 +279,118 @@ export const ITEMS = {
     name: 'Wooden shield', value: 20, examine: 'A solid wooden shield.',
     equip: { slot: 'shield', req: { defence: 1 }, def: { stab: 4, slash: 5, crush: 3, ranged: 4 }, look: { shield: 'wood' } },
   },
+  // Magic robes (v0.69.0): five tiers of cloth from monsters, spun at a spinning
+  // wheel and sewn with a needle and thread (Crafting). data/crafting.js has the recipes.
+  silkCocoon: { name: 'Silk cocoon', value: 3, examine: 'A soft cocoon from a silkmoth. Spin it into silk cloth at a spinning wheel.' },
+  silkCloth: { name: 'Silk cloth', value: 8, examine: 'Woven silk cloth. Sew it into robes with a needle and thread.' },
+  silkTop: {
+    name: 'Silk robe top', value: 60, examine: 'Mage robes of silk. +5 Magic attack. Needs Magic 1.',
+    equip: { slot: 'body', req: { magic: 1 }, att: { magic: 5 }, def: { stab: 2, slash: 2, crush: 2, ranged: 3, magic: 5 }, set: 'silk', look: { tunic: '#e8e0cc', pants: '#e8e0cc' } },
+  },
+  silkBottom: {
+    name: 'Silk robe bottom', value: 48, examine: 'Mage robes of silk. +4 Magic attack. Needs Magic 1.',
+    equip: { slot: 'legs', req: { magic: 1 }, att: { magic: 4 }, def: { stab: 2, slash: 2, crush: 2, ranged: 2, magic: 4 }, set: 'silk', look: { tunic: '#e8e0cc', pants: '#e8e0cc' } },
+  },
+  silkHood: {
+    name: 'Silk hood', value: 24, examine: 'Mage robes of silk. +2 Magic attack. Needs Magic 1.',
+    equip: { slot: 'head', req: { magic: 1 }, att: { magic: 2 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 2 }, set: 'silk', look: { tunic: '#e8e0cc', pants: '#e8e0cc' } },
+  },
+  silkGloves: {
+    name: 'Silk gloves', value: 12, examine: 'Mage robes of silk. +1 Magic attack. Needs Magic 1.',
+    equip: { slot: 'hands', req: { magic: 1 }, att: { magic: 1 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 1 }, set: 'silk', look: { tunic: '#e8e0cc', pants: '#e8e0cc' } },
+  },
+  silkBoots: {
+    name: 'Silk boots', value: 12, examine: 'Mage robes of silk. +1 Magic attack. Needs Magic 1.',
+    equip: { slot: 'feet', req: { magic: 1 }, att: { magic: 1 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 1 }, set: 'silk', look: { tunic: '#e8e0cc', pants: '#e8e0cc' } },
+  },
+  windStrands: { name: 'Wind strands', value: 15, examine: 'Wisps of air, caught and knotted. Spin them into windweave cloth at a spinning wheel (Crafting 18).' },
+  windweaveCloth: { name: 'Windweave cloth', value: 35, examine: 'Woven windweave cloth. Sew it into robes with a needle and thread.' },
+  windweaveTop: {
+    name: 'Windweave robe top', value: 96, examine: 'Mage robes of windweave. +8 Magic attack. Needs Magic 15.',
+    equip: { slot: 'body', req: { magic: 15 }, att: { magic: 8 }, def: { stab: 3, slash: 3, crush: 3, ranged: 4, magic: 8 }, set: 'windweave', look: { tunic: '#9ccbe8', pants: '#9ccbe8' } },
+  },
+  windweaveBottom: {
+    name: 'Windweave robe bottom', value: 72, examine: 'Mage robes of windweave. +6 Magic attack. Needs Magic 15.',
+    equip: { slot: 'legs', req: { magic: 15 }, att: { magic: 6 }, def: { stab: 2, slash: 2, crush: 2, ranged: 3, magic: 6 }, set: 'windweave', look: { tunic: '#9ccbe8', pants: '#9ccbe8' } },
+  },
+  windweaveHood: {
+    name: 'Windweave hood', value: 36, examine: 'Mage robes of windweave. +3 Magic attack. Needs Magic 15.',
+    equip: { slot: 'head', req: { magic: 15 }, att: { magic: 3 }, def: { stab: 1, slash: 1, crush: 1, ranged: 2, magic: 3 }, set: 'windweave', look: { tunic: '#9ccbe8', pants: '#9ccbe8' } },
+  },
+  windweaveGloves: {
+    name: 'Windweave gloves', value: 24, examine: 'Mage robes of windweave. +2 Magic attack. Needs Magic 15.',
+    equip: { slot: 'hands', req: { magic: 15 }, att: { magic: 2 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 2 }, set: 'windweave', look: { tunic: '#9ccbe8', pants: '#9ccbe8' } },
+  },
+  windweaveBoots: {
+    name: 'Windweave boots', value: 12, examine: 'Mage robes of windweave. +1 Magic attack. Needs Magic 15.',
+    equip: { slot: 'feet', req: { magic: 15 }, att: { magic: 1 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 1 }, set: 'windweave', look: { tunic: '#9ccbe8', pants: '#9ccbe8' } },
+  },
+  glimmerStrands: { name: 'Glimmer strands', value: 30, examine: 'Threads of light shed by a glimmerwisp. Spin them into glimmerweave cloth at a spinning wheel (Crafting 33).' },
+  glimmerweaveCloth: { name: 'Glimmerweave cloth', value: 70, examine: 'Woven glimmerweave cloth. Sew it into robes with a needle and thread.' },
+  glimmerweaveTop: {
+    name: 'Glimmerweave robe top', value: 132, examine: 'Mage robes of glimmerweave. +11 Magic attack. Needs Magic 30.',
+    equip: { slot: 'body', req: { magic: 30 }, att: { magic: 11 }, def: { stab: 4, slash: 4, crush: 4, ranged: 6, magic: 11 }, set: 'glimmerweave', look: { tunic: '#e6c860', pants: '#e6c860' } },
+  },
+  glimmerweaveBottom: {
+    name: 'Glimmerweave robe bottom', value: 96, examine: 'Mage robes of glimmerweave. +8 Magic attack. Needs Magic 30.',
+    equip: { slot: 'legs', req: { magic: 30 }, att: { magic: 8 }, def: { stab: 3, slash: 3, crush: 3, ranged: 4, magic: 8 }, set: 'glimmerweave', look: { tunic: '#e6c860', pants: '#e6c860' } },
+  },
+  glimmerweaveHood: {
+    name: 'Glimmerweave hood', value: 48, examine: 'Mage robes of glimmerweave. +4 Magic attack. Needs Magic 30.',
+    equip: { slot: 'head', req: { magic: 30 }, att: { magic: 4 }, def: { stab: 2, slash: 2, crush: 2, ranged: 2, magic: 4 }, set: 'glimmerweave', look: { tunic: '#e6c860', pants: '#e6c860' } },
+  },
+  glimmerweaveGloves: {
+    name: 'Glimmerweave gloves', value: 36, examine: 'Mage robes of glimmerweave. +3 Magic attack. Needs Magic 30.',
+    equip: { slot: 'hands', req: { magic: 30 }, att: { magic: 3 }, def: { stab: 1, slash: 1, crush: 1, ranged: 2, magic: 3 }, set: 'glimmerweave', look: { tunic: '#e6c860', pants: '#e6c860' } },
+  },
+  glimmerweaveBoots: {
+    name: 'Glimmerweave boots', value: 24, examine: 'Mage robes of glimmerweave. +2 Magic attack. Needs Magic 30.',
+    equip: { slot: 'feet', req: { magic: 30 }, att: { magic: 2 }, def: { stab: 1, slash: 1, crush: 1, ranged: 1, magic: 2 }, set: 'glimmerweave', look: { tunic: '#e6c860', pants: '#e6c860' } },
+  },
+  faeSilk: { name: 'Fae silk', value: 50, examine: 'Silk from the fae glades, cool and green. Spin it into faeweave cloth at a spinning wheel (Crafting 50).' },
+  faeweaveCloth: { name: 'Faeweave cloth', value: 120, examine: 'Woven faeweave cloth. Sew it into robes with a needle and thread.' },
+  faeweaveTop: {
+    name: 'Faeweave robe top', value: 180, examine: 'Mage robes of faeweave. +15 Magic attack. Needs Magic 45.',
+    equip: { slot: 'body', req: { magic: 45 }, att: { magic: 15 }, def: { stab: 5, slash: 5, crush: 5, ranged: 8, magic: 15 }, set: 'faeweave', look: { tunic: '#5aa86a', pants: '#5aa86a' } },
+  },
+  faeweaveBottom: {
+    name: 'Faeweave robe bottom', value: 144, examine: 'Mage robes of faeweave. +12 Magic attack. Needs Magic 45.',
+    equip: { slot: 'legs', req: { magic: 45 }, att: { magic: 12 }, def: { stab: 4, slash: 4, crush: 4, ranged: 6, magic: 12 }, set: 'faeweave', look: { tunic: '#5aa86a', pants: '#5aa86a' } },
+  },
+  faeweaveHood: {
+    name: 'Faeweave hood', value: 72, examine: 'Mage robes of faeweave. +6 Magic attack. Needs Magic 45.',
+    equip: { slot: 'head', req: { magic: 45 }, att: { magic: 6 }, def: { stab: 2, slash: 2, crush: 2, ranged: 3, magic: 6 }, set: 'faeweave', look: { tunic: '#5aa86a', pants: '#5aa86a' } },
+  },
+  faeweaveGloves: {
+    name: 'Faeweave gloves', value: 36, examine: 'Mage robes of faeweave. +3 Magic attack. Needs Magic 45.',
+    equip: { slot: 'hands', req: { magic: 45 }, att: { magic: 3 }, def: { stab: 1, slash: 1, crush: 1, ranged: 2, magic: 3 }, set: 'faeweave', look: { tunic: '#5aa86a', pants: '#5aa86a' } },
+  },
+  faeweaveBoots: {
+    name: 'Faeweave boots', value: 36, examine: 'Mage robes of faeweave. +3 Magic attack. Needs Magic 45.',
+    equip: { slot: 'feet', req: { magic: 45 }, att: { magic: 3 }, def: { stab: 1, slash: 1, crush: 1, ranged: 2, magic: 3 }, set: 'faeweave', look: { tunic: '#5aa86a', pants: '#5aa86a' } },
+  },
+  shadeSilk: { name: 'Shade silk', value: 80, examine: 'Silk spun from shadow. It is cold and weighs nothing. Spin it into shadeweave cloth at a spinning wheel (Crafting 70).' },
+  shadeweaveCloth: { name: 'Shadeweave cloth', value: 200, examine: 'Woven shadeweave cloth. Sew it into robes with a needle and thread.' },
+  shadeweaveTop: {
+    name: 'Shadeweave robe top', value: 240, examine: 'Mage robes of shadeweave. +20 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
+    equip: { slot: 'body', req: { magic: 60 }, att: { magic: 20 }, def: { stab: 7, slash: 7, crush: 7, ranged: 10, magic: 20 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
+  },
+  shadeweaveBottom: {
+    name: 'Shadeweave robe bottom', value: 192, examine: 'Mage robes of shadeweave. +16 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
+    equip: { slot: 'legs', req: { magic: 60 }, att: { magic: 16 }, def: { stab: 6, slash: 6, crush: 6, ranged: 8, magic: 16 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
+  },
+  shadeweaveHood: {
+    name: 'Shadeweave hood', value: 96, examine: 'Mage robes of shadeweave. +8 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
+    equip: { slot: 'head', req: { magic: 60 }, att: { magic: 8 }, def: { stab: 3, slash: 3, crush: 3, ranged: 4, magic: 8 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
+  },
+  shadeweaveGloves: {
+    name: 'Shadeweave gloves', value: 48, examine: 'Mage robes of shadeweave. +4 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
+    equip: { slot: 'hands', req: { magic: 60 }, att: { magic: 4 }, def: { stab: 2, slash: 2, crush: 2, ranged: 2, magic: 4 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
+  },
+  shadeweaveBoots: {
+    name: 'Shadeweave boots', value: 48, examine: 'Mage robes of shadeweave. +4 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
+    equip: { slot: 'feet', req: { magic: 60 }, att: { magic: 4 }, def: { stab: 2, slash: 2, crush: 2, ranged: 2, magic: 4 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
+  },
   leatherBody: {
     name: 'Leather body', value: 21, examine: 'Better than nothing. Good for archers.',
     equip: { slot: 'body', req: { defence: 1 }, def: { stab: 2, slash: 4, crush: 3, ranged: 3, magic: 1 }, att: { ranged: 2 }, look: { tunic: '#8a5a32' } },
@@ -1209,7 +1321,7 @@ for (const [skill, name, value] of [['attack', 'Attack', 60], ['strength', 'Stre
 // - weapons, armour, tools and potions: 1 (they don't stack)
 // The bank stacks everything without limit.
 // (by name pattern, so new logs, ores and bars stack too: v0.51.6 fixed willow to elder logs)
-const STACK_20 = /^(logs|[a-z]+Logs|[a-z]+Ore|coal|[a-z]+Bar|uncut[A-Z]\w*|sapphire|emerald|ruby|diamond|dragonstone|runeEssence|cowhide|wolfPelt|[a-z]+Hide|leather|hardLeather|[a-z]+Leather|raw[A-Z]\w*|burnt[A-Z]\w*|bones|[a-z]+Bones)$/;
+const STACK_20 = /^(logs|[a-z]+Logs|[a-z]+Ore|coal|[a-z]+Bar|uncut[A-Z]\w*|sapphire|emerald|ruby|diamond|dragonstone|runeEssence|cowhide|wolfPelt|[a-z]+Hide|leather|hardLeather|[a-z]+Leather|raw[A-Z]\w*|burnt[A-Z]\w*|bones|[a-z]+Bones|silkCocoon|[a-z]+Strands|faeSilk|shadeSilk|[a-z]+Cloth)$/;
 for (const [id, it] of Object.entries(ITEMS)) {
   if (STACK_20.test(id) || it.food) { it.stackable = true; it.stack = 20; }
   else if (it.stackable) it.stack = id === 'coins' ? Infinity : 999;

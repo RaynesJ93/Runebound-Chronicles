@@ -1082,6 +1082,18 @@ for _k, _c in (('perkLightFeet', ['#0c2a2a', '#1a6a6a', '#3ab0b0', '#c0f8f0']), 
     DERIVED[_k] = dict(icon=('huntersScroll', ramp_to(_c)))
 _PACK = ramp_to(['#1a1006', '#4a3014', '#7a5a2a', '#c8a868'])
 DERIVED['rangersBackpack'] = dict(icon=('bag', _PACK), small=('bag', _PACK), gear=('wolfCloak', ramp_to(['#141006', '#3a2a14', '#5e4a24', '#a08a58'])))
+# v0.69.0 magic robes, cloth and strands: stand-ins from the leather pieces,
+# the leather and the thread, recoloured per tier (until painted)
+_ROBE = {'silk': ['#3a3428', '#8a8270', '#d8d0b8', '#fbf6e8'], 'windweave': ['#1a3048', '#3a6c98', '#8cc4e8', '#e8f6ff'],
+         'glimmerweave': ['#3a2a08', '#8a6a18', '#e0c050', '#fff4c0'], 'faeweave': ['#0c2a14', '#2a6a38', '#6ab87a', '#d8f4d0'],
+         'shadeweave': ['#0c0814', '#2a1e44', '#5a4688', '#b8a8e0']}
+_RAW = {'silk': 'silkCocoon', 'windweave': 'windStrands', 'glimmerweave': 'glimmerStrands', 'faeweave': 'faeSilk', 'shadeweave': 'shadeSilk'}
+for _t, _r in _ROBE.items():
+    _f = ramp_to(_r)
+    DERIVED[_RAW[_t]] = dict(icon=('thread', _f), small=('thread', _f))
+    DERIVED[f'{_t}Cloth'] = dict(icon=('leather', _f), small=('leather', _f))
+    for _suf, _src in (('Top', 'leatherBody'), ('Bottom', 'leatherChaps'), ('Hood', 'leatherCowl'), ('Gloves', 'leatherGloves'), ('Boots', 'leatherBoots')):
+        DERIVED[f'{_t}{_suf}'] = dict(icon=(_src, _f), small=(_src, _f), gear=(_src, _f))
 # v0.66.0 eternal pickaxe: the glyphite pickaxe in ember orange (stand-in until painted)
 _EMBER = ramp_to(['#2a0802', '#8a2a08', '#e8701a', '#ffe08a'])
 DERIVED['eternalPickaxe'] = dict(icon=('runePickaxe', _EMBER), small=('runePickaxe', _EMBER))
@@ -1178,6 +1190,7 @@ EXTRA = [
     # (v0.67.14: the forge golem and molten beast are painted, with no attack frames of their own yet)
     ('chars:enemy:forgeGolem', 'chars:enemy:essenceGolem', molten(IRON_BODY, LAVA, golem_glow)),
     ('chars:enemy:moltenBeast', 'chars:enemy:caveBeast', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
+    ('chars:enemy:silkmoth', 'chars:enemy:bloodbat', ramp_to(['#3a3020', '#9a8a68', '#e0d6b8', '#fffaec'])),  # v0.69.0 stand-in
     ('grubnakStatue', 'chars:enemy:grubnak', stone_statue),
     ('lodestone', 'standingStone', lodestone_dormant),
     ('lodestoneLit', 'standingStone', lodestone_lit),
