@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  attacks       (30 Nov 2026) Monster attack animations: SRC holds <enemyId>.png,
+                each 4 rows (down, up, left, right) x 3 frames (wind-up,
+                strike, recover), scaled to the monster's standing height.
   robeworn      (30 Nov 2026) The robes as worn: SRC holds one folder per tier
                 (silk, windweave, ...) with Hood/, Robe_Top/, Robe_Skirt/,
                 Boots/ and <Piece>_<Front|Back|Left|Right>.png. Each fits the
@@ -601,11 +604,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave', 'robeworn'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave', 'robeworn', 'attacks'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale, mageweave or robeworn')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale, mageweave, robeworn or attacks')
 print('done')
 
 
@@ -780,4 +783,15 @@ elif SET == 'robeworn':
                 sm.save(os.path.join(OUT, key.replace(':', '__') + '.png'))
                 anchors[key] = [round(sm.width / 2 + (ax - w / 2)), sm.height + (ay - h)]
     json.dump(anchors, open(ap, 'w'), indent=1, sort_keys=True)
+
+elif SET == 'attacks':
+    meta = json.load(open(os.path.join(ROOT, 'assets', 'art.json')))
+    for f in sorted(glob.glob(os.path.join(SRC, '*.png'))):
+        who = os.path.basename(f)[:-4]
+        rows = strict_cut(f, 4, 3, grow=8)   # dust puffs and the like stay off (smaller than a frame)
+        stand = meta[f'chars:enemy:{who}'][0]           # facing down, standing
+        k = stand[3] / rows[0][2].height                  # the recover frame stands like the walk
+        for row, d in zip(rows, DIRS):
+            save_frames(f'anim:{who}:attack:{d}', [scaled(im, k) for im in row])
+        print(who, 'scale', round(k, 3))
 
