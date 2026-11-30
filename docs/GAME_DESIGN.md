@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted armour icons, sheet 2 (v0.67.6)
+
+Chainbodies, med helms, square shields, boots and gauntlets are painted in all six metals (set `armour2` in tools/new_art.py). With sheet 1, every metal armour icon is now painted; weapons and ammo are next.
+
 ### Painted armour icons, sheet 1 (v0.67.5)
 
 Platebodies, platelegs, full helms and kiteshields are painted in all six metals (set `armour1` in tools/new_art.py): bronze, iron, steel, azurite, verdite and glyphite (glyphite with faint glowing rune lines). Icons only: how the armour looks when worn is unchanged. More sheets to follow (other armour, weapons, ammo).
