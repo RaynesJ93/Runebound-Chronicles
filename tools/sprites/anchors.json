@@ -87,6 +87,134 @@
   4,
   5
  ],
+ "gear:faeweaveBoots:down": [
+  5,
+  5
+ ],
+ "gear:faeweaveBoots:left": [
+  4,
+  5
+ ],
+ "gear:faeweaveBoots:right": [
+  4,
+  5
+ ],
+ "gear:faeweaveBoots:up": [
+  4,
+  5
+ ],
+ "gear:faeweaveBottom:down": [
+  2,
+  9
+ ],
+ "gear:faeweaveBottom:left": [
+  4,
+  9
+ ],
+ "gear:faeweaveBottom:right": [
+  3,
+  9
+ ],
+ "gear:faeweaveBottom:up": [
+  4,
+  9
+ ],
+ "gear:faeweaveHood:down": [
+  6,
+  28
+ ],
+ "gear:faeweaveHood:left": [
+  8,
+  24
+ ],
+ "gear:faeweaveHood:right": [
+  6,
+  24
+ ],
+ "gear:faeweaveHood:up": [
+  8,
+  27
+ ],
+ "gear:faeweaveTop:down": [
+  6,
+  15
+ ],
+ "gear:faeweaveTop:left": [
+  6,
+  15
+ ],
+ "gear:faeweaveTop:right": [
+  4,
+  15
+ ],
+ "gear:faeweaveTop:up": [
+  6,
+  15
+ ],
+ "gear:glimmerweaveBoots:down": [
+  4,
+  5
+ ],
+ "gear:glimmerweaveBoots:left": [
+  5,
+  5
+ ],
+ "gear:glimmerweaveBoots:right": [
+  4,
+  5
+ ],
+ "gear:glimmerweaveBoots:up": [
+  4,
+  5
+ ],
+ "gear:glimmerweaveBottom:down": [
+  3,
+  9
+ ],
+ "gear:glimmerweaveBottom:left": [
+  4,
+  9
+ ],
+ "gear:glimmerweaveBottom:right": [
+  4,
+  9
+ ],
+ "gear:glimmerweaveBottom:up": [
+  5,
+  9
+ ],
+ "gear:glimmerweaveHood:down": [
+  6,
+  28
+ ],
+ "gear:glimmerweaveHood:left": [
+  8,
+  24
+ ],
+ "gear:glimmerweaveHood:right": [
+  6,
+  24
+ ],
+ "gear:glimmerweaveHood:up": [
+  8,
+  27
+ ],
+ "gear:glimmerweaveTop:down": [
+  6,
+  15
+ ],
+ "gear:glimmerweaveTop:left": [
+  6,
+  15
+ ],
+ "gear:glimmerweaveTop:right": [
+  4,
+  15
+ ],
+ "gear:glimmerweaveTop:up": [
+  6,
+  15
+ ],
  "gear:goldDragonstoneAmulet:down": [
   3,
   17
@@ -110,6 +238,134 @@
  "gear:rangersBackpack:up": [
   6,
   17
+ ],
+ "gear:shadeweaveBoots:down": [
+  4,
+  5
+ ],
+ "gear:shadeweaveBoots:left": [
+  5,
+  5
+ ],
+ "gear:shadeweaveBoots:right": [
+  4,
+  5
+ ],
+ "gear:shadeweaveBoots:up": [
+  4,
+  5
+ ],
+ "gear:shadeweaveBottom:down": [
+  3,
+  9
+ ],
+ "gear:shadeweaveBottom:left": [
+  4,
+  9
+ ],
+ "gear:shadeweaveBottom:right": [
+  3,
+  9
+ ],
+ "gear:shadeweaveBottom:up": [
+  5,
+  9
+ ],
+ "gear:shadeweaveHood:down": [
+  6,
+  28
+ ],
+ "gear:shadeweaveHood:left": [
+  8,
+  25
+ ],
+ "gear:shadeweaveHood:right": [
+  6,
+  25
+ ],
+ "gear:shadeweaveHood:up": [
+  8,
+  27
+ ],
+ "gear:shadeweaveTop:down": [
+  6,
+  15
+ ],
+ "gear:shadeweaveTop:left": [
+  5,
+  15
+ ],
+ "gear:shadeweaveTop:right": [
+  4,
+  15
+ ],
+ "gear:shadeweaveTop:up": [
+  6,
+  15
+ ],
+ "gear:silkBoots:down": [
+  4,
+  5
+ ],
+ "gear:silkBoots:left": [
+  4,
+  5
+ ],
+ "gear:silkBoots:right": [
+  4,
+  5
+ ],
+ "gear:silkBoots:up": [
+  4,
+  5
+ ],
+ "gear:silkBottom:down": [
+  3,
+  9
+ ],
+ "gear:silkBottom:left": [
+  4,
+  9
+ ],
+ "gear:silkBottom:right": [
+  4,
+  9
+ ],
+ "gear:silkBottom:up": [
+  5,
+  9
+ ],
+ "gear:silkHood:down": [
+  6,
+  27
+ ],
+ "gear:silkHood:left": [
+  8,
+  25
+ ],
+ "gear:silkHood:right": [
+  6,
+  25
+ ],
+ "gear:silkHood:up": [
+  8,
+  26
+ ],
+ "gear:silkTop:down": [
+  6,
+  15
+ ],
+ "gear:silkTop:left": [
+  5,
+  15
+ ],
+ "gear:silkTop:right": [
+  4,
+  15
+ ],
+ "gear:silkTop:up": [
+  6,
+  15
  ],
  "gear:silverDragonstoneAmulet:down": [
   3,
@@ -182,6 +438,70 @@
  "gear:vineWhip:up": [
   1,
   9
+ ],
+ "gear:windweaveBoots:down": [
+  4,
+  5
+ ],
+ "gear:windweaveBoots:left": [
+  5,
+  5
+ ],
+ "gear:windweaveBoots:right": [
+  4,
+  5
+ ],
+ "gear:windweaveBoots:up": [
+  4,
+  5
+ ],
+ "gear:windweaveBottom:down": [
+  4,
+  9
+ ],
+ "gear:windweaveBottom:left": [
+  4,
+  9
+ ],
+ "gear:windweaveBottom:right": [
+  4,
+  9
+ ],
+ "gear:windweaveBottom:up": [
+  6,
+  9
+ ],
+ "gear:windweaveHood:down": [
+  6,
+  28
+ ],
+ "gear:windweaveHood:left": [
+  8,
+  25
+ ],
+ "gear:windweaveHood:right": [
+  6,
+  25
+ ],
+ "gear:windweaveHood:up": [
+  8,
+  27
+ ],
+ "gear:windweaveTop:down": [
+  6,
+  14
+ ],
+ "gear:windweaveTop:left": [
+  6,
+  15
+ ],
+ "gear:windweaveTop:right": [
+  4,
+  15
+ ],
+ "gear:windweaveTop:up": [
+  6,
+  14
  ],
  "gear:wraithboneStaff:down": [
   9,
