@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.67.2: Painted icons for the eternal pickaxe, axe and harpoon, spell pouch, ranger's backpack, bag of holding, coin pouch, Taskmaster's ring, coal bag and gem bag. |
 | 30 Nov 2026 | v0.67.1: The Tasks panel opens Tobin's task shop (Achievements tab) and Kesta's slayer shop (Slayer tab) from anywhere. |
 | 29 Nov 2026 | v0.67.0: Eternal axe and eternal harpoon in Tobin's task shop (750 points each). The axe (Woodcutting 50) gives a 30% chance of a log coming out as its shortbow with Fletching XP; the harpoon (Fishing 50) fishes at any spot with no bait, and gives a 30% chance of the fish coming out cooked with Cooking XP. |
 | 29 Nov 2026 | v0.66.0: Eternal pickaxe in Tobin's task shop (750 points, Mining 50): mines faster than glyphite, and each ore has a 30% chance to come out as a bar with its Smithing XP (coal gives steel bars). |
