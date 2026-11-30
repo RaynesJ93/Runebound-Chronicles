@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted reward icons (v0.67.2)
+
+Painted icons (set `rewards` in tools/new_art.py, from one 5 x 2 ChatGPT sheet) replace the stand-ins for the eternal pickaxe, axe and harpoon, the spell pouch, the ranger's backpack, the bag of holding, the coin pouch, the Taskmaster's ring, the coal bag and the gem bag. The ranger's backpack still uses the stand-in cloak when worn. new_art.py now has shared `strict_cut()` / `save_icons()` helpers for icon sheets (used by `gems` too).
+
 ### Shops in the Tasks panel (v0.67.1)
 
 The Tasks panel now opens both reward shops from anywhere: **"Open Tobin's task shop"** on the Achievements tab and **"Open Kesta's slayer shop"** on the Slayer tab (not while fighting). Same shops as talking to Tobin or Kesta (`hud.onTasksShop` → `runAction`).

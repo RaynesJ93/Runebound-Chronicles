@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  rewards       (30 Nov 2026) Reward icons: eternal pickaxe/axe/harpoon, spell
+                pouch, ranger's backpack; bag of holding, coin pouch,
+                taskmaster's ring, coal bag, gem bag (5 x 2, strict key).
   gems          (27 Nov 2026) Gems: one 5 x 2 sheet, uncut on top, cut below;
                 sapphire, emerald, ruby, diamond, dragonstone. Keyed strictly
                 (ruby and dragonstone sit close to magenta).
@@ -124,6 +127,44 @@ def grid_cells(path, rows=4, cols=3, grow=6):
     blobs.sort(key=lambda b: b[0])
     grid = [sorted(blobs[r * cols:(r + 1) * cols], key=lambda b: b[1]) for r in range(rows)]
     return [[b[2].crop(b[2].getbbox()) for b in row] for row in grid]
+
+
+def strict_cut(sheet, rows, cols, grow=24):
+    """Cut a rows x cols sheet keyed strictly on near-pure magenta (for art
+    with violet or red close to the background); small bits within `grow`
+    px (sparkles, steam) join their icon. Returns rows of RGBA crops."""
+    from scipy import ndimage
+    rgb = np.array(Image.open(sheet).convert('RGB'))
+    r, g, b = [rgb[..., k].astype(np.int32) for k in range(3)]
+    m = np.minimum(r, b) - g - np.abs(r - b) // 2
+    bg = m > 170
+    edge = ndimage.binary_dilation(bg, iterations=1) & ~bg & (m > 40)
+    rgb[..., 0][edge] = np.minimum(r[edge], g[edge] + 40)
+    rgb[..., 2][edge] = np.minimum(b[edge], g[edge] + 40)
+    on = ~bg
+    lab, n = ndimage.label(ndimage.binary_dilation(on, iterations=grow))
+    boxes = ndimage.find_objects(lab)
+    sizes = ndimage.sum(on, lab, range(1, n + 1))
+    blobs = []
+    for i in sorted(range(n), key=lambda i: -sizes[i])[:rows * cols]:
+        sy, sx = boxes[i]
+        a = np.where((lab[sy, sx] == i + 1) & on[sy, sx], 255, 0)
+        im = Image.fromarray(np.dstack([rgb[sy, sx], a]).astype(np.uint8), 'RGBA')
+        blobs.append(((sy.start + sy.stop) / 2, (sx.start + sx.stop) / 2, im.crop(im.getbbox())))
+    blobs.sort(key=lambda t: t[0])
+    return [[t[2] for t in sorted(blobs[k * cols:(k + 1) * cols], key=lambda t: t[1])] for k in range(rows)]
+
+
+def save_icons(rows, ids, fit32=26, fit16=14):
+    def boxed(im, size, fit):
+        sm = scaled(im, min(fit / im.width, fit / im.height))
+        c = Image.new('RGBA', (size, size))
+        c.alpha_composite(sm, ((size - sm.width) // 2, (size - sm.height) // 2))
+        return c
+    for row, names in zip(rows, ids):
+        for im, item in zip(row, names):
+            boxed(im, 32, fit32).save(os.path.join(OUT, f'icon__{item}.png'))
+            boxed(im, 16, fit16).save(os.path.join(OUT, f'iconS__{item}.png'))
 
 
 if SET == 'monsters01-12':
@@ -517,41 +558,20 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET == 'gems':
-    from scipy import ndimage
-    sheet = glob.glob(os.path.join(SRC, '*.png'))[0]
-    rgb = np.array(Image.open(sheet).convert('RGB'))
-    r, g, b = [rgb[..., k].astype(np.int32) for k in range(3)]
-    m = np.minimum(r, b) - g - np.abs(r - b) // 2
-    bg = m > 170                     # only near-pure magenta is background
-    edge = ndimage.binary_dilation(bg, iterations=1) & ~bg & (m > 40)
-    rgb[..., 0][edge] = np.minimum(r[edge], g[edge] + 40)
-    rgb[..., 2][edge] = np.minimum(b[edge], g[edge] + 40)
-    on = ~bg
-    lab, n = ndimage.label(ndimage.binary_dilation(on, iterations=24))  # joins each gem's sparkle on
-    boxes = ndimage.find_objects(lab)
-    sizes = ndimage.sum(on, lab, range(1, n + 1))
-    blobs = []
-    for i in sorted(range(n), key=lambda i: -sizes[i])[:10]:
-        sy, sx = boxes[i]
-        a = np.where((lab[sy, sx] == i + 1) & on[sy, sx], 255, 0)
-        im = Image.fromarray(np.dstack([rgb[sy, sx], a]).astype(np.uint8), 'RGBA')
-        blobs.append(((sy.start + sy.stop) / 2, (sx.start + sx.stop) / 2, im.crop(im.getbbox())))
-    blobs.sort(key=lambda t: t[0])
-    rows = [sorted(blobs[k * 5:(k + 1) * 5], key=lambda t: t[1]) for k in range(2)]
-
-    def boxed(im, size, fit):
-        sm = scaled(im, min(fit / im.width, fit / im.height))
-        c = Image.new('RGBA', (size, size))
-        c.alpha_composite(sm, ((size - sm.width) // 2, (size - sm.height) // 2))
-        return c
-
-    GEMS = ['sapphire', 'emerald', 'ruby', 'diamond', 'dragonstone']
-    for row, ids in zip(rows, ([f'uncut{g[0].upper()}{g[1:]}' for g in GEMS], GEMS)):
-        for (_, _, im), item in zip(row, ids):
-            boxed(im, 32, 26).save(os.path.join(OUT, f'icon__{item}.png'))
-            boxed(im, 16, 14).save(os.path.join(OUT, f'iconS__{item}.png'))
+elif SET in ('gems', 'rewards'):
+    pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones or gems')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems or rewards')
 print('done')
+
+
+if SET == 'gems':
+    GEMS = ['sapphire', 'emerald', 'ruby', 'diamond', 'dragonstone']
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 2, 5),
+               [[f'uncut{g[0].upper()}{g[1:]}' for g in GEMS], GEMS])
+
+elif SET == 'rewards':
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 2, 5),
+               [['eternalPickaxe', 'eternalAxe', 'eternalHarpoon', 'spellPouch', 'rangersBackpack'],
+                ['bagOfHolding', 'coinPouch', 'taskmasterRing', 'coalBag', 'gemBag']], fit32=27, fit16=15)
