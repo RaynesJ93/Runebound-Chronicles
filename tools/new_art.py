@@ -37,6 +37,8 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  outfits       (30 Nov 2026) Delver's and Forgemaster's outfits, steel studs,
+                studded and hard leather (5 x 3).
   orecraft      (30 Nov 2026) Ores, stardust, silver/gold bars, chisel,
                 moulds, XP lamps, hammer, knife (5 x 4).
   ammo          (30 Nov 2026) Ammo and bars: 6 x 8, rows arrowtips, arrows,
@@ -583,11 +585,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo or orecraft')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft or outfits')
 print('done')
 
 
@@ -645,4 +647,10 @@ elif SET == 'orecraft':
                 ['goldOre', 'mithrilOre', 'adamantiteOre', 'runiteOre', 'stardust'],
                 ['silverBar', 'goldBar', 'chisel', 'ringMould', 'amuletMould'],
                 ['smallLamp', 'mediumLamp', 'largeLamp', 'hammer', 'knife']], fit32=26, fit16=14)
+
+elif SET == 'outfits':
+    save_icons(strict_cut(glob.glob(os.path.join(SRC, '*.png'))[0], 3, 5, grow=12),
+               [['prospectorHelmet', 'prospectorJacket', 'prospectorLegs', 'prospectorBoots', 'steelStuds'],
+                ['smithsTunic', 'smithsTrousers', 'smithsGloves', 'smithsBoots', 'studdedBody'],
+                ['hardLeatherCowl', 'hardLeatherChaps', 'hardLeatherGloves', 'hardLeatherBoots', 'studdedChaps']], fit32=27, fit16=15)
 
