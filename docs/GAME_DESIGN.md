@@ -413,7 +413,7 @@ Mages finally have armour. Monsters drop strands, you **spin** them into cloth a
 
 The top takes 3 cloth, the bottom 2, the rest 1 (8 cloth a set). Each piece's magic defence equals its Magic attack, with low melee defence (a third) and some ranged defence (a half). Wearing all five **Shadeweave** pieces gives **10% more magic damage** (`Combat.fullSet()`, items carry `equip.set`).
 
-Recipes: `SPINNING` and the robe entries in `SEWING` (data/crafting.js). Silkmoths: data/enemies.js; spawns in data/areas/route1.js. Stand-in art: robes and cloth are the leather pieces recoloured per tier, strands are the thread, the silkmoth is a pale bloodbat, and the spinning wheel shows as a tanning rack, all until painted.
+Recipes: `SPINNING` and the robe entries in `SEWING` (data/crafting.js). Silkmoths: data/enemies.js; spawns in data/areas/route1.js. Art (v0.69.1, set `mageweave` in tools/new_art.py): painted icons for all 25 robe pieces, the five cloths and the five strands; the silkmoth's own flapping frames; a wooden spinning wheel in Brambleford and a silver fae one in Lumenhaven (`variant: 'fae'`). Robes still look like recoloured leather when worn.
 
 ### 36 more achievement tasks (v0.68.0)
 

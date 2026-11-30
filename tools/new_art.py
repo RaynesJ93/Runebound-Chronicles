@@ -37,6 +37,9 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  mageweave     (30 Nov 2026) Magic robes, cloth and strands (per-file icons in
+                <Tier>/<Tier>_<Piece>.png), the silkmoth's frames and the two
+                spinning wheels. SRC holds robes/, moth/ and wheels/.
   finale        (30 Nov 2026) The last stand-ins: SRC is a folder holding the
                 three unzipped sheets (objs/, golem/, beast/). Lodestones,
                 Grubnak's statue, held steel-to-glyphite axes and pickaxes,
@@ -594,11 +597,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks or finale')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale or mageweave')
 print('done')
 
 
@@ -719,4 +722,24 @@ elif SET == 'finale':
         # scale, so its side frames are scaled to about 40 px long instead
         ks = 40 / frames['left'][0].width if who == 'moltenBeast' else k
         save_frames(f'chars:enemy:{who}', [scaled(im, ks if d in ('left', 'right') else k) for d in DIRS for im in frames[d]])
+
+elif SET == 'mageweave':
+    one = lambda f: strict_cut(f, 1, 1, grow=40)[0][0]
+    TIERS = {'Silk': ('silk', 'silkCocoon'), 'Windweave': ('windweave', 'windStrands'), 'Glimmerweave': ('glimmerweave', 'glimmerStrands'),
+             'Faeweave': ('faeweave', 'faeSilk'), 'Shadeweave': ('shadeweave', 'shadeSilk')}
+    PIECES = {'Hood': 'Hood', 'Robe_Top': 'Top', 'Robe_Bottom': 'Bottom', 'Gloves': 'Gloves', 'Boots': 'Boots', 'Folded_Cloth': 'Cloth'}
+    ims, ids = [], []
+    for Tier, (t, raw) in TIERS.items():
+        for f, suf in PIECES.items():
+            ims.append(one(os.path.join(SRC, 'robes', Tier, f'{Tier}_{f}.png'))); ids.append(f'{t}{suf}')
+        ims.append(one(os.path.join(SRC, 'robes', Tier, f'{Tier}_Raw_Material.png'))); ids.append(raw)
+    save_icons([ims], [ids], fit32=27, fit16=15)
+    # the silkmoth: wings level, raised, down per facing; about 30 px across front-on
+    frames = {d: [one(f) for f in sorted(glob.glob(os.path.join(SRC, 'moth', 'Frames', d.capitalize(), '*.png')))] for d in DIRS}
+    k = 30 / frames['down'][0].width
+    save_frames('chars:enemy:silkmoth', [scaled(im, k) for d in DIRS for im in frames[d]])
+    # spinning wheels, 28 px tall like the tanning rack
+    for key, f in (('spinningWheel', 'Wooden_Spinning_Wheel'), ('spinningWheelFae', 'Fae_Spinning_Wheel')):
+        im = one(os.path.join(SRC, 'wheels', f + '.png'))
+        save_frames(key, [scaled(im, 28 / im.height)])
 

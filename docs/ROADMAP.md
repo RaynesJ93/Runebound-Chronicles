@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.69.1: Painted art for the magic robes, cloth and strands, the silkmoth, and the spinning wheels (wooden in Brambleford, fae silver in Lumenhaven). |
 | 30 Nov 2026 | v0.69.0: Magic robes: five tiers (silk, windweave, glimmerweave, faeweave, shadeweave) of hoods, tops, bottoms, gloves and boots, spun and sewn with Crafting from monster strands; new silkmoths in Thornwood; spinning wheels in Brambleford and Lumenhaven; full shadeweave gives 10% more magic damage. |
 | 30 Nov 2026 | v0.68.0: 36 more achievement tasks (12 per tier, 114 in all): bones and bone ammo, jewellery, cooking, the newer monsters and bosses, spells, quests, the eternal tools and total level 1,000. |
 | 30 Nov 2026 | v0.67.14: The last stand-ins painted: the forge golem and molten beast (own walking frames), lodestones, Grubnak's statue, held steel-to-glyphite axes and pickaxes, and the worn ranger's backpack. |

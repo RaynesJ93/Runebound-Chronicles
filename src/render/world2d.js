@@ -92,7 +92,8 @@ function getLib() {
     furnaceCold: art('furnaceCold')?.[0] || null,
     mineLamp: art('mineLamp')?.[0] || null,
     tanningRack: art('tanningRack')?.[0] || S.tanningRack(),
-    spinningWheel: art('spinningWheel')?.[0] || art('tanningRack')?.[0] || S.tanningRack(), // v0.69.0 (stand-in until painted)
+    spinningWheel: art('spinningWheel')?.[0] || art('tanningRack')?.[0] || S.tanningRack(), // v0.69.0
+    spinningWheelFae: art('spinningWheelFae')?.[0] || art('spinningWheel')?.[0] || null,
     // v0.55.0: code-drawn ripples blend into any water better than the painted discs did
     fishingSpot: Array.from({ length: 12 }, (_, k) => S.fishingRipples(k)),
     cookingPit: art('cookingPit') || [S.cookingPit(0), S.cookingPit(1)],
@@ -256,7 +257,7 @@ export function createWorldView(canvasEl, area) {
       }
       case 'furnace': place(lib.furnace, f.x, f.y + 1, p.greatFurnace ? { prop: p, cold: lib.furnaceCold } : {}); break;
       case 'tanningRack': place(lib.tanningRack, f.x, f.y); break;
-      case 'spinningWheel': place(lib.spinningWheel, f.x, f.y); break;
+      case 'spinningWheel': place((p.variant === 'fae' && lib.spinningWheelFae) || lib.spinningWheel, f.x, f.y); break;
       case 'altar': place(lib.altar[p.variant][0], f.x, f.y + 1, { frames: lib.altar[p.variant], rate: 2.5 }); break;
       case 'standingStone': place(pick(lib.standingStone, p), f.x, f.y); break;
       case 'ruinWall': place(pick(lib.ruinWall, p), f.x, f.y); break;
