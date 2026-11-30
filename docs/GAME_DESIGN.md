@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Shops in the Tasks panel (v0.67.1)
+
+The Tasks panel now opens both reward shops from anywhere: **"Open Tobin's task shop"** on the Achievements tab and **"Open Kesta's slayer shop"** on the Slayer tab (not while fighting). Same shops as talking to Tobin or Kesta (`hud.onTasksShop` → `runAction`).
+
 ### Eternal axe and eternal harpoon (v0.67.0)
 
 Two more rewards in Tobin's task shop, **750 task points each**, to go with the eternal pickaxe (all three share `ETERNAL_CHANCE` = 30% in `data/mining.js`):
