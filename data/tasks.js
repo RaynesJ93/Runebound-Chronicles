@@ -62,6 +62,19 @@ export const ACHIEVEMENTS = [
   { id: 'e_ironTips150', tier: 'easy', name: 'Smith 150 iron arrowtips', hint: '15 from each iron bar (Smithing 20).', ...get('ironArrowtips', 150) },
   { id: 'e_total', tier: 'easy', name: 'Reach total level 75', hint: 'Every level in every skill counts.', check: (c) => c.total >= 75, progress: (c) => [Math.min(75, c.total), 75] },
 
+  // More tasks (v0.68.0)
+  { id: 'e_bones50', tier: 'easy', name: 'Collect 50 bones', hint: 'Chickens, cows and goblins drop them.', ...get('bones', 50) },
+  { id: 'e_boneTips80', tier: 'easy', name: 'Carve 80 bone arrowtips', hint: 'A knife on bones (Crafting 5): 8 arrowtips a bone.', ...get('boneArrowtips', 80) },
+  { id: 'e_boneArrows100', tier: 'easy', name: 'Fletch 100 bone arrows', hint: 'Headless arrows and bone arrowtips (Fletching 5).', ...get('boneArrow', 100) },
+  { id: 'e_oak50', tier: 'easy', name: 'Chop 50 oak logs', hint: 'Oak trees in Brambleford and Thornwood (Woodcutting 15).', ...get('oakLogs', 50) },
+  { id: 'e_iron50', tier: 'easy', name: 'Mine 50 iron ore', hint: 'Copperdeep Mine (Mining 15).', ...get('ironOre', 50) },
+  { id: 'e_trout25', tier: 'easy', name: 'Cook 25 trout', hint: 'Lure trout with a fly fishing rod and feathers (Fishing 20), then cook them (Cooking 15).', ...get('cookedTrout', 25) },
+  { id: 'e_goldRing5', tier: 'easy', name: 'Craft 5 gold rings', hint: 'A gold bar and a ring mould at a furnace (Crafting 20).', ...get('goldRing', 5) },
+  { id: 'e_bandits15', tier: 'easy', name: 'Kill 15 bandits', hint: 'They hold up travellers in Thornwood.', ...kill('bandit', 15) },
+  { id: 'e_crabs10', tier: 'easy', name: 'Kill 10 giant crabs', hint: 'On the south-west shore of Thornwood.', ...kill('giantCrab', 10) },
+  { id: 'e_fireStrike25', tier: 'easy', name: 'Cast Ember Dart 25 times', hint: 'Ember, gale and thought runes (Magic 13).', ...cast('fireStrike', 25) },
+  { id: 'e_lumenhaven', tier: 'easy', name: 'Visit Lumenhaven', hint: 'The glowing town beyond the Whispering Vale.', ...visit('lumenhaven') },
+  { id: 'e_hollowQuest', tier: 'easy', name: 'Finish The Empty Hollow', hint: 'A quest: ask Tobin what comes next.', ...quest('stone') },
   // ---- Medium ----
   { id: 'm_willow100', tier: 'medium', name: 'Chop 100 willow logs', hint: 'Willows grow in Thornwood (Woodcutting 30).', ...get('willowLogs', 100) },
   { id: 'm_lobster50', tier: 'medium', name: 'Catch 50 lobsters', hint: 'With a lobster pot (Fishing 40).', ...get('rawLobster', 50) },
@@ -91,6 +104,19 @@ export const ACHIEVEMENTS = [
   { id: 'm_studs100', tier: 'medium', name: 'Smith 100 steel studs', hint: '5 from each steel bar, for studded armour (Smithing 36).', ...get('steelStuds', 100) },
   { id: 'm_cart', tier: 'medium', name: 'Finish The Overturned Cart', hint: 'A quest.', ...quest('cart') },
 
+  // More tasks (v0.68.0)
+  { id: 'm_bigBones100', tier: 'medium', name: 'Collect 100 big bones', hint: 'Old Bessie, wolves, bandits and goblin brutes drop them.', ...get('bigBones', 100) },
+  { id: 'm_bigBoneArrows250', tier: 'medium', name: 'Fletch 250 big bone arrows', hint: 'Carve big bones into arrowtips (Crafting 25), then fletch (Fletching 33).', ...get('bigBoneArrow', 250) },
+  { id: 'm_maple150', tier: 'medium', name: 'Chop 150 maple logs', hint: 'Maple trees (Woodcutting 45).', ...get('mapleLogs', 150) },
+  { id: 'm_lobster100', tier: 'medium', name: 'Cook 100 lobsters', hint: 'Catch them with a lobster pot, then cook them (Cooking 40).', ...get('lobster', 100) },
+  { id: 'm_emeraldRing10', tier: 'medium', name: 'Craft 10 gold emerald rings', hint: 'A gold bar, a cut emerald and a ring mould at a furnace (Crafting 32).', ...get('goldEmeraldRing', 10) },
+  { id: 'm_ghosts25', tier: 'medium', name: 'Kill 25 restless ghosts', hint: 'They drift through the south of Thornwood.', ...kill('restlessGhost', 25) },
+  { id: 'm_imps30', tier: 'medium', name: 'Kill 30 fire imps', hint: 'In the Cold Forge, under Copperdeep.', ...kill('fireImp', 30) },
+  { id: 'm_stalkers20', tier: 'medium', name: 'Kill 20 night stalkers', hint: 'In Copperdeep Hollow.', ...kill('nightStalker', 20) },
+  { id: 'm_digmaster5', tier: 'medium', name: 'Defeat the Goblin Digmaster 5 times', hint: 'Deep in the Goblin Warrens.', ...kill('goblinDigmaster', 5) },
+  { id: 'm_earthBlast50', tier: 'medium', name: 'Cast Stone Burst 50 times', hint: 'Stone, gale and grave runes (Magic 53).', ...cast('earthBlast', 50) },
+  { id: 'm_slayerCave', tier: 'medium', name: 'Visit the Slayer Caverns', hint: "Kesta's caves.", ...visit('slayerCave') },
+  { id: 'm_remake', tier: 'medium', name: 'Finish Stone and Rune', hint: 'A quest: Aldric remakes the runestone.', ...quest('remake') },
   // ---- Hard ----
   { id: 'h_yew250', tier: 'hard', name: 'Chop 250 yew logs', hint: 'Yew trees in Thornwood (Woodcutting 60).', ...get('yewLogs', 250) },
   { id: 'h_shark100', tier: 'hard', name: 'Catch 100 sharks', hint: 'With a harpoon at a harpoon spot (Fishing 76).', ...get('rawShark', 100) },
@@ -121,6 +147,19 @@ export const ACHIEVEMENTS = [
   { id: 'h_runeScim10', tier: 'hard', name: 'Smith 10 glyphite scimitars', hint: '2 glyphite bars each (Smithing 90).', ...get('runeScimitar', 10) },
   { id: 'h_rune2h', tier: 'hard', name: 'Smith a glyphite 2h sword', hint: '3 glyphite bars (Smithing 99).', ...get('rune2hSword') },
   { id: 'h_combat', tier: 'hard', name: 'Reach combat level 80', hint: 'Attack, Strength, Defence, Hitpoints, Ranged and Magic all count.', check: (c) => c.combat >= 80, progress: (c) => [Math.min(80, c.combat), 80] },
+  // More tasks (v0.68.0)
+  { id: 'h_wyrmBones100', tier: 'hard', name: 'Collect 100 wyrm bones', hint: 'Ember wyrms, molten beasts, forge golems and vinegrasp horrors drop them.', ...get('wyrmBones', 100) },
+  { id: 'h_wyrmBoneArrows500', tier: 'hard', name: 'Fletch 500 wyrm bone arrows', hint: 'Carve wyrm bones into arrowtips (Crafting 65), then fletch (Fletching 68).', ...get('wyrmBoneArrow', 500) },
+  { id: 'h_shark200', tier: 'hard', name: 'Cook 200 sharks', hint: 'Harpoon them, then cook them (Cooking 80).', ...get('shark', 200) },
+  { id: 'h_diamondAmulet10', tier: 'hard', name: 'Craft 10 gold diamond amulets', hint: 'A gold bar, a cut diamond and an amulet mould at a furnace (Crafting 50).', ...get('goldDiamondAmulet', 10) },
+  { id: 'h_wraiths50', tier: 'hard', name: 'Slay 50 stone wraiths', hint: 'The Wraith Gallery in the Slayer Caverns (Slayer 45).', ...kill('stoneWraith', 50) },
+  { id: 'h_shades50', tier: 'hard', name: 'Slay 50 hollow shades', hint: 'They haunt the dark corners of Lumenhaven.', ...kill('hollowShade', 50) },
+  { id: 'h_sentinels30', tier: 'hard', name: 'Slay 30 fae sentinels', hint: 'They guard the fae glades of Lumenhaven.', ...kill('faeSentinel', 30) },
+  { id: 'h_grubnak10', tier: 'hard', name: 'Defeat Grubnak 10 times', hint: 'In his chamber at the end of the story.', ...kill('grubnak', 10) },
+  { id: 'h_fireWave100', tier: 'hard', name: 'Cast Ember Storm 100 times', hint: 'Ember, gale, grave and vigour runes (Magic 75).', ...cast('fireWave', 100) },
+  { id: 'h_slayer50', tier: 'hard', name: 'Finish 50 Slayer tasks', hint: 'Any tasks from Kesta.', check: (c) => c.count('slayer:done') >= 50, progress: (c) => [Math.min(50, c.count('slayer:done')), 50] },
+  { id: 'h_eternal', tier: 'hard', name: 'Own the eternal pickaxe, axe and harpoon', hint: "All three from Tobin's task shop.", check: (c) => ['eternalPickaxe', 'eternalAxe', 'eternalHarpoon'].every((id) => c.have(id)), progress: (c) => [['eternalPickaxe', 'eternalAxe', 'eternalHarpoon'].filter((id) => c.have(id)).length, 3] },
+  { id: 'h_total1000', tier: 'hard', name: 'Reach total level 1,000', hint: 'Every level in every skill counts.', check: (c) => c.total >= 1000, progress: (c) => [Math.min(1000, c.total), 1000] },
 ];
 
 export const achievementById = (id) => ACHIEVEMENTS.find((a) => a.id === id);
