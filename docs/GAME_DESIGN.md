@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Painted slayer, cape, quest and perk icons (v0.67.13)
+
+The slayer gem and slayer helmet, the Binder's cape, Hunter's scroll and Ember core, the four task capes, Holt's sword, the Bloodfang amulet, Wraithstone ring and Ember scimitar, and the six task-shop perks (Light Feet, Bountiful Harvest, Swift Hands, Keen Eye, Banker's Bond, Rune Saver) are painted (set `slayerperks` in tools/new_art.py, from the sheet's one-per-item files). Icons only; worn art unchanged.
+
 ### Painted outfit and leather icons (v0.67.12)
 
 The Delver's outfit, the Forgemaster's outfit, steel studs, the studded body and chaps, and the hard leather cowl, chaps, gloves and boots are painted (set `outfits` in tools/new_art.py). Icons only; worn art unchanged.
