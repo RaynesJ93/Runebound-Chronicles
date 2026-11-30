@@ -1278,6 +1278,7 @@ def derive(get0):
                 for k, im, ax, ay in get(f'gear:{gs}:{d}'):
                     emit((f'gear:{new}:{d}', k, f(im, get), ax, ay))
     for new, src, fn in EXTRA + JUNGLE_TEX:
+        if os.path.isdir(os.path.join(SPRITE_DIR, new.replace(':', '__'))): continue  # painted (e.g. the ore rocks, v0.67.3)
         for k, im, ax, ay in get(src):
             r = fn(im, get)
             pad = 0
