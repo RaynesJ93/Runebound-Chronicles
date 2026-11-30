@@ -1453,6 +1453,12 @@ function boot() {
     hud.message('The cape billows, and you land beside Tobin.');
     travel({ to: TOBIN_SPOT.to, at: { x: TOBIN_SPOT.x, y: TOBIN_SPOT.y + 1 }, offset: 0, facing: Math.PI });
   };
+  // The task and slayer shops, from anywhere, from the Tasks panel (v0.67.1)
+  hud.onTasksShop = (name) => {
+    if (fightingNow()) { hud.message("You can't shop while you're fighting."); return; }
+    hud.el.tasks.classList.add('hidden');
+    runAction(name);
+  };
   // Banker's Bond: the bank from anywhere, once every 10 minutes (from the Tasks panel).
   const BOND_COOLDOWN = 10 * 60 * 1000;
   hud.onBondBank = () => {

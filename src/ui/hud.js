@@ -280,6 +280,8 @@ export class Hud {
       const tab = e.target.closest('[data-ttab]');
       if (tab) { this.tasksTab = tab.dataset.ttab; this.onTasksOpen?.(); return; }
       if (e.target.closest('[data-bond]')) { this.onBondBank?.(); return; }
+      const ts = e.target.closest('[data-tshop]');
+      if (ts) { this.onTasksShop?.(ts.dataset.tshop); return; }
       const tier = e.target.closest('[data-tier]');
       if (tier) { this.tierOpen = { ...(this.tierOpen || {}), [tier.dataset.tier]: !tier.parentElement.open }; return; }
       const row = e.target.closest('[data-gmap]');
@@ -656,13 +658,15 @@ export class Hud {
         : `<div class="quest-card"><div class="quest-top"><b>No Slayer task</b></div>
             <p class="quest-about">Kesta the Huntress gives out Slayer tasks at the Hunters' camp in Thornwood.</p>
             <button class="quest-giver" data-gmap="route1">Kesta, the Hunters' camp <span class="guide-pin">📍</span></button></div>`;
-      body.innerHTML += `<p class="muted small">Tasks in a row: <b>${s.streak}</b> · Slayer points: <b>${s.points}</b></p>`;
+      body.innerHTML += `<p class="muted small">Tasks in a row: <b>${s.streak}</b> · Slayer points: <b>${s.points}</b></p>`
+        + '<button class="quest-giver" data-tshop="slayerShop">Open Kesta\'s slayer shop</button>';
       return;
     }
     const all = v.tiers.reduce((n, t) => n + t.done, 0), of = v.tiers.reduce((n, t) => n + t.total, 0);
     this.tierOpen ||= {};
     body.innerHTML = `<div class="task-points"><b>${v.points.toLocaleString()}</b> task points <span class="muted small">to spend with Tobin the Taskmaster, by Brambleford's main street</span></div>`
       + (v.perks.length ? `<p class="small">Your perks: ${v.perks.join(', ')}</p>` : '')
+      + '<button class="quest-giver" data-tshop="taskShop">Open Tobin\'s task shop</button>'
       + (v.bond ? `<button class="quest-giver" data-bond>Banker's Bond: open your bank (${v.bond})</button>` : '')
       + `<p class="muted small">${all} of ${of} done. Each task pays task points and coins (easy 10 points, medium 30, hard 60), and finishing a whole tier pays a bonus.</p>`
       + v.tiers.map((t) => {
