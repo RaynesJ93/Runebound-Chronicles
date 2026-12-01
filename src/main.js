@@ -1809,7 +1809,12 @@ function boot(create = null) {
     book.add(g.skill, d.xp);
     if (smelted) book.add('smithing', SMELTING.find((r) => r.id === item)?.xp || 0);
     if (bow) book.add('fletching', bow.xp);
-    if (prop.star) { refreshInventory(); starMined(a); return; }
+    if (prop.star) {
+      // The full Delver's outfit (v0.71.7): a 20% chance of a bonus stardust (the star doesn't shrink for it)
+      const delver = Object.keys(equipment.slots).filter((sl) => equipment.item(sl)?.equip?.set === 'prospector').length >= SETS.prospector.pieces;
+      if (delver && rng() < 0.2 && gain(item, 1)) hud.itemDrop(item, 1);
+      refreshInventory(); starMined(a); return;
+    }
     // Mining sometimes turns up a gem too.
     if (g.skill === 'mining' && d.ore !== 'runeEssence' && !d.gems && rng() < gemChance(book.level('mining'))) {
       const gem = rollGem(rng);
@@ -2232,7 +2237,7 @@ function boot(create = null) {
   window.RBC = {
     state, player, save, hud, version: GAME_VERSION,
     get area() { return area; }, get view() { return view; }, get npcs() { return npcs; },
-    get enemies() { return enemies; }, get ground() { return ground; }, get activity() { return activity; }, combat, book, inventory, equipment, bank, shop, eat, ticker,
+    get enemies() { return enemies; }, get ground() { return ground; }, get lookup() { return lookup; }, get activity() { return activity; }, combat, book, inventory, equipment, bank, shop, eat, ticker,
   };
 }
 
