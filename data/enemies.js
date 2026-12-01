@@ -496,6 +496,22 @@ export const ENEMIES = {
       rare: { chance: 1 / 128, table: [{ item: 'uncutRuby', qty: 1 }, { item: 'uncutDiamond', qty: 1 }] },
     },
   },
+  // The Fae Court (v0.70.0): the Queen's champion, fought once in the moonlit glade.
+  thornknight: {
+    id: 'thornknight', name: 'The Thornknight', level: 65, hp: 130, boss: true,
+    attack: 62, strength: 60, defence: 60, attackBonus: 35, strengthBonus: 30, defenceBonus: 45, maxHit: 15,
+    speed: 4, attackType: 'slash', aggressive: true, aggroRange: 4, wander: 1, leash: 5, respawn: 100000,
+    defeatFlag: 'thornknightBeaten',
+    defeatText: ['The Thornknight drops to one knee and lowers its blade of thorns.', '"Well fought, mortal. The Trial of Might is yours."', 'It crumbles into a heap of bark and leaves, and is gone.'],
+    look: { skin: '#5a4a2a', hair: '#3a5a2a', tunic: '#4a3a1e', pants: '#3a2a14', eyes: '#c8ff80' },
+    examine: "The Fae Queen's champion: a knight of living bark and thorns, taller than any man.",
+    loot: {
+      main: [
+        { item: 'faeSilk', min: 2, max: 4, chance: 1 },
+        { item: 'natureRune', min: 10, max: 25, chance: 1 / 2 },
+      ],
+    },
+  },
   faeSentinel: {
     id: 'faeSentinel', name: 'Fae sentinel', level: 58, hp: 70,
     attack: 52, strength: 50, defence: 55, attackBonus: 25, strengthBonus: 20, defenceBonus: 40, maxHit: 8,

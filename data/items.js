@@ -391,6 +391,15 @@ export const ITEMS = {
     name: 'Shadeweave boots', value: 48, examine: 'Mage robes of shadeweave. +4 Magic attack. Needs Magic 60. Wear the whole set for 10% more magic damage.',
     equip: { slot: 'feet', req: { magic: 60 }, att: { magic: 4 }, def: { stab: 2, slash: 2, crush: 2, ranged: 2, magic: 4 }, set: 'shadeweave', look: { tunic: '#3a2a5a', pants: '#3a2a5a' } },
   },
+  // Quest rewards (v0.70.0)
+  hildasCloak: {
+    name: "Hilda's cowhide cloak", value: 0, examine: "Hilda's thanks for calming Old Bessie: a warm cloak of tanned cowhide, patched and sturdy.",
+    equip: { slot: 'cape', req: {}, att: { ranged: 1 }, def: { stab: 3, slash: 3, crush: 3, ranged: 3, magic: 1 }, look: {} },
+  },
+  faeCirclet: {
+    name: 'Fae circlet', value: 0, examine: "A circlet of silver leaves, given by the Fae Queen herself. +7 Magic attack. Needs Magic 45.",
+    equip: { slot: 'head', req: { magic: 45 }, att: { magic: 7 }, def: { stab: 2, slash: 2, crush: 2, ranged: 3, magic: 7 }, look: {} },
+  },
   leatherBody: {
     name: 'Leather body', value: 21, examine: 'Better than nothing. Good for archers.',
     equip: { slot: 'body', req: { defence: 1 }, def: { stab: 2, slash: 4, crush: 3, ranged: 3, magic: 1 }, att: { ranged: 2 }, look: { tunic: '#8a5a32' } },

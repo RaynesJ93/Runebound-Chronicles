@@ -106,6 +106,7 @@ export function buildLumenhaven() {
   [[30, 34], [33, 34], [39, 34], [41, 34], [30, 41], [41, 41]].forEach(([x, y], k) => decor(k % 2 ? 'faeStallSilk' : 'faeStallLeaf', x, y, 'fae stall',
     k % 2 ? 'Silks and hanging crystals. The fae trader watches you and says nothing.' : 'Glowing jars and trinkets. Its wares shimmer and change when you look away.', { wide: true, light: ['#ffe0a0', 26] }));
   for (const [x, y] of [[29, 38], [43, 38], [36, 33], [36, 42]]) decor('faeLantern', x, y, 'fae lantern', 'A flower of light hangs from a curling silver post.', { light: LANTERN });
+  one('sign', 41, 26, { interact: ['THE MOONLIT GLADE', 'Where the Queen\'s champion waits for those who seek the Trial of Might.'] }); // v0.70.0
   one('spinningWheel', 39, 37, { variant: 'fae', action: 'spin', interact: ['A fae spinning wheel of pale silver wood. spinning wheel. Spin silk cocoons and other strands into cloth for magic robes.'] }); // v0.69.0
   decor('starWell', 36, 37, 'well of starlight', 'A well of liquid starlight. Coins at the bottom glitter like stars.', { light: ['#9fd8ff', 44] });
   for (const [x, y] of [[29, 33], [43, 42]]) decor('giantToadstool', x, y, 'giant toadstool', 'A toadstool taller than you, glowing softly.', { light: ['#c8a8ff', 34] });
@@ -175,6 +176,8 @@ export function buildLumenhaven() {
       { tiles: [{ x: 36, y: 49 }, { x: 37, y: 49 }], to: 'route1', at: { x: 70, y: 91 }, facing: 0 },
     ],
     spawns: [
+      // The Fae Court (v0.70.0): the Thornknight, only during the Trial of Might
+      { enemy: 'thornknight', x: 38, y: 23, when: (f) => f.faeQuest === 'started' && !f.thornknightBeaten },
       // glimmerwisps: the market's edges and the pools
       { enemy: 'glimmerwisp', x: 26, y: 42 }, { enemy: 'glimmerwisp', x: 46, y: 42 }, { enemy: 'glimmerwisp', x: 24, y: 30 },
       { enemy: 'glimmerwisp', x: 46, y: 28 }, { enemy: 'glimmerwisp', x: 14, y: 44 }, { enemy: 'glimmerwisp', x: 55, y: 44 },

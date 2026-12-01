@@ -35,7 +35,7 @@ import { RECIPES, GROUP_OF, BONES } from '../data/fletching.js';
 import { ROCKS, PICKAXES, MINE_TICKS, gemChance, rollGem, ETERNAL_CHANCE, SMELTS_TO } from '../data/mining.js';
 import { STAR_SITES, DUST_PER_SIZE, FIRST_STAR, NEXT_STAR, STAR_LIFETIME, rollSize } from '../data/stars.js';
 import { MAP_NAME } from '../data/mapLabels.js';
-import { QUESTS, questStatus, questById, QUEST_HOOKS, QUEST_DROPS } from '../data/quests.js';
+import { QUESTS, questStatus, questById, QUEST_HOOKS, QUEST_DROPS, QUEST_KILLS } from '../data/quests.js';
 import { LODESTONES, lodestoneOpen } from '../data/lodestones.js';
 import { TASKS, taskById, pickTask, pointsFor, SKIP_COST, BLOCK_COST, MAX_BLOCKS } from '../data/slayer.js';
 import { SMELTING, SMITHING, saveBarChance } from '../data/smithing.js';
@@ -172,6 +172,14 @@ function boot() {
           state.flags[e.def.defeatFlag] = true;
           syncCaves();
           if (e.def.defeatText) hud.showDialog(e.def.defeatText);
+          refreshQuests();
+          save();
+        }
+        // Quest kills (data/quests.js, v0.70.0): defeating it moves a quest on.
+        for (const qk of QUEST_KILLS) {
+          if (qk.enemy !== e.def.id || !qk.when(state.flags)) continue;
+          Object.assign(state.flags, qk.set);
+          if (qk.say) hud.message(qk.say);
           refreshQuests();
           save();
         }
@@ -970,6 +978,7 @@ function boot() {
     if (name === 'smelt' || name === 'smith' || name === 'cook' || name === 'tan' || name === 'spin') { stationMenu(name); return; }
     if (name === 'bank') hud.openTrade('bank', lastStation?.type === 'campChest' ? lastStation.title || 'Supply chest' : 'Bank of Brambleford');
     else if (name === 'shop') { shop = shops.generalStore; hud.openTrade('shop', shop.name); }
+    else if (name === 'faeShop') { shop = shops.faeShop; hud.openTrade('shop', shop.name, 'Fae wares, for friends of the court. Hold an item to see what it is.'); }
     else if (name === 'starShop') { shop = shops.starShop; hud.openTrade('shop', shop.name, 'Tap a reward to buy it with stardust; hold it to see what it is. Lyra doesn\'t buy anything.'); }
     else if (name === 'taskShop') { shop = shops.taskShop; hud.openTrade('shop', shop.name, `Tap a reward to buy it with task points. You have ${taskPointsLeft()}. Hold a reward (or right-click it) to see what it is.`); }
     else if (name === 'slayerShop') { shop = shops.slayerShop; hud.openTrade('shop', shop.name, `Tap a reward to buy it with slayer points, or hold it to see what it is. You have ${state.slayer.points}. The superior helmet is an upgrade: bring your slayer helmet in your bag.`); }
@@ -1174,6 +1183,7 @@ function boot() {
       }, () => {
         npc.busy = false;
         refreshQuests();
+        syncSpawns(); // a quest monster the talk has just called up (v0.70.0: the Thornknight)
         save();
       });
       return;
@@ -1182,6 +1192,7 @@ function boot() {
     if (prop.pillar) { usePillar(prop); return; }
     if (prop.lodestone) { useLodestone(prop); return; }
     if (prop.hideShut && !prop.opened) return; // not there yet
+    if (prop.hidden) return; // a quest prop that isn't there right now
     if (prop.type === 'tree' || prop.type === 'ore' || prop.type === 'fishingSpot') { startGather(prop); return; }
     if (prop.type === 'altar') { lastStation = null; startRunecraft(prop); return; }
     if (prop.action) { lastStation = prop; runAction(prop.action); return; }
@@ -1227,7 +1238,10 @@ function boot() {
   // Doors and cave mouths marked `openable` are drawn open once the story opens
   // them (their openFlag, or caveOpen).
   function syncCaves() { // (a function declaration, so refreshQuests can call it from the start)
-    for (const w of worlds.values()) for (const p of w.area.props) if (p.openable) p.opened = !!state.flags[p.openFlag || 'caveOpen'];
+    for (const w of worlds.values()) for (const p of w.area.props) {
+      if (p.openable) p.opened = !!state.flags[p.openFlag || 'caveOpen'];
+      if (p.showWhen) p.hidden = !p.showWhen(state.flags); // quest props that come and go (v0.70.0)
+    }
   }
   // ---- Slayer (data/slayer.js) -------------------------------------------------------
   const sl = () => state.slayer;

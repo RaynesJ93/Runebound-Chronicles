@@ -159,6 +159,43 @@ export const QUESTS = [
     ],
     rewards: ["The great furnace in the Sunken Forge works again", "Dorrin's Forgemaster's outfit (+6% Smithing XP for the full set)", '12,000 Smithing XP and 6,000 Mining XP'],
   },
+  // ---- Side quests (v0.70.0) ----
+  {
+    id: 'bessie',
+    name: "Bessie's Bad Mood",
+    giver: { name: 'Hilda the Tanner', where: "By the cow field, Brambleford", area: 'brambleford' },
+    about: 'Old Bessie has smashed the cow field fence in a temper and the cows are loose all over Brambleford.',
+    recommend: 'Combat level 10+ (Old Bessie)',
+    flag: 'bessieQuest',
+    steps: (c) => {
+      const cows = [1, 2, 3, 4].filter((n) => c.flags[`bessieCow${n}`]).length;
+      const fences = [1, 2, 3].filter((n) => c.flags[`bessieFence${n}`]).length;
+      return [
+        { text: `Shoo the 4 loose cows back to the field: around Brambleford: the square, the main road, by the chicken pen and down by the river (${cows}/4)`, done: cows >= 4 },
+        { text: `Mend the 3 broken fence panels along the bottom of the cow field: 2 logs and a hammer each (${fences}/3)`, done: fences >= 3 },
+        { text: 'Calm Old Bessie down: defeat her in her pen', done: !!c.flags.bessieCalm },
+        { text: 'Tell Hilda', done: false },
+      ];
+    },
+    rewards: ['1,500 coins', 'Crafting and Strength XP', "Hilda's cowhide cloak"],
+  },
+  {
+    id: 'faeCourt',
+    name: 'The Fae Court',
+    giver: { name: 'Thistlewhisk the Herald', where: "Lumenhaven's market", area: 'lumenhaven' },
+    about: 'The fae of Lumenhaven do not welcome mortals. Pass the three trials and win an audience with their Queen.',
+    requires: { crafting: 50, magic: 45 },
+    requiresQuests: ['final'],
+    recommend: 'Combat level 55+ (the Thornknight)',
+    flag: 'faeQuest',
+    steps: (c) => [
+      { text: 'The Trial of Wit: answer Thistlewhisk\'s three riddles', done: !!c.flags.faeWit },
+      { text: 'The Trial of Might: defeat the Thornknight in the moonlit glade, north of the market', done: !!c.flags.thornknightBeaten },
+      { text: 'The Trial of Craft: give Thistlewhisk a faeweave robe piece you made', done: !!c.flags.faeCraft },
+      { text: 'Seek an audience with the Fae Queen, by the starlit pool', done: false },
+    ],
+    rewards: ['8,000 coins', 'Magic and Crafting XP', 'The Fae circlet (+7 Magic attack)', "Thistlewhisk's fae wares: fae silk, glimmer strands, faeweave cloth, star and bloom runes"],
+  },
 ];
 
 // 'locked' (requirements not met), 'available', 'started' or 'done'.
@@ -182,6 +219,70 @@ export const questsDone = (q, c) => (q.requiresQuests || []).every((id) => c.fla
 //   (needs room in the bag, else `full` is shown);  take: [{ item, qty }]
 //   (taken from your bag when the text closes)
 export const QUEST_HOOKS = [
+  // ---- Bessie's Bad Mood (v0.70.0) ----
+  {
+    area: 'brambleford', type: 'looseCow', at: { x: 24, y: 21 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieCow1,
+    say: ['You wave your arms and shout. The cow gives you a long, offended look...', '...then trots off back to the cow field.'],
+    set: { bessieCow1: true },
+  },
+  {
+    area: 'brambleford', type: 'looseCow', at: { x: 34, y: 24 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieCow2,
+    say: ['You wave your arms and shout. The cow gives you a long, offended look...', '...then trots off back to the cow field.'],
+    set: { bessieCow2: true },
+  },
+  {
+    area: 'brambleford', type: 'looseCow', at: { x: 19, y: 29 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieCow3,
+    say: ['You wave your arms and shout. The cow gives you a long, offended look...', '...then trots off back to the cow field.'],
+    set: { bessieCow3: true },
+  },
+  {
+    area: 'brambleford', type: 'looseCow', at: { x: 31, y: 46 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieCow4,
+    say: ['You wave your arms and shout. The cow gives you a long, offended look...', '...then trots off back to the cow field.'],
+    set: { bessieCow4: true },
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 47, y: 42 },
+    when: (f, c) => f.bessieQuest === 'started' && !f.bessieFence1 && c.count('logs') >= 2 && c.count('hammer') >= 1,
+    say: ['You hammer two logs into place between the posts. Good as new. Well, nearly.'],
+    take: [{ item: 'logs', qty: 2 }],
+    set: { bessieFence1: true },
+    xp: { crafting: 25 },
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 47, y: 42 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieFence1,
+    say: ['A fence panel, smashed to splinters. Something big went straight through it.', 'You need 2 logs and a hammer to mend it.'],
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 50, y: 42 },
+    when: (f, c) => f.bessieQuest === 'started' && !f.bessieFence2 && c.count('logs') >= 2 && c.count('hammer') >= 1,
+    say: ['You hammer two logs into place between the posts. Good as new. Well, nearly.'],
+    take: [{ item: 'logs', qty: 2 }],
+    set: { bessieFence2: true },
+    xp: { crafting: 25 },
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 50, y: 42 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieFence2,
+    say: ['A fence panel, smashed to splinters. Something big went straight through it.', 'You need 2 logs and a hammer to mend it.'],
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 55, y: 42 },
+    when: (f, c) => f.bessieQuest === 'started' && !f.bessieFence3 && c.count('logs') >= 2 && c.count('hammer') >= 1,
+    say: ['You hammer two logs into place between the posts. Good as new. Well, nearly.'],
+    take: [{ item: 'logs', qty: 2 }],
+    set: { bessieFence3: true },
+    xp: { crafting: 25 },
+  },
+  {
+    area: 'brambleford', type: 'brokenFence', at: { x: 55, y: 42 },
+    when: (f) => f.bessieQuest === 'started' && !f.bessieFence3,
+    say: ['A fence panel, smashed to splinters. Something big went straight through it.', 'You need 2 logs and a hammer to mend it.'],
+  },
   {
     area: 'brambleford', type: 'brokenCart', at: { x: 37, y: 42 },
     when: (f) => f.cartQuest === 'started' && !f.cartClue,
@@ -349,4 +450,10 @@ export const QUEST_DROPS = [
   { enemy: 'goblinChief', item: 'runestoneCrown', when: (f) => f.stoneQuest === 'started', say: 'The Goblin Chief falls, and the glowing stone on his cord drops to the ground: the runestone crown!' },
   { enemy: 'goblinDigmaster', item: 'digmastersOrders', when: (f) => f.caveQuest === 'started', say: 'The Digmaster drops a filthy scroll: his orders!' },
   { enemy: 'tunnelGoblin', item: 'runestoneHeart', when: (f) => f.stoneQuest === 'started' && f.stoneShrine, say: 'The tunnel goblin drops a glowing lump of stone it was hiding: the runestone heart!' },
+];
+
+// ---- Quest kills (v0.70.0) -----------------------------------------------------------
+// Defeating a monster while a quest needs it sets a flag.
+export const QUEST_KILLS = [
+  { enemy: 'oldBessie', when: (f) => f.bessieQuest === 'started' && !f.bessieCalm, set: { bessieCalm: true }, say: "Old Bessie sits down with a huff. She's run out of temper. For now." },
 ];

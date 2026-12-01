@@ -1191,6 +1191,7 @@ EXTRA = [
     ('chars:enemy:forgeGolem', 'chars:enemy:essenceGolem', molten(IRON_BODY, LAVA, golem_glow)),
     ('chars:enemy:moltenBeast', 'chars:enemy:caveBeast', molten(CHARCOAL, LAVA, beast_glow, 0.2, 0.55)),
     ('chars:enemy:silkmoth', 'chars:enemy:bloodbat', ramp_to(['#3a3020', '#9a8a68', '#e0d6b8', '#fffaec'])),  # v0.69.0 stand-in
+    ('chars:enemy:thornknight', 'chars:enemy:faeSentinel', ramp_to(['#1a1208', '#4a3418', '#7a6a2a', '#c8e070'])),  # v0.70.0 stand-in
     ('grubnakStatue', 'chars:enemy:grubnak', stone_statue),
     ('lodestone', 'standingStone', lodestone_dormant),
     ('lodestoneLit', 'standingStone', lodestone_lit),

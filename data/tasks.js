@@ -75,6 +75,7 @@ export const ACHIEVEMENTS = [
   { id: 'e_fireStrike25', tier: 'easy', name: 'Cast Ember Dart 25 times', hint: 'Ember, gale and thought runes (Magic 13).', ...cast('fireStrike', 25) },
   { id: 'e_lumenhaven', tier: 'easy', name: 'Visit Lumenhaven', hint: 'The glowing town beyond the Whispering Vale.', ...visit('lumenhaven') },
   { id: 'e_hollowQuest', tier: 'easy', name: 'Finish The Empty Hollow', hint: 'A quest: ask Tobin what comes next.', ...quest('stone') },
+  { id: 'e_bessieQuest', tier: 'easy', name: "Finish Bessie's Bad Mood", hint: 'A quest: talk to Hilda by the cow field.', ...quest('bessie') },
   // ---- Medium ----
   { id: 'm_willow100', tier: 'medium', name: 'Chop 100 willow logs', hint: 'Willows grow in Thornwood (Woodcutting 30).', ...get('willowLogs', 100) },
   { id: 'm_lobster50', tier: 'medium', name: 'Catch 50 lobsters', hint: 'With a lobster pot (Fishing 40).', ...get('rawLobster', 50) },
@@ -160,6 +161,7 @@ export const ACHIEVEMENTS = [
   { id: 'h_slayer50', tier: 'hard', name: 'Finish 50 Slayer tasks', hint: 'Any tasks from Kesta.', check: (c) => c.count('slayer:done') >= 50, progress: (c) => [Math.min(50, c.count('slayer:done')), 50] },
   { id: 'h_eternal', tier: 'hard', name: 'Own the eternal pickaxe, axe and harpoon', hint: "All three from Tobin's task shop.", check: (c) => ['eternalPickaxe', 'eternalAxe', 'eternalHarpoon'].every((id) => c.have(id)), progress: (c) => [['eternalPickaxe', 'eternalAxe', 'eternalHarpoon'].filter((id) => c.have(id)).length, 3] },
   { id: 'h_total1000', tier: 'hard', name: 'Reach total level 1,000', hint: 'Every level in every skill counts.', check: (c) => c.total >= 1000, progress: (c) => [Math.min(1000, c.total), 1000] },
+  { id: 'h_faeCourt', tier: 'hard', name: 'Finish The Fae Court', hint: 'A quest: Thistlewhisk the Herald, in Lumenhaven\'s market.', ...quest('faeCourt') },
 ];
 
 export const achievementById = (id) => ACHIEVEMENTS.find((a) => a.id === id);

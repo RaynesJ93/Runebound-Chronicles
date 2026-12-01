@@ -195,7 +195,10 @@ export function createWorldView(canvasEl, area) {
         break;
       }
       case 'crop': place(lib.crop[p.ripe ? 1 : lib.crop[2] && (p.x + p.y * 3) % 3 === 0 ? 2 : 0], f.x, f.y); break;
-      case 'fence': place(fenceSprite(isFence.has(`${p.x + 1},${p.y}`), isFence.has(`${p.x},${p.y + 1}`), p.style || 'wood'), f.x, f.y - 2); break;
+      case 'fence': place(fenceSprite(isFence.has(`${p.x + 1},${p.y}`), isFence.has(`${p.x},${p.y + 1}`), p.style || 'wood'), f.x, f.y - 2, p.showWhen ? { prop: p } : {}); break;
+      // Bessie's Bad Mood (v0.70.0): a smashed panel (just the post) and loose cows
+      case 'brokenFence': { const post = art(`fence:${p.style || 'wood'}:post`)?.[0]; if (post) place(post, f.x, f.y - 2, { prop: p }); break; }
+      case 'looseCow': { const cow = art('chars:enemy:cow')?.[p.x % 2 ? 6 : 9]; if (cow) place(cow, f.x, f.y, { prop: p }); break; }
       case 'lamp': place((area.id === 'mine' || area.id === 'depths' || area.id === 'hollow' || area.id === 'forge' || area.id === 'slayerCave') && lib.mineLamp ? lib.mineLamp : lib.lamp, f.x, f.y); break;
       case 'sign': place(lib.sign, f.x, f.y); break;
       case 'well': place(lib.well, f.x, f.y + 1); break;
@@ -699,6 +702,7 @@ export function createWorldView(canvasEl, area) {
       if (o.prop?.cold && o.cold) { ctx.drawImage(o.cold.img, o.x, o.y); continue; } // the great furnace, before it's lit
       if (o.prop?.opened && o.open) { ctx.drawImage(o.open.img, o.open.x, o.open.y); continue; } // the sealed cave, broken open
       if (o.hideShut && !o.prop?.opened) continue; // not there yet (Grubnak's statue)
+      if (o.prop?.hidden) continue; // quest props that aren't there right now (v0.70.0)
       if (o.prop?.depleted) {
         // A chopped-down tree: just its stump until it grows back.
         const st = o.alt || lib.stump[(o.prop.x + o.prop.y) % lib.stump.length];
