@@ -1466,6 +1466,10 @@ Rules:
 - Reloading in the same tab goes straight back into the slot you were playing. **Settings > Switch save slot** saves and returns to the title screen. **Erase this slot** (was "Start a new game") wipes only the slot you're in and returns to the title screen. Save codes import into the slot you're playing.
 - `?slot=N` in the address skips the title screen (for testing).
 
+### Lumenhaven bridge and cosmic island (v0.71.2)
+- The cosmic island is centred on its altar (island at 57.5, 13.5; altar on tiles 57-58, row 14).
+- The four painted arch pieces (`decor:faeBridge`) were replaced by one `faeSpan` prop across tiles 47-54 on row 14, drawn in code at any length: moonstone slabs, a line of light down the middle, railings with glowing posts every other tile, and a soft light at every other post.
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).
