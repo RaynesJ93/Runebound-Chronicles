@@ -1471,6 +1471,10 @@ Rules:
 - **v0.71.3:** the bridge is painted: `decor:faeSpanLeft`, `decor:faeSpanMid` (tiles seamlessly) and `decor:faeSpanRight`, cut from one ChatGPT sheet. Ends 68 px, middle 59 px, 43 px tall (v0.71.4 tried 20% bigger; v0.71.5 went back to this size). The ends go at each shore with as many middles between as fit; a bridge shorter than its two ends is drawn as just the two ends (the 8-tile bridge), nudged 6 px east so the far end sits on the island, with a light at each glowing post. The code-drawn bridge below is the fallback if the art is missing.
 - The four painted arch pieces (`decor:faeBridge`) were replaced by one `faeSpan` prop across tiles 47-54 on row 14, drawn in code at any length: moonstone slabs, a line of light down the middle, railings with glowing posts every other tile, and a soft light at every other post.
 
+### Silver and gold rocks (v0.71.6)
+- Silver and gold rocks now last like iron, coal and azurite: silver gives 2-6 ores and gold 2-5 before the rock empties (they used to empty after every ore). Respawn times are unchanged (silver 40-70 ticks, gold 60-100).
+- Copperdeep Depths has 6 silver rocks (added 9,14 and 29,17) and 5 gold rocks (added 13,6 and 36,11). Copperdeep Hollow keeps its 2 gold rocks.
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).

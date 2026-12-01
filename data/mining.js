@@ -16,9 +16,9 @@ export const ROCKS = {
     examine: 'A rock streaked with rusty iron.' },
   coal: { name: 'Coal rock', level: 30, xp: 50, ore: 'coal', chance: 0.25, lasts: [2, 8], respawn: [20, 35],
     examine: 'A rock seamed with black, shiny coal.' },
-  silver: { name: 'Silver rock', level: 20, xp: 40, ore: 'silverOre', chance: 0.22, deplete: 1, respawn: [40, 70],
+  silver: { name: 'Silver rock', level: 20, xp: 40, ore: 'silverOre', chance: 0.22, lasts: [2, 6], respawn: [40, 70], // v0.71.6: several ores per rock
     examine: 'A rock with bright streaks of silver.' },
-  gold: { name: 'Gold rock', level: 40, xp: 65, ore: 'goldOre', chance: 0.18, deplete: 1, respawn: [60, 100],
+  gold: { name: 'Gold rock', level: 40, xp: 65, ore: 'goldOre', chance: 0.18, lasts: [2, 5], respawn: [60, 100], // v0.71.6: several ores per rock
     examine: 'A rock glinting with veins of gold.' },
   mithril: { name: 'Azurite rock', level: 55, xp: 80, ore: 'mithrilOre', chance: 0.16, lasts: [2, 8], respawn: [80, 130],
     examine: 'A rock shot through with faintly glowing blue azurite.' },
