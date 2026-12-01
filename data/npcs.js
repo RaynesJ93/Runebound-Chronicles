@@ -364,6 +364,10 @@ export const NPCS = [
           { text: 'Can you teach me to craft?', next: 'teach', if: (c) => !c.flags.gotNeedle },
           { text: 'How does crafting work again?', next: 'lesson', if: (c) => c.flags.gotNeedle },
           { text: 'What can I make?', next: 'make' },
+          // Bessie's Bad Mood (v0.70.0)
+          { text: 'You look upset.', next: 'bessie', if: (c) => !c.flags.bessieQuest },
+          { text: 'About Bessie...', next: 'bessieProgress', if: (c) => c.flags.bessieQuest === 'started' },
+          { text: "How's Bessie?", next: 'bessieDone', if: (c) => c.flags.bessieQuest === 'done' },
           { text: 'Bye, Hilda.', next: 'bye' },
         ] },
         teach: {
@@ -385,6 +389,45 @@ export const NPCS = [
             "It all helps an archer. The vambraces and chaps especially."],
           next: 'menu',
         },
+        // ---- Bessie's Bad Mood (v0.70.0) ----
+        bessie: {
+          say: ["Upset? I'm fuming, love. It's Old Bessie.", 'Something set her off this morning. She went straight through the bottom fence like it was made of straw, and the rest of the herd followed her out.',
+            "There are cows all over the village now. One's in the square eating Maren's flowers.", "And Bessie's back in her pen, stamping and snorting, daring anyone to come near."],
+          choices: [
+            { text: "I'll sort it out.", next: 'bessieStart' },
+            { text: 'Sounds like your problem.', next: 'bessieNo' },
+          ],
+        },
+        bessieNo: { say: "Charming. Well, if you change your mind, the cows aren't going anywhere. Well. They are. That's the problem.", next: 'menu' },
+        bessieStart: {
+          set: { bessieQuest: 'started' },
+          say: ["You're a treasure. Right:", "First, shoo the four loose cows home. Just walk up and give them a wave. They know the way.",
+            'Then mend the three smashed panels along the bottom of the field. Two logs each, and a hammer. Pell sells hammers if you need one.',
+            "And then... Bessie. Someone needs to calm her down, and it isn't going to be me. She respects a firm hand. A very firm hand."],
+          next: 'menu',
+        },
+        bessieProgress: {
+          say: (c) => {
+            const cows = [1, 2, 3, 4].filter((n) => c.flags[`bessieCow${n}`]).length, fences = [1, 2, 3].filter((n) => c.flags[`bessieFence${n}`]).length;
+            if (cows >= 4 && fences >= 3 && c.flags.bessieCalm) return ['The cows are home, the fence is fixed, and Bessie is... sulking. Sulking is good. Sulking I can work with.'];
+            return [`Cows home: ${cows} of 4. Fence panels mended: ${fences} of 3.`, c.flags.bessieCalm ? 'And Bessie has calmed down, bless her.' : 'And Bessie is still in a right state.'];
+          },
+          choices: [
+            { text: "All done.", next: 'bessieHandIn', if: (c) => [1, 2, 3, 4].every((n) => c.flags[`bessieCow${n}`]) && [1, 2, 3].every((n) => c.flags[`bessieFence${n}`]) && c.flags.bessieCalm },
+            { text: "I'm on it.", next: 'menu' },
+          ],
+        },
+        bessieHandIn: {
+          give: { flag: 'bessiePaid', items: [{ item: 'coins', qty: 1500 }, { item: 'hildasCloak', qty: 1 }] },
+          giveFail: 'full',
+          set: { bessieQuest: 'done' },
+          reward: { xp: { crafting: 300, strength: 200 }, quest: "Bessie's Bad Mood" },
+          say: ["Oh, you're a star. The herd's settled, the fence is solid, and Bessie's lying in the hay like nothing happened.",
+            "Here: some coin, and this. A cloak I made from Bessie's mother's hide, as it happens. Don't tell her.",
+            "And come back if she ever has another tantrum. She will."],
+          next: 'menu',
+        },
+        bessieDone: { say: "Grumpy as ever. But she stays in her pen now, mostly. You made an impression.", next: 'menu' },
         bye: { say: 'Mind the cow pats.' },
       },
     },
@@ -1067,6 +1110,113 @@ export const NPCS = [
           next: 'menu',
         },
         bye: { say: 'May the wind carry you.' },
+      },
+    },
+  },
+
+  // ---- Lumenhaven: the Fae Court (v0.70.0) -------------------------------------
+  {
+    examine: 'A small fae with dragonfly wings and a voice like a bell. He holds a silver trumpet he never seems to blow.',
+    id: 'thistlewhisk', name: 'Thistlewhisk the Herald', short: 'Thistlewhisk', area: 'lumenhaven', x: 34, y: 39, radius: 1, wander: 0.1,
+    look: { skin: '#e0f0d8', hair: '#c8e870', tunic: '#5a8a3a', pants: '#3a5a2a', belt: '#e8d070', eyes: '#80ffb0' },
+    talk: {
+      start: (c) => (c.flags.metHerald ? 'again' : 'intro'),
+      nodes: {
+        intro: {
+          say: ['Halt, mortal! You stand in the market of Lumenhaven, hidden city of the fae.', 'I am Thistlewhisk, Herald of the Court. You are not welcome. Nobody is. It is nothing personal.'],
+          set: { metHerald: true },
+          next: 'menu',
+        },
+        again: { say: (c) => (c.flags.faeQuest === 'done' ? 'Ah, friend of the court! What may the herald do for you?' : 'You again. The fae remember faces. Not fondly.'), next: 'menu' },
+        menu: { say: [], choices: [
+          { text: 'How do I meet your Queen?', next: 'court', if: (c) => !c.flags.faeQuest && c.flags.finalQuest === 'done' && c.level('crafting') >= 50 && c.level('magic') >= 45 },
+          { text: 'How do I meet your Queen?', next: 'notReady', if: (c) => !c.flags.faeQuest && !(c.flags.finalQuest === 'done' && c.level('crafting') >= 50 && c.level('magic') >= 45) },
+          { text: 'I seek the Trial of Wit.', next: 'riddle1', if: (c) => c.flags.faeQuest === 'started' && !c.flags.faeWit },
+          { text: 'I bring something I made. (Trial of Craft)', next: 'craft', if: (c) => c.flags.faeQuest === 'started' && !c.flags.faeCraft },
+          { text: 'How are my trials going?', next: 'progress', if: (c) => c.flags.faeQuest === 'started' },
+          { text: 'Show me your wares.', action: 'faeShop', if: (c) => c.flags.faeQuest === 'done' },
+          { text: 'Farewell.', next: 'bye' },
+        ] },
+        notReady: { say: ['Her Majesty receives only the worthy. You are... not that.', 'Come back when the land is free of its old warlord, when your hands can weave faeweave (Crafting 50), and when you know a little magic (Magic 45).'], next: 'menu' },
+        court: {
+          say: ['Meet the Queen? Ha! Many have asked. Few have passed the trials.', 'There are three. Wit, to prove you can think. Might, to prove you can fight. Craft, to prove you can make something beautiful.',
+            'Pass all three and she may grant you an audience. May.'],
+          choices: [
+            { text: 'I accept the trials.', next: 'courtStart' },
+            { text: 'Another time.', next: 'menu' },
+          ],
+        },
+        courtStart: {
+          set: { faeQuest: 'started' },
+          say: ['Bold! Very well.', 'For the Trial of Wit, answer my riddles. For the Trial of Might, the Thornknight awaits you in the moonlit glade, north of here.',
+            'For the Trial of Craft, bring me a piece of faeweave you sewed with your own hands.', 'Then, and only then, seek the Queen by the starlit pool.'],
+          next: 'menu',
+        },
+        riddle1: {
+          say: ['Listen well. The first:', '"I have roots that no one sees. I am taller than the tallest trees. Up, up I go, and yet I never grow."'],
+          choices: [
+            { text: 'A tree.', next: 'wrong' }, { text: 'A mountain.', next: 'riddle2' }, { text: 'A tower.', next: 'wrong' }, { text: 'A cloud.', next: 'wrong' },
+          ],
+        },
+        riddle2: {
+          say: ['Correct! The second:', '"The more you take, the more you leave behind."'],
+          choices: [
+            { text: 'Footsteps.', next: 'riddle3' }, { text: 'Coins.', next: 'wrong' }, { text: 'Breaths.', next: 'wrong' }, { text: 'Memories.', next: 'wrong' },
+          ],
+        },
+        riddle3: {
+          say: ['Correct again! The last:', '"I speak without a mouth and hear without ears. I have no body, but I come alive with the wind."'],
+          choices: [
+            { text: 'A ghost.', next: 'wrong' }, { text: 'A whisper.', next: 'wrong' }, { text: 'An echo.', next: 'witDone' }, { text: 'A bell.', next: 'wrong' },
+          ],
+        },
+        wrong: { say: ['Wrong! Hee hee. Think harder, mortal, and ask me again when you are ready.'], next: 'menu' },
+        witDone: { set: { faeWit: true }, say: ['An echo! Correct. The Trial of Wit is yours.', 'Two trials remain. Do not keep the Queen waiting. She has waited a thousand years for most things, and she is tired of it.'], next: 'menu' },
+        craft: {
+          say: (c) => (['faeweaveHood', 'faeweaveTop', 'faeweaveBottom', 'faeweaveGloves', 'faeweaveBoots'].some((id) => c.count(id))
+            ? ['Show me, then. Which piece do you offer?'] : ['You carry no faeweave, mortal. Spin fae silk into cloth and sew it into robes, then come back.']),
+          choices: [
+            { text: 'The faeweave hood.', next: 'craftHood', if: (c) => c.count('faeweaveHood') >= 1 },
+            { text: 'The faeweave gloves.', next: 'craftGloves', if: (c) => c.count('faeweaveGloves') >= 1 },
+            { text: 'The faeweave boots.', next: 'craftBoots', if: (c) => c.count('faeweaveBoots') >= 1 },
+            { text: 'The faeweave robe bottom.', next: 'craftBottom', if: (c) => c.count('faeweaveBottom') >= 1 },
+            { text: 'The faeweave robe top.', next: 'craftTop', if: (c) => c.count('faeweaveTop') >= 1 },
+            { text: 'Never mind.', next: 'menu' },
+          ],
+        },
+        craftHood: { take: [{ item: 'faeweaveHood', qty: 1 }], takeFail: 'craft', next: 'craftDone' },
+        craftGloves: { take: [{ item: 'faeweaveGloves', qty: 1 }], takeFail: 'craft', next: 'craftDone' },
+        craftBoots: { take: [{ item: 'faeweaveBoots', qty: 1 }], takeFail: 'craft', next: 'craftDone' },
+        craftBottom: { take: [{ item: 'faeweaveBottom', qty: 1 }], takeFail: 'craft', next: 'craftDone' },
+        craftTop: { take: [{ item: 'faeweaveTop', qty: 1 }], takeFail: 'craft', next: 'craftDone' },
+        craftDone: { set: { faeCraft: true }, say: ['*Thistlewhisk turns it over in his tiny hands, holds it up to the light, and sniffs it.*', 'Hm. Neat stitches. Good silk. Not bad. Not bad at all, for a mortal. The Trial of Craft is yours.'], next: 'menu' },
+        progress: {
+          say: (c) => [`Wit: ${c.flags.faeWit ? 'passed' : 'not yet'}. Might: ${c.flags.thornknightBeaten ? 'passed' : 'not yet'}. Craft: ${c.flags.faeCraft ? 'passed' : 'not yet'}.`,
+            c.flags.faeWit && c.flags.thornknightBeaten && c.flags.faeCraft ? 'All three! Go, quickly, the Queen waits by the starlit pool.' : 'Keep at it, mortal.'],
+          next: 'menu',
+        },
+        bye: { say: 'Mind the toadstools. Some of them are people.' },
+      },
+    },
+  },
+  {
+    examine: 'Tall, still and silver, with a crown of living starlight. Even the glimmerwisps keep their distance.',
+    id: 'faeQueen', name: 'The Fae Queen', short: 'The Queen', area: 'lumenhaven', x: 36, y: 17, radius: 0, wander: 0,
+    look: { skin: '#f0f4ff', hair: '#e8f0ff', tunic: '#a8c8f0', pants: '#8aa8e0', robe: true, hat: 'hood', hatColor: '#e8f0ff', eyes: '#c8e8ff' },
+    talk: {
+      start: (c) => (c.flags.faeQuest === 'done' ? 'after' : c.flags.faeQuest === 'started' && c.flags.faeWit && c.flags.thornknightBeaten && c.flags.faeCraft ? 'audience' : 'before'),
+      nodes: {
+        before: { say: ['*The Queen does not look at you. She does not seem to know you are there.*', '*A glimmerwisp drifts between you, very pointedly.*'] },
+        audience: {
+          say: ['So. The mortal who answered riddles, felled my champion, and sews a fine seam.', 'It has been an age since one of your kind stood here. The last was a runekeeper, and he was very rude about my toadstools.',
+            'You have earned more than an audience. Lumenhaven is open to you, and the court will trade with you as a friend.', 'And take this. Silver leaves from the oldest tree in the glade. Wear them, and your spells will remember where they came from.'],
+          give: { flag: 'faeGifts', items: [{ item: 'coins', qty: 8000 }, { item: 'faeCirclet', qty: 1 }] },
+          giveFail: 'full',
+          set: { faeQuest: 'done' },
+          reward: { xp: { magic: 1200, crafting: 800 }, quest: 'The Fae Court' },
+        },
+        full: { say: ['You carry too much, mortal. Make room for my gift, then return.'] },
+        after: { say: ['Friend of the court. Walk freely in Lumenhaven.', 'Thistlewhisk will trade with you now. Try not to haggle. He cries.'] },
       },
     },
   },

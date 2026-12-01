@@ -15,6 +15,17 @@ export const SHOPS = {
       { id: 'gemBag', price: 40 },
     ],
   },
+  // The fae trader (v0.70.0): Thistlewhisk sells to friends of the court.
+  faeShop: {
+    name: "Thistlewhisk's fae wares", currency: 'coins', buyOnly: true, unlimited: true,
+    stock: [
+      { id: 'faeSilk', price: 900 },
+      { id: 'glimmerStrands', price: 500 },
+      { id: 'faeweaveCloth', price: 2200 },
+      { id: 'cosmicRune', price: 120 },
+      { id: 'natureRune', price: 180 },
+    ],
+  },
   slayerShop: {
     name: "Kesta's slayer shop", currency: 'slayerPoints', buyOnly: true, unlimited: true,
     stock: [

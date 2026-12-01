@@ -219,6 +219,17 @@ export function buildBrambleford() {
     const edge = x === 44 || x === 58 || y === 36 || y === 42;
     if (edge && !(x === 44 && y === 38)) one('fence', x, y);
   }
+  // Bessie's Bad Mood (v0.70.0): loose cows, and broken panels in the bottom fence
+  one('looseCow', 24, 21, { blocks: false, showWhen: (f) => f.bessieQuest === 'started' && !f.bessieCow1, interact: ['A cow that should be in the field.'] });
+  one('looseCow', 34, 24, { blocks: false, showWhen: (f) => f.bessieQuest === 'started' && !f.bessieCow2, interact: ['A cow that should be in the field.'] });
+  one('looseCow', 19, 29, { blocks: false, showWhen: (f) => f.bessieQuest === 'started' && !f.bessieCow3, interact: ['A cow that should be in the field.'] });
+  one('looseCow', 31, 46, { blocks: false, showWhen: (f) => f.bessieQuest === 'started' && !f.bessieCow4, interact: ['A cow that should be in the field.'] });
+  for (const p of props) if (p.type === 'fence' && p.x === 47 && p.y === 42) p.showWhen = (f) => !(f.bessieQuest === 'started' && !f.bessieFence1);
+  one('brokenFence', 47, 42, { showWhen: (f) => f.bessieQuest === 'started' && !f.bessieFence1, interact: ['A smashed fence panel.'] });
+  for (const p of props) if (p.type === 'fence' && p.x === 50 && p.y === 42) p.showWhen = (f) => !(f.bessieQuest === 'started' && !f.bessieFence2);
+  one('brokenFence', 50, 42, { showWhen: (f) => f.bessieQuest === 'started' && !f.bessieFence2, interact: ['A smashed fence panel.'] });
+  for (const p of props) if (p.type === 'fence' && p.x === 55 && p.y === 42) p.showWhen = (f) => !(f.bessieQuest === 'started' && !f.bessieFence3);
+  one('brokenFence', 55, 42, { showWhen: (f) => f.bessieQuest === 'started' && !f.bessieFence3, interact: ['A smashed fence panel.'] });
   // v0.53.0: Old Bessie's pen, fenced off at the east end, gate in the middle
   for (let y = 37; y <= 41; y++) if (y !== 39) one('fence', 53, y);
   one('sign', 52, 41, { interact: ["OLD BESSIE'S PEN", 'Keep out! She bites. And stomps. (A boss: Slayer 20.)'] });

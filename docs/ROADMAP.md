@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 30 Nov 2026 | v0.70.0: Two new quests: Bessie's Bad Mood (Hilda: round up the cows, mend the fence, calm Bessie; reward Hilda's cowhide cloak) and The Fae Court (Thistlewhisk in Lumenhaven: riddles, the Thornknight, a faeweave gift; reward the Fae circlet and a fae shop). |
 | 30 Nov 2026 | v0.69.2: The magic robes now look like robes when worn: painted hoods (with your face showing), tops, robe bottoms and boots for all five tiers, from every side. |
 | 30 Nov 2026 | v0.69.1: Painted art for the magic robes, cloth and strands, the silkmoth, and the spinning wheels (wooden in Brambleford, fae silver in Lumenhaven). |
 | 30 Nov 2026 | v0.69.0: Magic robes: five tiers (silk, windweave, glimmerweave, faeweave, shadeweave) of hoods, tops, bottoms, gloves and boots, spun and sewn with Crafting from monster strands; new silkmoths in Thornwood; spinning wheels in Brambleford and Lumenhaven; full shadeweave gives 10% more magic damage. |

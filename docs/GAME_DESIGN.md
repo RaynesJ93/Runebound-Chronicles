@@ -399,6 +399,24 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### Two new quests: Bessie's Bad Mood and The Fae Court (v0.70.0)
+
+**Bessie's Bad Mood** (side quest, from **Hilda** by the cow field; flag `bessieQuest`; no requirements, combat 10+ suggested). Bessie has smashed the bottom fence of the cow field and the cows are loose.
+1. Shoo **4 loose cows** home: tap each (by the square, on the main road, by the chicken pen, down by the river).
+2. Mend **3 broken fence panels** along the bottom of the cow field: **2 logs and a hammer** each (a little Crafting XP).
+3. **Calm Old Bessie**: defeat her once while the quest is running (`QUEST_KILLS`).
+4. Tell Hilda. Rewards: **1,500 coins**, Crafting and Strength XP, **Hilda's cowhide cloak** (cape: +3 melee and ranged defence, +1 Ranged attack).
+
+**The Fae Court** (from **Thistlewhisk the Herald**, Lumenhaven's market; flag `faeQuest`; needs The Binding, Crafting 50 and Magic 45; combat 55+ suggested). The fae don't welcome mortals; pass three trials for an audience with the **Fae Queen** (by the starlit pool).
+1. **Trial of Wit**: answer Thistlewhisk's three riddles (a mountain, footsteps, an echo). A wrong answer sends you back to ask again.
+2. **Trial of Might**: defeat **the Thornknight** (level 65, 130 hitpoints, max hit 15), the Queen's champion of bark and thorns, who appears in the **moonlit glade** north of the market only during the trial (`defeatFlag: thornknightBeaten`).
+3. **Trial of Craft**: give Thistlewhisk any **faeweave robe piece** you sewed.
+4. Speak to the Queen. Rewards: **8,000 coins**, Magic and Crafting XP, the **Fae circlet** (head: +7 Magic attack, magic defence 7; Magic 45), and **Thistlewhisk's fae wares** (fae silk 900, glimmer strands 500, faeweave cloth 2,200, star runes 120, bloom runes 180 coins).
+
+(Changed from the plan: the riddles come from Thistlewhisk rather than a riddling stone, Hilda already tanned for free so her cloak is the main reward, and the market fae staying hostile was left alone.)
+
+New mechanics: props can carry `showWhen(flags)` and are hidden (not drawn, not usable) when it's false (`syncCaves()`), used for the loose cows and the swapped-in broken fence panels; `QUEST_KILLS` in data/quests.js set flags when a monster dies. Tasks: "Finish Bessie's Bad Mood" (easy) and "Finish The Fae Court" (hard). Stand-in art: loose cows use the cow sprite, a broken panel is a bare post, the Thornknight is a fae sentinel recoloured in bark and moss, and the herald and Queen are drawn in code.
+
 ### Magic robes (v0.69.0)
 
 Mages finally have armour. Monsters drop strands, you **spin** them into cloth at a **spinning wheel** (Crafting; one by Hilda's tanning rack in Brambleford, one in Lumenhaven's market), then **sew** the cloth with a needle and thread (one thread a piece) into five pieces per tier. Strands and cloth stack 20 to a slot.
