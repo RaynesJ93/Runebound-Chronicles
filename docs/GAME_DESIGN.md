@@ -1453,6 +1453,10 @@ Rules:
 - Two rotating save slots so a crash during saving cannot corrupt everything.
 - **Export / import save** as a text code or file, because iPhone Home Screen apps keep their storage separate from Safari.
 
+### Title screen and app icon (v0.70.3)
+- The loading screen shows a painted dusk valley (`assets/title/background.jpg`) with the Emberscale Chronicles logo (`assets/title/logo.png`) in the sky and "Loading…" on a dark pill. Portrait anchors the art to the bottom; landscape shifts it up so the sky and dragon stay behind the logo.
+- Home screen icons (`icons/icon-180/192/512.png`) are the ember scale. Phones keep the old icon and name on an existing shortcut until it is removed and re-added.
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).
