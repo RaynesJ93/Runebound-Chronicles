@@ -7,7 +7,7 @@
 // `?slot=2` in the address does the same, for testing.
 
 import { SLOT_COUNT, slotInfo, loadGame, saveGame, wipeSave } from '../core/save.js';
-import { HEROES, TUNICS, DEFAULT_LOOK, heroById, tunicById, cleanName } from '../../data/heroes.js';
+import { HEROES, TUNICS, HAIRS, DEFAULT_LOOK, heroById, tunicById, hairById, cleanName } from '../../data/heroes.js';
 import { heroArt } from '../render/art.js';
 
 const SESSION_KEY = 'rbc.slot.session';
@@ -23,8 +23,9 @@ export function leaveSlot() {
 
 // The art settings for a look: which hero sheet, and the tunic recolour.
 export function heroLook(look) {
-  const t = tunicById(look?.tunic);
-  return { art: heroById(look?.hero).art, tint: t.hue === undefined ? null : { hue: t.hue, sat: t.sat, light: t.light } };
+  const t = tunicById(look?.tunic), hr = hairById(look?.hair);
+  const tint = (o) => (o.hue === undefined ? null : { hue: o.hue, sat: o.sat, light: o.light });
+  return { art: heroById(look?.hero).art, tint: tint(t), hair: tint(hr) };
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -114,6 +115,7 @@ export function chooseSlot() {
           <label class="field"><span>Name</span>
             <input id="hero-name" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Adventurer" value="${esc(existing?.name || '')}"></label>
           <div class="field"><span>Hero</span><div class="hero-pick">${HEROES.map((h) => `<button class="hero-opt" data-hero="${h.id}"><canvas width="24" height="28"></canvas><small>${esc(h.name)}</small></button>`).join('')}</div></div>
+          <div class="field"><span>Hair colour</span><div class="tunic-pick">${HAIRS.map((t) => `<button class="tunic-opt" data-hair="${t.id}" style="--sw:${t.swatch}" aria-label="${t.name}" title="${t.name}"></button>`).join('')}</div></div>
           <div class="field"><span>Tunic</span><div class="tunic-pick">${TUNICS.map((t) => `<button class="tunic-opt" data-tunic="${t.id}" style="--sw:${t.swatch}" aria-label="${t.name}" title="${t.name}"></button>`).join('')}</div></div>
           <div class="creator-btns"><button class="btn" data-back>Back</button><button class="btn go" data-go>${existing ? 'Save changes' : 'Begin adventure'}</button></div>
         </div>`;
@@ -122,9 +124,10 @@ export function chooseSlot() {
       const sync = () => {
         for (const b of box.querySelectorAll('.hero-opt')) {
           b.classList.toggle('on', b.dataset.hero === look.hero);
-          drawStill(b.querySelector('canvas'), { hero: b.dataset.hero, tunic: look.tunic });
+          drawStill(b.querySelector('canvas'), { ...look, hero: b.dataset.hero });
         }
-        for (const b of box.querySelectorAll('.tunic-opt')) b.classList.toggle('on', b.dataset.tunic === look.tunic);
+        for (const b of box.querySelectorAll('[data-tunic]')) b.classList.toggle('on', b.dataset.tunic === look.tunic);
+        for (const b of box.querySelectorAll('[data-hair]')) b.classList.toggle('on', b.dataset.hair === look.hair);
       };
       sync();
       stopPreview = animate(preview, () => look);
@@ -133,6 +136,7 @@ export function chooseSlot() {
         if (!b) return;
         if (b.dataset.hero) { look.hero = b.dataset.hero; sync(); }
         else if (b.dataset.tunic) { look.tunic = b.dataset.tunic; sync(); }
+        else if (b.dataset.hair) { look.hair = b.dataset.hair; sync(); }
         else if ('back' in b.dataset) showSlots();
         else if ('go' in b.dataset) {
           const name = cleanName(nameEl.value);

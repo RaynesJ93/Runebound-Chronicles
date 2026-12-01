@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 1 Dec 2026 | v0.71.1: Hair colour in character creation: chestnut, dark brown, black, blonde, silver, crimson, blue, pink or green (Edit look changes it on existing heroes). |
 | 1 Dec 2026 | v0.71.0: Save slots and character creation. Three slots on the title screen (your existing save is slot 1), each with a name and a look: pick a hero and a tunic colour (blue, red, green, purple, gold, teal, charcoal). Edit look or erase from the title screen; Settings can switch slot. |
 | 1 Dec 2026 | v0.70.3: New title screen (painted dusk valley with dragon, Emberscale Chronicles logo) and a new ember-scale home screen icon. |
 | 1 Dec 2026 | v0.70.2: Twice as many essence golems in the Whispering Vale (12, was 6). |

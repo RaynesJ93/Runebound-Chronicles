@@ -242,7 +242,7 @@ test('save slots: an old save is slot 1, and the slots never mix (v0.71.0)', asy
   const info = save.slotInfo(1);
   assert.ok(info, 'the old save shows in slot 1');
   assert.equal(info.name, '');
-  assert.deepEqual(info.look, { hero: 'wanderer', tunic: 'blue' });
+  assert.deepEqual(info.look, { hero: 'wanderer', tunic: 'blue', hair: 'chestnut' });
   assert.equal(save.slotInfo(2), null);
   const fresh = defaultState();
   fresh.player.name = 'Rowan';
@@ -254,10 +254,10 @@ test('save slots: an old save is slot 1, and the slots never mix (v0.71.0)', asy
   assert.equal(save.slotInfo(2), null);
   assert.ok(save.slotInfo(1), 'erasing slot 2 leaves slot 1');
   const bad = defaultState();
-  bad.player.name = '<b>Evil</b>!!'; bad.player.look = { hero: 'nobody', tunic: 'plaid' };
+  bad.player.name = '<b>Evil</b>!!'; bad.player.look = { hero: 'nobody', tunic: 'plaid', hair: 'tartan' };
   const fixed = migrate(SAVE_VERSION, bad);
   assert.equal(fixed.player.name, 'bEvilb');
-  assert.deepEqual(fixed.player.look, { hero: 'wanderer', tunic: 'blue' });
+  assert.deepEqual(fixed.player.look, { hero: 'wanderer', tunic: 'blue', hair: 'chestnut' });
 });
 
 // ---- Run --------------------------------------------------------------------------

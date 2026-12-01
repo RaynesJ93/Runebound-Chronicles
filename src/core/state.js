@@ -7,7 +7,7 @@ import { defaultEquipment } from '../items/equipment.js';
 
 export function defaultState() {
   return {
-    player: { area: 'brambleford', x: 16, y: 24, facing: 0, hp: 10, name: '', look: { hero: 'wanderer', tunic: 'blue' } }, // name and look: character creation (v0.71.0)
+    player: { area: 'brambleford', x: 16, y: 24, facing: 0, hp: 10, name: '', look: { hero: 'wanderer', tunic: 'blue', hair: 'chestnut' } }, // name and look: character creation (v0.71.0)
     run: { on: true, energy: 100 },
     settings: { dpad: 'auto', zoomStep: 0, autoRetaliate: true, attackStyle: 'accurate', rangedStyle: 'accurate', spell: 'windStrike',
       itemTap: 'use', textSpeed: 'normal', xpDrops: true, batterySaver: false },
