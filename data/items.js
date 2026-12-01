@@ -1121,19 +1121,19 @@ export const ITEMS = {
   coalBag: { name: 'Coal bag', stackable: true, value: 0, examine: 'A heavy sack from Lyra. Open it for a random 20 to 60 coal.' },
   gemBag: { name: 'Gem bag', stackable: true, value: 0, examine: 'A little pouch from Lyra. Open it for a handful of uncut gems.' },
   prospectorHelmet: {
-    name: "Delver's helmet", value: 0, examine: 'A miner\'s hard hat with a lamp. +1% Mining XP, and more for the full outfit.',
+    name: "Delver's helmet", value: 0, examine: 'A miner\'s hard hat with a lamp. +1% Mining XP, and more for the full outfit (which also finds 20% more stardust).',
     equip: { slot: 'head', req: {}, def: { stab: 1, slash: 1, crush: 1 }, xpBonus: { mining: 0.01 }, set: 'prospector', look: { hat: 'helmet', hatColor: '#c8a030' } },
   },
   prospectorJacket: {
-    name: "Delver's coat", value: 0, examine: 'A tough canvas coat. +2% Mining XP, and more for the full outfit.',
+    name: "Delver's coat", value: 0, examine: 'A tough canvas coat. +2% Mining XP, and more for the full outfit (which also finds 20% more stardust).',
     equip: { slot: 'body', req: {}, def: { stab: 1, slash: 1, crush: 1 }, xpBonus: { mining: 0.02 }, set: 'prospector', look: { tunic: '#8a6a3a' } },
   },
   prospectorLegs: {
-    name: "Delver's trousers", value: 0, examine: 'Hard-wearing canvas trousers. +1.5% Mining XP, and more for the full outfit.',
+    name: "Delver's trousers", value: 0, examine: 'Hard-wearing canvas trousers. +1.5% Mining XP, and more for the full outfit (which also finds 20% more stardust).',
     equip: { slot: 'legs', req: {}, def: { stab: 1, slash: 1, crush: 1 }, xpBonus: { mining: 0.015 }, set: 'prospector', look: { pants: '#5a4a32' } },
   },
   prospectorBoots: {
-    name: "Delver's boots", value: 0, examine: 'Steel-toed boots. +0.5% Mining XP, and more for the full outfit.',
+    name: "Delver's boots", value: 0, examine: 'Steel-toed boots. +0.5% Mining XP, and more for the full outfit (which also finds 20% more stardust).',
     equip: { slot: 'feet', req: {}, def: { stab: 1, slash: 1, crush: 1 }, xpBonus: { mining: 0.005 }, set: 'prospector' },
   },
   silverRing: {

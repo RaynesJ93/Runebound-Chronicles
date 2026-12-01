@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 1 Dec 2026 | v0.71.7: The full Delver's outfit (all four pieces) gives 20% more stardust: each stardust mined has a 20% chance of a bonus one, which doesn't shrink the star. |
 | 1 Dec 2026 | v0.71.6: Silver rocks give 2-6 ores and gold rocks 2-5 before they empty (was 1), and Copperdeep Depths has 2 more of each (6 silver, 5 gold). |
 | 1 Dec 2026 | v0.71.5: The moonstone bridge goes back to its first size, moved a little east so its far end sits on the island. |
 | 1 Dec 2026 | v0.71.4: The moonstone bridge is painted about 20% bigger, reaching from bank to island. |

@@ -1475,6 +1475,10 @@ Rules:
 - Silver and gold rocks now last like iron, coal and azurite: silver gives 2-6 ores and gold 2-5 before the rock empties (they used to empty after every ore). Respawn times are unchanged (silver 40-70 ticks, gold 60-100).
 - Copperdeep Depths has 6 silver rocks (added 9,14 and 29,17) and 5 gold rocks (added 13,6 and 36,11). Copperdeep Hollow keeps its 2 gold rocks.
 
+### Delver's outfit and stardust (v0.71.7)
+- Wearing all four Delver's pieces (helmet, coat, trousers, boots; item ids `prospector*`, set `prospector`) gives a 20% chance of a bonus stardust with every stardust mined from a shooting star. The bonus doesn't count against the star, so it doesn't shrink it any faster. This is on top of the outfit's +6% Mining XP (5% from the pieces, 1% for the full set).
+- `RBC.lookup` (the current area's tap lookup) is exposed on the test handle.
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).
