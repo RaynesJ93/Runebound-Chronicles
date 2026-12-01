@@ -125,6 +125,55 @@ function framesFor(lib, look, key, kind = 'person') {
 
 // A fence piece from the painted art: a post, rails to the east, and (drawn in
 // code, as the art has no side-on fence) rails running south.
+// v0.71.2: one long moonstone bridge (the fae bridge in Lumenhaven), drawn in
+// code so it can be any length: railings with glowing posts each tile, a deck
+// of pale slabs with a line of light down the middle, and a glow underneath.
+function faeSpan(tiles) {
+  const w = tiles * 16 + 22, h = 30;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const px = (x, y, col, ww = 1, hh = 1) => { g.fillStyle = col; g.fillRect(x, y, ww, hh); };
+  const OUT = '#1c1838';
+  // glow on the water under the bridge
+  for (let k = 0; k < 4; k++) px(4, 24 + k, `rgba(90, 170, 255, ${0.35 - k * 0.08})`, w - 8);
+  // the deck: rows 6-21, slabs in two bands with staggered seams
+  px(2, 6, OUT, w - 4, 16);
+  px(3, 7, '#7c78bc', w - 6, 14);
+  const SLAB = ['#7c78bc', '#8480c4', '#7672b6', '#807cc0'];
+  for (const [y0, off] of [[7, 0], [14, 6]]) {
+    for (let x = 3 + off, n = off; x < w - 3; x += 12, n++) {
+      px(x, y0 + 1, SLAB[(n * 7 + y0) % 4], Math.min(11, w - 3 - x), 5);
+      px(x, y0, '#a49ee0', Math.min(11, w - 3 - x), 1);
+      px(x, y0 + 6, '#5c5898', Math.min(11, w - 3 - x), 1);
+      if (x + 11 < w - 3) px(x + 11, y0, '#4a4688', 1, 7);
+    }
+  }
+  // a runner of light down the middle, with sparkles
+  px(3, 13, 'rgba(159, 216, 255, 0.55)', w - 6, 1);
+  px(3, 14, 'rgba(159, 216, 255, 0.3)', w - 6, 1);
+  for (let x = 9; x < w - 6; x += 11) px(x, 13, '#ffffff');
+  // railings, top (behind) and bottom (in front)
+  for (const [y, light, dark] of [[3, '#b8b0e8', '#6a64a8'], [20, '#9a92d4', '#5a5498']]) {
+    px(1, y, OUT, w - 2, 5);
+    px(2, y + 1, light, w - 4, 2);
+    px(2, y + 3, dark, w - 4, 1);
+  }
+  // posts every other tile, with glowing orbs
+  for (let k = 0; k <= tiles; k += (k + 2 > tiles && k < tiles ? tiles - k : 2)) {
+    const x = k === tiles ? w - 6 : 3 + k * 16;
+    const end = k === 0 || k === tiles;
+    for (const top of [end ? -0 : 1, 18]) {
+      px(x - 1, top, OUT, 5, 8);
+      px(x, top + 2, '#9890d0', 3, 5);
+      px(x, top + 2, '#c8c0f0', 1, 5);
+      px(x + 1, top + 1, '#dff4ff', 1, 1);
+      px(x, top + 2, end ? '#bfe8ff' : '#a8dcff', 3, 1);
+    }
+  }
+  return { img: c, ax: 11, ay: 15, w, h };
+}
+
 function paintedFence(east, south, style = 'wood') {
   const post = art(`fence:${style}:post`)?.[0], railE = art(`fence:${style}:east`)?.[0], railS = art(`fence:${style}:south`)?.[0];
   if (!post || !railE) return null;
@@ -307,6 +356,7 @@ export function createWorldView(canvasEl, area) {
       case 'cookingPit': place(lib.cookingPit[0], f.x, f.y, { frames: lib.cookingPit }); break;
       case 'anvil': place(lib.anvil, f.x, f.y); break;
       case 'rubble': { const spr = pick(lib.rubble, p); decals.push({ img: spr.img, x: p.x * TILE, y: p.y * TILE }); break; }
+      case 'faeSpan': { const s = faeSpan(p.tiles.length); decals.push({ img: s.img, x: p.x * TILE - s.ax, y: p.y * TILE + 8 - s.ay }); break; }
       case 'rug': decals.push({ img: lib.rug.img, x: (p.x + 0.5) * TILE - lib.rug.ax, y: (p.y + 0.5) * TILE - lib.rug.ay }); break;
       // Painted decorations (art key decor:<p.art>): flat ones lie on the ground, the rest stand
       case 'decor': {
@@ -339,6 +389,10 @@ export function createWorldView(canvasEl, area) {
   const lights = [];
   if (area.dark) {
     for (const p of area.props) {
+      if (p.type === 'faeSpan') { // a soft light at every other post along the bridge
+        for (let k = 0; k <= p.tiles.length; k += 2) lights.push({ x: (p.x + k) * TILE - 6, y: (p.y + 0.4) * TILE, colour: '#9fd8ff', r: 24, flicker: false, glow: false, strength: 0.22, prop: p });
+        continue;
+      }
       let def = LIGHT[p.type];
       if (p.type === 'altar') def = LIGHT.altar[p.variant];
       if (p.type === 'decor' && p.light) def = p.light; // a painted decoration that glows (fae lanterns...)

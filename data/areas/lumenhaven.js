@@ -73,7 +73,7 @@ export function buildLumenhaven() {
   // ---- Places -------------------------------------------------------------------------
   disc(36, 49, 4.5, 3, GROUND.GRASS);            // the fairy ring clearing (v0.51.4: moved up, clear of the edge trees)
   rect(29, 33, 43, 42, GROUND.PLAZA);            // the market square
-  disc(57, 14, 2.6, 2.2, GROUND.GRASS);          // the cosmic island
+  disc(57.5, 13.5, 2.6, 2.4, GROUND.GRASS);      // the cosmic island (v0.71.2: centred on the altar)
   disc(12, 34, 6, 5, GROUND.PATH);               // the broken temple floor
   disc(14, 12, 8, 7, GROUND.GRASS);              // the great tree glade
   disc(61, 36, 6, 5, GROUND.GRASS);              // the crystal shrine
@@ -86,8 +86,8 @@ export function buildLumenhaven() {
   path([42, 37], [50, 38], [56, 36]);                         // market → crystal shrine
   path([36, 33], [37, 26], [36, 20], [36, 12]);               // market → north → hollow
   path([37, 26], [42, 21], [45, 14]);                         // → the bridge to the cosmic island
-  // The bridge of fae light across the pool (v0.51.3: painted, straight across from the west):
-  // the water stays water underneath but you can walk on it.
+  // The bridge of fae light across the pool (v0.51.3: straight across from the west; v0.71.2:
+  // one long moonstone bridge): the water stays water underneath but you can walk on it.
   for (let x = 47; x <= 54; x++) { blocked[i(x, 14)] = 0; keep[i(x, 14)] = 1; }
 
   // ---- The fairy ring you arrive by -------------------------------------------------------
@@ -99,7 +99,7 @@ export function buildLumenhaven() {
   };
   const LANTERN = ['#bfe8ff', 52, true];
   decor('fairyRing', 36, 49, 'fairy ring', 'A ring of glowing toadstools. Step into it to go home.', { wide: true, flat: true, walk: true, light: ['#9fe8ff', 40] });
-  for (let x = 47; x <= 53; x += 2) decor('faeBridge', x, 14, 'bridge of light', 'A bridge of glowing moonstone over the starlit pool.', { wide: true, flat: true, walk: true, light: ['#9fd8ff', 22] });
+  prop('faeSpan', Array.from({ length: 8 }, (_, k) => ({ x: 47 + k, y: 14 })), { blocks: false, name: 'bridge of light', interact: ['A bridge of glowing moonstone over the starlit pool.'] });
   one('sign', 40, 46, { interact: ['LUMENHAVEN', 'The hidden city of the fae. Step back into the ring to go home.', 'The altars lie beyond the market. Beware: the fae do not welcome visitors.'] });
 
   // ---- The market square -------------------------------------------------------------------
@@ -113,7 +113,7 @@ export function buildLumenhaven() {
   for (const [x, y] of [[31, 37], [41, 39], [33, 40]]) put('glowFlowers', x, y, { blocks: false });
 
   // ---- The altars ------------------------------------------------------------------------------
-  prop('altar', [{ x: 57, y: 13 }, { x: 58, y: 13 }], { variant: 'cosmic' });
+  prop('altar', [{ x: 57, y: 14 }, { x: 58, y: 14 }], { variant: 'cosmic' }); // v0.71.2: in the middle of the island
   prop('altar', [{ x: 11, y: 33 }, { x: 12, y: 33 }], { variant: 'chaos' });
   prop('altar', [{ x: 14, y: 10 }, { x: 15, y: 10 }], { variant: 'nature' });
   prop('altar', [{ x: 61, y: 35 }, { x: 62, y: 35 }], { variant: 'law' });
