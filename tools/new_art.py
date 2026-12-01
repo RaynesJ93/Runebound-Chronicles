@@ -37,6 +37,10 @@ Sets:
                 stalkerhide and wyrmhide armour) and worn views (2_, 5 x 4:
                 the two bodies and chaps facing down/up/left/right, then the
                 gold and silver dragonstone amulets facing down and up).
+  walkers       (1 Dec 2026) Walking sheets for characters: SRC holds <key>.png
+                (enemy__thornknight.png -> chars:enemy:thornknight), each 4 rows
+                (down, up, left, right) x 3 frames (stand, step, step); the
+                height in px comes from HEIGHTS below.
   attacks       (30 Nov 2026) Monster attack animations: SRC holds <enemyId>.png,
                 each 4 rows (down, up, left, right) x 3 frames (wind-up,
                 strike, recover), scaled to the monster's standing height.
@@ -604,11 +608,11 @@ elif SET == 'bones':
             boxed(im, 32, 28).save(os.path.join(OUT, f'icon__{item}.png'))
             boxed(im, 16, 15).save(os.path.join(OUT, f'iconS__{item}.png'))
 
-elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave', 'robeworn', 'attacks'):
+elif SET in ('gems', 'rewards', 'rocks', 'jewellery', 'armour1', 'armour2', 'weapons1', 'weapons2', 'ammo', 'orecraft', 'outfits', 'slayerperks', 'finale', 'mageweave', 'robeworn', 'attacks', 'walkers'):
     pass  # handled below
 
 else:
-    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale, mageweave, robeworn or attacks')
+    sys.exit(f'Unknown set {SET!r}: images01-09, monsters01-12, slayercaves, overgrowth, slayergear, vinegrasp-art, batch1, lumenhaven, batch3, bessie, bones, gems, rewards, rocks, jewellery, armour1, armour2, weapons1, weapons2, ammo, orecraft, outfits, slayerperks, finale, mageweave, robeworn, attacks or walkers')
 print('done')
 
 
@@ -794,4 +798,13 @@ elif SET == 'attacks':
         for row, d in zip(rows, DIRS):
             save_frames(f'anim:{who}:attack:{d}', [scaled(im, k) for im in row])
         print(who, 'scale', round(k, 3))
+
+elif SET == 'walkers':
+    HEIGHTS = {'enemy__thornknight': 32, 'thistlewhisk': 22, 'faeQueen': 28}
+    for f in sorted(glob.glob(os.path.join(SRC, '*.png'))):
+        name = os.path.basename(f)[:-4]
+        rows = strict_cut(f, 4, 3, grow=14)     # joins the Queen's floating stars to her
+        k = HEIGHTS.get(name, 24) / rows[0][0].height
+        save_frames('chars:' + name.replace('__', ':'), [scaled(im, k) for row in rows for im in row])
+        print(name, [im.size for im in rows[0]])
 
