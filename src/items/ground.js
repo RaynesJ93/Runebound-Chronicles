@@ -12,8 +12,9 @@ export class GroundItems {
     this.list = [];
   }
 
-  add(item, qty, x, y, now, { rare = false, mine = false } = {}) {
-    const g = { uid: nextId++, item, qty, x, y, droppedAt: now, expires: now + (mine ? PLAYER_DROP_LIFE : DROP_LIFE), rare };
+  // loot: dropped by a monster, so picking it up counts for "collect" tasks (v0.71.8)
+  add(item, qty, x, y, now, { rare = false, mine = false, loot = false } = {}) {
+    const g = { uid: nextId++, item, qty, x, y, droppedAt: now, expires: now + (mine ? PLAYER_DROP_LIFE : DROP_LIFE), rare, loot };
     this.list.push(g);
     return g;
   }
