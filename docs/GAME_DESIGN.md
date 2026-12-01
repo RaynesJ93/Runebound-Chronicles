@@ -399,6 +399,10 @@ Earth and fire runes are also sold in the magic shop.
 
 *v0.51.3, painted art* (the "Lumenhaven Images 01–07" sheets): Lumenhaven has its own ground (`theme: 'fae'`: fae grass, violet paths, moonstone market paving and a starlit pool); painted fae stalls, a well of starlight, fae lanterns, giant toadstools and crystal clusters, all glowing in the dark (decor props can have `light`); the fairy ring you arrive by (v0.51.4: moved up into the open, clear of the edge trees); and a straight bridge of glowing moonstone across the pool to the cosmic island (it replaces the wooden causeway). The eight new altars (two frames: the second glows brighter), the eight new rune icons (spells use them too) and the glimmerwisp, fae sentinel and hollow shade are all painted.
 
+### More essence golems (v0.70.2)
+
+The Whispering Vale has **12 essence golems** (was 6): one more beside each of the original six (data/areas/vale.js).
+
 ### Two new quests: Bessie's Bad Mood and The Fae Court (v0.70.0)
 
 **Bessie's Bad Mood** (side quest, from **Hilda** by the cow field; flag `bessieQuest`; no requirements, combat 10+ suggested). Bessie has smashed the bottom fence of the cow field and the cows are loose.
