@@ -1468,7 +1468,7 @@ Rules:
 
 ### Lumenhaven bridge and cosmic island (v0.71.2)
 - The cosmic island is centred on its altar (island at 57.5, 13.5; altar on tiles 57-58, row 14).
-- **v0.71.3:** the bridge is painted: `decor:faeSpanLeft`, `decor:faeSpanMid` (tiles seamlessly) and `decor:faeSpanRight`, cut from one ChatGPT sheet. The ends go at each shore with as many middles between as fit (the 8-tile bridge is just the two ends), with a light at each glowing post. The code-drawn bridge below is the fallback if the art is missing.
+- **v0.71.3:** the bridge is painted: `decor:faeSpanLeft`, `decor:faeSpanMid` (tiles seamlessly) and `decor:faeSpanRight`, cut from one ChatGPT sheet. v0.71.4: painted 20% bigger (ends 82 px, middle 71 px, 51 px tall). The ends go at each shore with as many middles between as fit; a bridge shorter than its two ends is drawn as just the two ends, hanging evenly over both banks (the 8-tile bridge), with a light at each glowing post. The code-drawn bridge below is the fallback if the art is missing.
 - The four painted arch pieces (`decor:faeBridge`) were replaced by one `faeSpan` prop across tiles 47-54 on row 14, drawn in code at any length: moonstone slabs, a line of light down the middle, railings with glowing posts every other tile, and a soft light at every other post.
 
 ## 12. Development roadmap
