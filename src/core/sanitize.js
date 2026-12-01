@@ -12,7 +12,7 @@ const unNote = (s) => (s && typeof s === 'object' && LEGACY_NOTES[s.id] ? { ...s
 import { AREAS, START_AREA } from '../../data/areas/index.js';
 import { achievementById, TASK_TIERS, holdable, HOLD_MAX, RING_CHARGES } from '../../data/tasks.js';
 import { SPELLS } from '../../data/spells.js';
-import { HEROES, TUNICS, cleanName } from '../../data/heroes.js';
+import { HEROES, TUNICS, HAIRS, cleanName } from '../../data/heroes.js';
 import { SLOTS } from '../items/equipment.js';
 import { SKILLS } from '../skills/skills.js';
 import { defaultState } from './state.js';
@@ -56,6 +56,7 @@ export function sanitize(state) {
   if (!p.look || typeof p.look !== 'object') p.look = { ...def.player.look };
   if (!HEROES.some((h) => h.id === p.look.hero)) p.look.hero = def.player.look.hero;
   if (!TUNICS.some((t) => t.id === p.look.tunic)) p.look.tunic = def.player.look.tunic;
+  if (!HAIRS.some((t) => t.id === p.look.hair)) p.look.hair = def.player.look.hair;
   state.run.on = true; // always run (the run button was removed in v0.35.1)
   state.run.energy = num(state.run.energy, 100, 0, 100);
 
