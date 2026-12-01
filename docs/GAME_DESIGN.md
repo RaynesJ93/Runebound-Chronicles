@@ -1479,6 +1479,9 @@ Rules:
 - Wearing all four Delver's pieces (helmet, coat, trousers, boots; item ids `prospector*`, set `prospector`) gives a 20% chance of a bonus stardust with every stardust mined from a shooting star. The bonus doesn't count against the star, so it doesn't shrink it any faster. This is on top of the outfit's +6% Mining XP (5% from the pieces, 1% for the full set).
 - `RBC.lookup` (the current area's tap lookup) is exposed on the test handle.
 
+### Bone collecting achievements (v0.71.8)
+- `get:<item>` task counters only went up on the "+N item" pop-up (gathering and making), so bones picked up from monster drops never counted. Monster drops are now marked `loot` on the ground, and picking up looted bones (any of `BONES` in data/fletching.js) adds to `get:<bone>`. Bones you dropped yourself aren't marked, so dropping and re-taking them doesn't count. Only bones count this way, so "craft"/"cut" tasks still only count what you make.
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).

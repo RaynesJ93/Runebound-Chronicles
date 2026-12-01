@@ -195,7 +195,7 @@ function boot(create = null) {
           hud.message(qd.say);
         }
         for (const drop of rollLoot(e.def.loot, rng, perk('keenEye') ? 1.1 : 1)) {
-          ground.add(drop.item, drop.qty, e.tile.x, e.tile.y, time, { rare: drop.rare || !!ITEMS[drop.item]?.rare });
+          ground.add(drop.item, drop.qty, e.tile.x, e.tile.y, time, { rare: drop.rare || !!ITEMS[drop.item]?.rare, loot: true });
           if (drop.rare) hud.popCard({ kind: 'rare', title: 'Rare drop!', name: `${itemName(drop.item)}${drop.qty > 1 ? ` × ${drop.qty}` : ''}`, reward: `From the ${e.name.toLowerCase()}`, icon: itemIcon(drop.item).url });
         }
       },
@@ -708,6 +708,9 @@ function boot(create = null) {
     for (const g of pile) {
       const got = inventory.add(g.item, g.qty);
       if (got > 0) hud.message(`You pick up: ${itemName(g.item)}${got > 1 ? ` × ${got.toLocaleString('en-GB')}` : ''}.`);
+      // Bones from monsters count for the "Collect N bones" achievements (v0.71.8);
+      // bones you dropped yourself don't. (Only bones: "craft"/"cut" tasks count what you make.)
+      if (got > 0 && g.loot && BONES.includes(g.item)) taskCount(`get:${g.item}`, got);
       if (got === g.qty) ground.remove(g);
       else { g.qty -= got; hud.message("You don't have enough inventory space."); break; }
     }
