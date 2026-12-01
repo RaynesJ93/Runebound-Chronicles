@@ -232,6 +232,34 @@ test('save codes round-trip, and junk codes are rejected', () => {
   assert.throws(() => importSave(`${code.slice(0, -12)}`), /damaged/);
 });
 
+test('save slots: an old save is slot 1, and the slots never mix (v0.71.0)', async () => {
+  const save = await import('../src/core/save.js');
+  store.clear();
+  const old = defaultState();
+  old.player.name = undefined; delete old.player.look; // saved before character creation
+  old.stats.playTimeSec = 7200;
+  putSave(0, SAVE_VERSION, old);
+  const info = save.slotInfo(1);
+  assert.ok(info, 'the old save shows in slot 1');
+  assert.equal(info.name, '');
+  assert.deepEqual(info.look, { hero: 'wanderer', tunic: 'blue' });
+  assert.equal(save.slotInfo(2), null);
+  const fresh = defaultState();
+  fresh.player.name = 'Rowan';
+  fresh.player.look.tunic = 'red';
+  save.saveGame(fresh, 2);
+  assert.equal(save.slotInfo(2).name, 'Rowan');
+  assert.equal(save.loadGame(1).state.stats.playTimeSec, 7200, 'slot 1 untouched');
+  save.wipeSave(2);
+  assert.equal(save.slotInfo(2), null);
+  assert.ok(save.slotInfo(1), 'erasing slot 2 leaves slot 1');
+  const bad = defaultState();
+  bad.player.name = '<b>Evil</b>!!'; bad.player.look = { hero: 'nobody', tunic: 'plaid' };
+  const fixed = migrate(SAVE_VERSION, bad);
+  assert.equal(fixed.player.name, 'bEvilb');
+  assert.deepEqual(fixed.player.look, { hero: 'wanderer', tunic: 'blue' });
+});
+
 // ---- Run --------------------------------------------------------------------------
 let failed = 0;
 for (const t of tests) {

@@ -1,6 +1,8 @@
 import { GAME_VERSION, BUILD_NAME } from './version.js';
 import { Ticker } from './core/tick.js';
-import { loadGame, saveGame, exportSave, importSave, wipeSave } from './core/save.js';
+import { loadGame, saveGame, exportSave, importSave, wipeSave, setSlot, getSlot } from './core/save.js';
+import { chooseSlot, leaveSlot, heroLook } from './ui/title.js';
+import { setHero } from './render/art.js';
 import { Area, adjacentTo } from './world/area.js';
 import { findPath } from './world/pathfinding.js';
 import { AREAS, START_AREA } from '../data/areas/index.js';
@@ -56,9 +58,12 @@ function fail(message) {
   document.getElementById('loading')?.classList.add('error');
 }
 
-function boot() {
+function boot(create = null) {
   const canvas = document.getElementById('game');
   const { state, loaded } = loadGame();
+  // A brand-new character from the title screen (v0.71.0).
+  if (create && !loaded) Object.assign(state.player, { name: create.name, look: create.look });
+  setHero(heroLook(state.player.look));
 
   // ---- World ---------------------------------------------------------------
   // Each area is built once, the first time you visit it, and kept.
@@ -288,7 +293,7 @@ function boot() {
     hud.el.saveStatus.textContent = describeSave();
     const st = state.stats;
     const rows = [
-      ['Time played', playTime(st.playTimeSec)], ['Combat level', combat.level], ['Total level', book.total()],
+      ['Hero', `${state.player.name || 'Adventurer'} · slot ${getSlot()}`], ['Time played', playTime(st.playTimeSec)], ['Combat level', combat.level], ['Total level', book.total()],
       ['Monsters defeated', st.kills.toLocaleString('en-GB')], ['Deaths', st.deaths], ['Tiles walked', st.tilesWalked.toLocaleString('en-GB')],
     ];
     hud.$('adv-stats').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
@@ -613,15 +618,23 @@ function boot() {
       hud.toast(err.message);
     }
   });
+  // v0.71.0: save, then back to the title screen to pick another slot.
+  hud.$('save-switch').addEventListener('click', () => {
+    save();
+    blockSaves = true;
+    leaveSlot();
+    location.reload();
+  });
   const resetBtn = hud.$('save-reset');
   resetBtn.addEventListener('click', () => {
     if (resetBtn.dataset.armed !== '1') {
       resetBtn.dataset.armed = '1';
-      resetBtn.textContent = 'Tap again to erase your save';
+      resetBtn.textContent = 'Tap again to erase this slot';
       return;
     }
     blockSaves = true;
     wipeSave();
+    leaveSlot(); // back to the title screen, to make a new character in this slot
     location.reload();
   });
 
@@ -2208,7 +2221,8 @@ function boot() {
 
   document.getElementById('loading')?.classList.add('done');
   setTimeout(() => hud.showArea(area.name), 400);
-  setTimeout(() => hud.message(loaded ? 'Welcome back.' : 'Welcome to Emberscale Chronicles.'), 900);
+  const who = state.player.name;
+  setTimeout(() => hud.message(loaded ? `Welcome back${who ? `, ${who}` : ''}.` : `Welcome to Emberscale Chronicles${who ? `, ${who}` : ''}.`), 900);
   if (!state.flags.seenMoveHint) {
     hud.showHint(coarse ? 'Tap the ground to walk · tap people to talk' : 'Click to walk, or use WASD / arrow keys · click people to talk');
   }
@@ -2224,7 +2238,9 @@ function boot() {
 
 const artLoaded = await loadArt(GAME_VERSION);
 try {
-  boot();
+  const pick = await chooseSlot();
+  setSlot(pick.slot);
+  boot(pick.create);
   if (!artLoaded) setTimeout(() => window.RBC?.hud?.message("The game's artwork couldn't download (weak signal?), so it's showing simple placeholder art. Reload the page to try again."), 1500);
 } catch (err) {
   console.error(err);

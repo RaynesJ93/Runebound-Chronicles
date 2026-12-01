@@ -233,6 +233,7 @@ export class Hud {
               <button class="btn" id="save-copy">Copy save code</button>
               <button class="btn" id="save-download">Download save file</button>
               <button class="btn" id="save-load-toggle">Load a save code</button>
+              <button class="btn" id="save-switch">Switch save slot</button>
             </div>
             <div class="import hidden" id="import-box">
               <textarea id="import-text" rows="3" placeholder="Paste a save code (starts with RBC1:)" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
@@ -240,7 +241,7 @@ export class Hud {
             </div>
             <p class="muted small">Tip: on iPhone, the Home Screen app and Safari keep separate saves. Use "Copy save code" in one and "Load a save code" in the other to move your progress.</p>
             <h3>Danger zone</h3>
-            <button class="btn danger" id="save-reset">Start a new game</button>
+            <button class="btn danger" id="save-reset">Erase this slot</button>
             <p class="version" id="version"></p>
             <p class="version small" id="screen-info"></p>
           </div>
@@ -1034,7 +1035,7 @@ export class Hud {
     this.el.importBox.classList.add('hidden');
     const reset = this.$('save-reset');
     reset.dataset.armed = '';
-    reset.textContent = 'Start a new game';
+    reset.textContent = 'Erase this slot';
   }
 
   showArea(name) {
