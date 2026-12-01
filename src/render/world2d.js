@@ -135,8 +135,7 @@ function framesFor(lib, look, key, kind = 'person') {
 function paintedSpan(tiles) {
   const L = art('decor:faeSpanLeft')?.[0], M = art('decor:faeSpanMid')?.[0], R = art('decor:faeSpanRight')?.[0];
   if (!L || !M || !R) return null;
-  // v0.71.4: painted bigger; a short bridge is at least its two ends long,
-  // hanging over the banks evenly at each side
+  // a short bridge is at least its two ends long
   const w = Math.max(tiles * 16 + 8, L.w + R.w), h = Math.max(L.h, M.h, R.h);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -147,8 +146,9 @@ function paintedSpan(tiles) {
   g.drawImage(L.img, 0, 0);
   g.drawImage(R.img, rightAt, 0);
   posts.push(rightAt + Math.round(R.w * 0.31), w - 6);
-  // the deck's middle is 28 px down the painting; it lines up with the tile's middle
-  return { img: c, ax: Math.round((w - tiles * 16) / 2), ay: 28, w, h, posts };
+  // the deck's middle is 23 px down the painting; it lines up with the tile's
+  // middle. v0.71.5: nudged 6 px east so the far end sits on the island.
+  return { img: c, ax: Math.round((w - tiles * 16) / 2) - 6, ay: 23, w, h, posts };
 }
 
 function faeSpan(tiles) {
