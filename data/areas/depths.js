@@ -70,8 +70,8 @@ export function buildDepths() {
   for (const [x, y] of [[16, 5], [19, 4], [23, 5], [25, 8], [15, 8]]) ore('coal', x, y);
   for (const [x, y] of [[30, 10], [34, 12], [28, 15], [35, 16], [32, 18]]) ore('coal', x, y);
   for (const [x, y] of [[12, 11], [21, 9], [33, 9], [6, 13]]) ore('iron', x, y);
-  for (const [x, y] of [[7, 10], [17, 6], [31, 9], [36, 14]]) ore('silver', x, y);
-  for (const [x, y] of [[21, 4], [5, 17], [34, 17]]) ore('gold', x, y);
+  for (const [x, y] of [[7, 10], [17, 6], [31, 9], [36, 14], [9, 14], [29, 17]]) ore('silver', x, y); // v0.71.6: +2
+  for (const [x, y] of [[21, 4], [5, 17], [34, 17], [13, 6], [36, 11]]) ore('gold', x, y); // v0.71.6: +2
   for (const [x, y] of [[13, 14], [30, 13]]) ore('gem', x, y);
   for (const [x, y] of [[9, 20], [31, 21], [20, 11]]) one('lamp', x, y);
 
