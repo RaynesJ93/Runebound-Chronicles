@@ -128,7 +128,30 @@ function framesFor(lib, look, key, kind = 'person') {
 // v0.71.2: one long moonstone bridge (the fae bridge in Lumenhaven), drawn in
 // code so it can be any length: railings with glowing posts each tile, a deck
 // of pale slabs with a line of light down the middle, and a glow underneath.
+// v0.71.3: painted pieces (decor:faeSpanLeft / Mid / Right): the two ends,
+// with as many middles between them as fit. Mid repeats seamlessly, and the
+// left end's right edge matches a middle's left edge (likewise the right end).
+// Returns the picture and where its glowing posts are (x, from the left).
+function paintedSpan(tiles) {
+  const L = art('decor:faeSpanLeft')?.[0], M = art('decor:faeSpanMid')?.[0], R = art('decor:faeSpanRight')?.[0];
+  if (!L || !M || !R) return null;
+  const w = tiles * 16 + 8, h = Math.max(L.h, M.h, R.h);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  const posts = [6, Math.round(L.w * 0.68)];
+  const rightAt = Math.max(0, w - R.w);
+  for (let x = L.w; x < rightAt; x += M.w) { g.drawImage(M.img, x, 0); posts.push(x + Math.round(M.w * 0.5)); }
+  g.drawImage(L.img, 0, 0);
+  g.drawImage(R.img, rightAt, 0);
+  posts.push(rightAt + Math.round(R.w * 0.31), w - 6);
+  // the deck's middle is 23 px down the painting; it lines up with the tile's middle
+  return { img: c, ax: 4, ay: 23, w, h, posts };
+}
+
 function faeSpan(tiles) {
+  const painted = paintedSpan(tiles);
+  if (painted) return painted;
   const w = tiles * 16 + 22, h = 30;
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -171,7 +194,7 @@ function faeSpan(tiles) {
       px(x, top + 2, end ? '#bfe8ff' : '#a8dcff', 3, 1);
     }
   }
-  return { img: c, ax: 11, ay: 15, w, h };
+  return { img: c, ax: 11, ay: 15, w, h, posts: Array.from({ length: Math.floor(tiles / 2) + 1 }, (_, k) => 11 + k * 32 - 8) };
 }
 
 function paintedFence(east, south, style = 'wood') {
@@ -389,8 +412,9 @@ export function createWorldView(canvasEl, area) {
   const lights = [];
   if (area.dark) {
     for (const p of area.props) {
-      if (p.type === 'faeSpan') { // a soft light at every other post along the bridge
-        for (let k = 0; k <= p.tiles.length; k += 2) lights.push({ x: (p.x + k) * TILE - 6, y: (p.y + 0.4) * TILE, colour: '#9fd8ff', r: 24, flicker: false, glow: false, strength: 0.22, prop: p });
+      if (p.type === 'faeSpan') { // a soft light at each glowing post along the bridge
+        const s = faeSpan(p.tiles.length);
+        for (const x of s.posts) lights.push({ x: p.x * TILE - s.ax + x, y: (p.y + 0.5) * TILE, colour: '#9fd8ff', r: 24, flicker: false, glow: false, strength: 0.22, prop: p });
         continue;
       }
       let def = LIGHT[p.type];
