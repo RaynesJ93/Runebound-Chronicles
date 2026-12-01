@@ -162,6 +162,13 @@ export function buildVale() {
       { enemy: 'essenceGolem', x: 33, y: 38 },
       { enemy: 'essenceGolem', x: 56, y: 37 },
       { enemy: 'essenceGolem', x: 30, y: 51 },
+      // v0.70.2: six more, one beside each of the first six
+      { enemy: 'essenceGolem', x: 44, y: 19 },
+      { enemy: 'essenceGolem', x: 48, y: 11 },
+      { enemy: 'essenceGolem', x: 16, y: 27 },
+      { enemy: 'essenceGolem', x: 37, y: 41 },
+      { enemy: 'essenceGolem', x: 60, y: 40 },
+      { enemy: 'essenceGolem', x: 34, y: 54 },
     ],
   };
 }

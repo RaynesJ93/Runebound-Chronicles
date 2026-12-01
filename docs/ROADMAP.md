@@ -17,6 +17,7 @@ Released 2 November 2026 as game version 0.10.0 (the version numbers in Settings
 
 | Batch | Name | What's in it | Done when |
 | --- | --- | --- | --- |
+| 1 Dec 2026 | v0.70.2: Twice as many essence golems in the Whispering Vale (12, was 6). |
 | 1 Dec 2026 | v0.70.1: Painted art for the Thornknight, Thistlewhisk the Herald and the Fae Queen. |
 | 30 Nov 2026 | v0.70.0: Two new quests: Bessie's Bad Mood (Hilda: round up the cows, mend the fence, calm Bessie; reward Hilda's cowhide cloak) and The Fae Court (Thistlewhisk in Lumenhaven: riddles, the Thornknight, a faeweave gift; reward the Fae circlet and a fae shop). |
 | 30 Nov 2026 | v0.69.2: The magic robes now look like robes when worn: painted hoods (with your face showing), tops, robe bottoms and boots for all five tiers, from every side. |
