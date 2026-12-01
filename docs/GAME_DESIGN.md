@@ -1457,6 +1457,14 @@ Rules:
 - The loading screen shows a painted dusk valley (`assets/title/background.jpg`) with the Emberscale Chronicles logo (`assets/title/logo.png`) in the sky and "Loading…" on a dark pill. Portrait anchors the art to the bottom; landscape shifts it up so the sky and dragon stay behind the logo.
 - Home screen icons (`icons/icon-180/192/512.png`) are the ember scale. Phones keep the old icon and name on an existing shortcut until it is removed and re-added.
 
+### Save slots and character creation (v0.71.0)
+- After the art loads, the title screen lists **3 save slots**. Each filled slot shows the hero standing, their name, total level and time played, with **Edit look** and **Erase** (tap twice). The slot played last has a gold outline. An empty slot opens character creation.
+- **Slot 1 is the original save** (same storage keys, `rbc.save.*`), so saves from before slots load untouched. Slots 2 and 3 use `rbc.slot2.save.*` / `rbc.slot3.save.*`, each with its own two rotating copies.
+- **Character creation:** a name (up to 14 letters, numbers, spaces, hyphens, apostrophes; blank shows as "Adventurer"), a **hero** (data/heroes.js; the Wanderer is the original hero, more painted heroes to come) and a **tunic colour**: blue, red, green, purple, gold, teal or charcoal. The tunic recolours the hero's blue cloth (hue 195-262°) in code, on the walk and fight frames, so worn gear still layers on top as before.
+- Saved as `player.name` and `player.look = { hero, tunic }`; old saves get the Wanderer in blue. The welcome message uses your name, and Settings > Your adventure shows the hero and slot.
+- Reloading in the same tab goes straight back into the slot you were playing. **Settings > Switch save slot** saves and returns to the title screen. **Erase this slot** (was "Start a new game") wipes only the slot you're in and returns to the title screen. Save codes import into the slot you're playing.
+- `?slot=N` in the address skips the title screen (for testing).
+
 ## 12. Development roadmap
 
 See [ROADMAP.md](ROADMAP.md).

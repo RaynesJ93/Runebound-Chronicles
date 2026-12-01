@@ -1,6 +1,8 @@
 // Local saving.
 //
-// - Two rotating slots, so a crash mid-save can never destroy the only copy.
+// - Three save slots, one per character (v0.71.0). Slot 1 uses the original
+//   storage keys, so saves from before save slots are simply slot 1.
+// - Each slot keeps two rotating copies, so a crash mid-save can never destroy the only copy.
 // - Every save has a version number and a checksum.
 // - Older saves are upgraded step by step through `migrations`, then merged
 //   over the current defaults so new fields always exist.
@@ -9,11 +11,21 @@
 
 import { defaultState } from './state.js';
 import { sanitize } from './sanitize.js';
+import { levelForXp } from '../skills/skills.js';
 
 export const SAVE_VERSION = 3;
 
-const SLOT_KEYS = ['rbc.save.0', 'rbc.save.1'];
-const LAST_KEY = 'rbc.save.last';
+export const SLOT_COUNT = 3;
+const keysFor = (n) => (n === 1
+  ? { copies: ['rbc.save.0', 'rbc.save.1'], last: 'rbc.save.last' }
+  : { copies: [`rbc.slot${n}.save.0`, `rbc.slot${n}.save.1`], last: `rbc.slot${n}.save.last` });
+
+// The slot the game is playing in (picked on the title screen).
+let activeSlot = 1;
+export const getSlot = () => activeSlot;
+export function setSlot(n) {
+  activeSlot = Math.min(SLOT_COUNT, Math.max(1, n | 0 || 1));
+}
 const CODE_PREFIX = 'RBC1:';
 
 // migrations[n] turns a version-n save into a version-(n+1) save.
@@ -105,11 +117,15 @@ export function migrate(version, data) {
   return sanitize(deepMerge(defaultState(), d));
 }
 
-export function loadGame() {
-  const candidates = SLOT_KEYS
+function newestEnvelopes(n) {
+  return keysFor(n).copies
     .map((k) => parseEnvelope(safeGet(k)))
     .filter(Boolean)
     .sort((a, b) => b.savedAt - a.savedAt);
+}
+
+export function loadGame(n = activeSlot) {
+  const candidates = newestEnvelopes(n);
   if (candidates.length) lastSavedAt = Math.max(lastSavedAt, candidates[0].savedAt);
   for (const c of candidates) {
     try {
@@ -121,18 +137,28 @@ export function loadGame() {
   return { state: defaultState(), loaded: false };
 }
 
-export function saveGame(state) {
+export function saveGame(state, n = activeSlot) {
+  const keys = keysFor(n);
   const env = makeEnvelope(state);
-  const last = parseInt(safeGet(LAST_KEY) ?? '-1', 10);
-  const slot = Number.isFinite(last) ? (last + 1) % SLOT_KEYS.length : 0;
-  if (!safeSet(SLOT_KEYS[slot], JSON.stringify(env))) return false;
-  safeSet(LAST_KEY, String(slot));
+  const last = parseInt(safeGet(keys.last) ?? '-1', 10);
+  const copy = Number.isFinite(last) ? (last + 1) % keys.copies.length : 0;
+  if (!safeSet(keys.copies[copy], JSON.stringify(env))) return false;
+  safeSet(keys.last, String(copy));
   return true;
 }
 
-export function wipeSave() {
-  for (const k of SLOT_KEYS) safeRemove(k);
-  safeRemove(LAST_KEY);
+export function wipeSave(n = activeSlot) {
+  const keys = keysFor(n);
+  for (const k of keys.copies) safeRemove(k);
+  safeRemove(keys.last);
+}
+
+// What the title screen shows for a slot, or null when it's empty.
+export function slotInfo(n) {
+  const { state, loaded } = loadGame(n);
+  if (!loaded) return null;
+  const total = Object.values(state.skills).reduce((t, s) => t + levelForXp(s.xp), 0);
+  return { name: state.player.name, look: state.player.look, total, playTimeSec: state.stats.playTimeSec, area: state.player.area };
 }
 
 function toBase64(str) {
