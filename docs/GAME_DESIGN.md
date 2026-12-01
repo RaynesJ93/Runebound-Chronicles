@@ -415,7 +415,7 @@ Earth and fire runes are also sold in the magic shop.
 
 (Changed from the plan: the riddles come from Thistlewhisk rather than a riddling stone, Hilda already tanned for free so her cloak is the main reward, and the market fae staying hostile was left alone.)
 
-New mechanics: props can carry `showWhen(flags)` and are hidden (not drawn, not usable) when it's false (`syncCaves()`), used for the loose cows and the swapped-in broken fence panels; `QUEST_KILLS` in data/quests.js set flags when a monster dies. Tasks: "Finish Bessie's Bad Mood" (easy) and "Finish The Fae Court" (hard). Stand-in art: loose cows use the cow sprite, a broken panel is a bare post, the Thornknight is a fae sentinel recoloured in bark and moss, and the herald and Queen are drawn in code.
+New mechanics: props can carry `showWhen(flags)` and are hidden (not drawn, not usable) when it's false (`syncCaves()`), used for the loose cows and the swapped-in broken fence panels; `QUEST_KILLS` in data/quests.js set flags when a monster dies. Tasks: "Finish Bessie's Bad Mood" (easy) and "Finish The Fae Court" (hard). Art: loose cows use the cow sprite and a broken panel is a bare post; the Thornknight, Thistlewhisk and the Fae Queen have painted walking frames (v0.70.1, set `walkers` in tools/new_art.py).
 
 ### Magic robes (v0.69.0)
 
